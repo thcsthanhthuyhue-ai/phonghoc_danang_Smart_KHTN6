@@ -502,7 +502,7 @@ const BANKS = {};
 let LANG = 'vi';
 const tr = o => (o && typeof o === 'object' && 'vi' in o) ? (o[LANG] || o.vi) : o;
 const UI = {
-  title: L('PHÒNG HỌC ĐA NĂNG KHTN 6', 'MULTI-PURPOSE CLASSROOM – SCIENCE 6', 'SALLE POLYVALENTE – SCIENCES 6'),
+  title: L('PHÒNG HỌC ĐA NĂNG KHOA HỌC TỰ NHIÊN 6', 'MULTI-PURPOSE CLASSROOM – SCIENCE 6', 'SALLE POLYVALENTE – SCIENCES 6'),
   subtitle: L('Khoa học tự nhiên 6 · Thí nghiệm ảo – Luyện tập – Kiểm tra', 'Natural Science 6 · Virtual labs – Practice – Tests', 'Sciences naturelles 6 · Labos virtuels – Entraînement – Contrôles'),
   home: L('Trang chủ', 'Home', 'Accueil'), practice: L('Luyện tập', 'Practice', 'Entraînement'), test: L('Kiểm tra', 'Test', 'Contrôle'),
   help: L('Hướng dẫn', 'Guide', 'Aide'), admin: L('Quản trị', 'Admin', 'Admin'), visits: L('lượt truy cập', 'visits', 'visites'),
