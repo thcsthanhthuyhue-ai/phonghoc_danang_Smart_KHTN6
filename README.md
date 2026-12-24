@@ -1,7 +1,7 @@
 # Phòng học đa năng KHTN 6
 
 © 2026 Nhóm tác giả: Nguyễn Văn Cần (THCS Thanh Thủy), Phạm Văn Giáp (THCS Phú Hồ), Trần Thị Diễm Thùy (THCS Kim Trà).  
-Phê duyệt nội dung: NGƯT. ThS. Lê Thanh Sơn (Vật lí), NGƯT. ThS. Nguyễn Thị Ánh Hà (Vật lí), ThS. Nguyễn Văn Cần (Vật lí), ThS. Huỳnh Thị Thanh Hương (Sinh học), Cử nhân Phạm Văn Giáp (Sinh học), Cử nhân Nguyễn Thịnh (Sinh học), ThS. Trần Thị Diệm Thùy (Hóa học).
+Cộng tác viên nội dung: NGƯT. ThS. Lê Thanh Sơn (Vật lí), NGƯT. ThS. Nguyễn Thị Ánh Hà (Vật lí), ThS. Huỳnh Thị Thanh Hương (Sinh học), Trương Khôi Nguyên, Hồ Đức Thắng, Cử nhân Nguyễn Thịnh (Sinh học), Ths. Phan Văn Công (Hoá học); Phùng Hữu Kim Quân (Tin học); Ths Lê Văn Quý (Sinh học); Trần Duy Chung (Tin học).
 Phê duyệt ngôn ngữ: ThS. Dương Thị Thu Hằng (Tiếng Anh), ThS. Nguyễn Văn Cần (Tiếng Pháp).
 Trường THCS Thanh Thủy – Thành phố Huế
 
@@ -124,5 +124,5 @@ Khi hết hạn mức, học sinh **vẫn luyện tập được** (tự chuyể
 - Link vào thẳng: `https://thcsthanhthuyhue-ai.github.io/phonghoc_danang_Smart_KHTN6/?giamkhao=1`
 - Hoặc bấm 🔐 Quản trị → tên đăng nhập `giamkhao`, mật khẩu `GiamKhao2026`.
 - Đổi được 4 vai ở thanh vàng phía trên: học sinh, giáo viên, quản trị trường, quản trị tổng.
-- Bản demo dùng dữ liệu giả lập ngay trong trình duyệt, không đọc và không ghi dữ liệu thật của các trường (chỉ đọc số lượt truy cập lũy kế).
+- Bản demo dùng dữ liệu trong trình duyệt, không đọc và không ghi dữ liệu thật của các trường.
 - Đổi mật khẩu hoặc tắt chức năng: sửa `TK`, `MK`, `BAT` ở đầu file `js/giam-khao.js`.
