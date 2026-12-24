@@ -297,7 +297,7 @@ async function countVisit() {
     if (s) { store.set('PDLA_KHTN6_visits_pending', 0); store.set(SRV, { total: s.total, today: s.today, day }); VISITS = s; updVisits(); }
   } catch (_) { store.set('PDLA_KHTN6_visits_pending', cho); }
 }
-/* Lượt truy cập LŨY KẾ = lượt của bản phần mềm trước (nhóm tác giả ước tính từ lượt truy cập trang web trường cũ, không phải bộ đếm này đo)
+/* Lượt truy cập LŨY KẾ = lượt của bản phần mềm trước (nhóm tác giả tính luỹ kế lượt truy cập trang web trường cũ, không phải bộ đếm này đo)
    + lượt bộ đếm của bản này ghi nhận. Hộp 👁 luôn hiển thị riêng từng phần. */
 const LUOT_BAN_TRUOC = 11200;
 const visTotal = () => LUOT_BAN_TRUOC + (VISITS ? VISITS.total : 0);
