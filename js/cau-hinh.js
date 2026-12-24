@@ -23,7 +23,7 @@ window.APP_CFG = {
     "practiceMinutes": 45,
     "source": "both"
   },
-  "pubUrl": "https://thcsthanhthuyhue-ai.github.io/phonghocKHTN6_giaovien/"
+  "pubUrl": "https://thcsthanhthuyhue-ai.github.io/phonghoc_danang_Smart_KHTN6/"
 };
 
 /* Đề do giáo viên soạn (null = không có) và danh sách học sinh nhúng sẵn */
