@@ -297,7 +297,7 @@ async function countVisit() {
     if (s) { store.set('PDLA_KHTN6_visits_pending', 0); store.set(SRV, { total: s.total, today: s.today, day }); VISITS = s; updVisits(); }
   } catch (_) { store.set('PDLA_KHTN6_visits_pending', cho); }
 }
-/* Lượt truy cập LŨY KẾ = lượt của bản phần mềm trước (số liệu do nhóm tác giả cung cấp, không phải bộ đếm này đo)
+/* Lượt truy cập LŨY KẾ = lượt của bản phần mềm trước (nhóm tác giả ước tính từ lượt truy cập trang web trường cũ, không phải bộ đếm này đo)
    + lượt bộ đếm của bản này ghi nhận. Hộp 👁 luôn hiển thị riêng từng phần. */
 const LUOT_BAN_TRUOC = 11200;
 const visTotal = () => LUOT_BAN_TRUOC + (VISITS ? VISITS.total : 0);
@@ -1188,7 +1188,7 @@ function renderAdmin(tab) {
   $('#sTest').onclick = async () => {
     if (JSON.stringify(readBK()) !== JSON.stringify(BK()) && !await requireSuper('Đổi cấu hình máy chủ để kiểm tra kết nối.')) return;
     store.set(LS_BK, readBK()); store.set('PDLA_KHTN6_sheetKey', $('#gKey').value); sessionStorage.removeItem('PDLA_fb_anon');
-    try { const v = await NET.hit(false); if (!v) return feedback($('#sFb'), 'info', 'Đang ở chế độ "Chỉ máy này".'); feedback($('#sFb'), 'good', `✔ Kết nối thành công. Máy chủ ghi nhận ${(v.total).toLocaleString('vi-VN')} lượt truy cập của bản này (chưa gồm ${LUOT_BAN_TRUOC.toLocaleString('vi-VN')} lượt bản trước).`); }
+    try { const v = await NET.hit(false); if (!v) return feedback($('#sFb'), 'info', 'Đang ở chế độ "Chỉ máy này".'); feedback($('#sFb'), 'good', `✔ Kết nối thành công. Máy chủ ghi nhận ${(v.total).toLocaleString('vi-VN')} lượt truy cập của bản này (chưa gồm ${LUOT_BAN_TRUOC.toLocaleString('vi-VN')} lượt ước tính của bản trước).`); }
     catch (e) { feedback($('#sFb'), 'bad', '✘ Không kết nối được: ' + esc(e.message)); }
   };
   $('#gCode').onclick = () => download(new Blob([APPS_SCRIPT], { type: 'text/plain;charset=utf-8' }), 'MayChu_PhongDoLuongAo_AppsScript.gs.txt');
