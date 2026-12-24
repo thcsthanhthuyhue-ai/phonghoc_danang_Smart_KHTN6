@@ -24,6 +24,7 @@ Sau 1–2 phút, trang GitHub Pages tự cập nhật.
 | `css/app.css` | Màu sắc, kiểu chữ | Khi cần |
 | `css/ptn-chung.css`, `js/ptn-chung.js` | Bộ "khối lắp ghép" dùng chung cho phòng thí nghiệm ảo: kính hiển vi/kính lúp ảo, khám phá hình, sắp xếp, phân loại, ghép đôi, khoá lưỡng phân, đồ thị | Ít khi |
 | `js/ma-du-thi.js` | **Mã làm bài theo lớp** chống thi hộ (tạo mã, in phiếu, kiểm tra khi vào thi) | Người lập trình |
+| `js/hinh-ve.js` | Hình vẽ minh hoạ câu hỏi (kí hiệu cảnh báo, kính lúp, tế bào, lực, Mặt Trăng…) | Người lập trình |
 | `js/thu-vien.js`, `js/tim-kiem.js`, `js/de-giao-vien.js`, `js/lop-tuong-tac.js`, `js/thanh-pho.js`, `js/ung-dung.js` | Mã chương trình | Người lập trình |
 | `lib/` | Bộ đọc PDF (pdf.js) | Không sửa |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Cài app "Chấm thẻ" trên điện thoại | Không sửa |

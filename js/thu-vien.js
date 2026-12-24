@@ -441,6 +441,24 @@ function modal(id, title, bodyHTML, footHTML, narrow) {
   return ov;
 }
 function closeModal(id) { const o = document.getElementById(id); if (o) { o.classList.remove('show', 'wmini'); winMini(o, false); } if (!document.querySelector('.ov.show')) document.body.style.overflow = ''; navDrop(id); }
+/* ===== Ô NHẬP MẬT KHẨU: hai chế độ che / hiện =====
+   Mọi ô <input type="password"> (kể cả ô nằm trong hộp thoại mở sau) tự có nút "👁 Hiện" ở bên phải.
+   Mặc định luôn che; bấm để thấy các kí tự vừa gõ, bấm lại để che. Rời khỏi trang thì tự che lại. */
+function nutHienMK(inp) {
+  if (inp.dataset.mk || !inp.parentNode) return; inp.dataset.mk = '1';
+  const w = document.createElement('span'); w.className = 'mk-o'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mk-nut'; w.appendChild(b);
+  const dat = hien => { inp.type = hien ? 'text' : 'password'; inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false; b.textContent = hien ? '🙈 Che' : '👁 Hiện'; b.title = hien ? 'Che mật khẩu' : 'Hiện mật khẩu đang nhập'; b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', hien ? 'true' : 'false'); };
+  dat(false); inp.cheMK = () => dat(false);
+  b.addEventListener('mousedown', e => e.preventDefault()); // giữ con trỏ (và bàn phím ảo) ở ô nhập
+  b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const v = [inp.selectionStart, inp.selectionEnd], f = document.activeElement === inp; dat(inp.type === 'password'); if (f) try { inp.setSelectionRange(v[0], v[1]); } catch (_) {} });
+}
+function theoDoiMK() {
+  const quet = g => { if (g.nodeType !== 1) return; if (g.matches('input[type=password]')) nutHienMK(g); g.querySelectorAll('input[type=password]').forEach(nutHienMK); };
+  quet(document.body); new MutationObserver(ds => ds.forEach(d => d.addedNodes.forEach(quet))).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) document.querySelectorAll('input[data-mk]').forEach(i => i.cheMK && i.cheMK()); });
+}
+if (document.body && typeof MutationObserver !== 'undefined') theoDoiMK(); else document.addEventListener('DOMContentLoaded', theoDoiMK);
 function askPassword(title, note) {
   return new Promise(res => {
     const ov = modal('pwBox', title, `<p>${note}</p><input type="password" class="inp" id="pwIn" autocomplete="off" placeholder="Nhập mật khẩu"><div class="fb" id="pwFb"></div>`,
@@ -471,7 +489,7 @@ const L = (vi, en, fr) => ({ vi, en, fr });
    TF(câu dẫn, [[mệnh đề, true/false, mức, giải thích], … 4 ý], hình?)
    SA(mức, 'num'|'set', 'đáp án', câu hỏi, lời giải, hình?)
    Luyện tập: MT ghép đôi · FL điền khuyết · MS nhiều đáp án · OD sắp xếp · CL phân loại */
-const LL = p => Array.isArray(p) ? L(p[0], p[1], p[1]) : L(p, p, p);
+const LL = p => Array.isArray(p) ? L(p[0], p[1], p[2] || p[1]) : L(p, p, p); // phần tử thứ 3 (nếu có) là tiếng Pháp
 const MC = (lv, q, o, e, img) => ({ lv, q: LL(q), o: o.map(LL), e: LL(e), ...(img ? { img } : {}) });
 const TF = (ctx, s, img) => ({ ctx: LL(ctx), s: s.map(([m, d, lv, e]) => [LL(m), d, lv, LL(e)]), ...(img ? { img } : {}) });
 const SA = (lv, type, a, q, e, img) => ({ lv, type, a: String(a), q: LL(q), e: LL(e), ...(img ? { img } : {}) });
@@ -587,16 +605,5 @@ const dec = v => String(v).replace('.', TEX_DEC);
 
 /* Nhãn số (1), (2)… và 4 ô biểu tượng – dùng chung cho các chương */
 const numLbl = (x, y, n, c = '#6a1070') => `<text x="${x}" y="${y}" font-size="20" font-weight="800" text-anchor="middle" fill="${c}">(${n})</text>`;
-/* 4 ô biểu tượng đánh số (1)–(4) */
-/* Hình vẽ riêng thay cho biểu tượng dễ gây hiểu nhầm (dùng trong icons4: e: ['VK', 'ONG', …])
-   VK = vi khuẩn hình que (có thành tế bào, vùng nhân, roi) – không dùng 🦠 vì biểu tượng này thường chỉ virus
-   ONG = ống nhòm (hai ống song song) – không dùng 🔭 (kính thiên văn) */
-const ICON_VE = {
-  VK: `<path d="M-34 -14 h50 a14 14 0 0 1 0 28 h-50 a14 14 0 0 1 0 -28z" fill="#ce93d8" stroke="#6a1b9a" stroke-width="4"/><path d="M-28 -6 h40 a6 6 0 0 1 0 12 h-40 a6 6 0 0 1 0 -12z" fill="#f3e5f5"/><path d="M-12 0 q6 -6 12 0 t12 0" stroke="#4a148c" stroke-width="3" fill="none" stroke-dasharray="3 2"/><path d="M30 0 q10 -12 20 0 t14 4" stroke="#6a1b9a" stroke-width="3" fill="none"/><text y="44" font-size="14" text-anchor="middle" fill="#4a148c">vi khuẩn</text>`,
-  ONG: `<rect x="-36" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="10" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="-12" y="-14" width="24" height="16" rx="4" fill="#607d8b"/><circle cx="-23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/><circle cx="23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/>`
-};
-IMGK.icons4 = ({ e = ['🌳', '🚲', '🐟', '🏠'] }) => {
-  let s = svgOpen(560, 170) + `<rect width="560" height="170" fill="#fbf6ea"/>`;
-  e.forEach((t, i) => { const x = 20 + i * 135; s += `<rect x="${x}" y="12" width="120" height="110" rx="14" fill="#fff" stroke="#c9b6d9" stroke-width="2"/>` + (ICON_VE[t] ? `<g transform="translate(${x + 60} 64)">${ICON_VE[t]}</g>` : `<text x="${x + 60}" y="92" font-size="62" text-anchor="middle">${t}</text>`) + numLbl(x + 60, 155, i + 1); });
-  return s + '</svg>';
-};
+/* Hình nhỏ vẽ riêng (ICON_VE), ô biểu tượng (icons4) và các hình lớn khác: xem js/hinh-ve.js */
+const ICON_VE = { ONG: `<rect x="-36" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="10" y="-26" width="26" height="46" rx="8" fill="#455a64"/><rect x="-12" y="-14" width="24" height="16" rx="4" fill="#607d8b"/><circle cx="-23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/><circle cx="23" cy="22" r="13" fill="#90caf9" stroke="#263238" stroke-width="4"/>` };

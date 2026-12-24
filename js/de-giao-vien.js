@@ -380,12 +380,14 @@ async function hinhPNG(spec, pts) {
   if (!spec) return '';
   if (spec.html) { const m = String(spec.html).match(/src="(data:image\/[^"]+)"/); return m ? m[1] : ''; }
   if (!IMGK[spec.k]) return '';
-  try { const svg = IMGK[spec.k](spec); return /<svg/.test(svg) ? await svgSangPNG(svg.slice(svg.indexOf('<svg')), pts) : ''; } catch (_) { return ''; }
+  try { const svg = svgCuoi(IMGK[spec.k](spec)); return /<svg/.test(svg) ? await svgSangPNG(svg.slice(svg.indexOf('<svg')), pts) : ''; } catch (_) { return ''; }
 }
 const xaoTron = a => shuffledIdx(a.length).map(i => a[i]);
+/* mức độ + mã năng lực KHTN gợi ý theo mức độ phổ biến trong bản đặc tả của Tổ (Biết – NT1, Hiểu – NT3, Vận dụng – TH4) */
+const nhanMuc = m => m ? ` [${{ B: 'Biết – NT1', H: 'Hiểu – NT3', V: 'Vận dụng – TH4' }[m] || m}]` : '';
 async function xuatCauHoiDocx(topicIds, cheDo) {
   const old = LANG; LANG = 'vi'; TEX_DEC = ',';
-  const T = o => texChu(tr(o)), ABCD = 'ABCDEFGH', DO = 'C00000';
+  const T = o => texChu(tr(o)).replace(/ ?\(video mô phỏng\)/g, ''), ABCD = 'ABCDEFGH', DO = 'C00000';
   const DANG = cheDo === 'kt' ? [['mc', 'PHẦN I. Trắc nghiệm nhiều phương án lựa chọn'], ['tf', 'PHẦN II. Trắc nghiệm đúng sai'], ['sa', 'PHẦN III. Trắc nghiệm trả lời ngắn']]
     : [['mc', 'Dạng 1. Nhiều phương án lựa chọn'], ['tf', 'Dạng 2. Đúng – sai'], ['sa', 'Dạng 3. Trả lời ngắn'], ['mt', 'Dạng 4. Ghép đôi'], ['fl', 'Dạng 5. Điền từ'],
       ['ms', 'Dạng 6. Nhiều đáp án đúng'], ['od', 'Dạng 7. Sắp xếp thứ tự'], ['cl', 'Dạng 8. Phân loại, xếp nhóm'], ['hs', 'Dạng 9. Chỉ ra trên hình'], ['ds', 'Dạng 10. Tình huống – dữ liệu']];
@@ -402,12 +404,12 @@ async function xuatCauHoiDocx(topicIds, cheDo) {
         const ds = B[p] || []; if (!ds.length) continue;
         b += P(ten + ` (${ds.length} câu)`, { b: true, c: DO, sz: 26 });
         for (const [i, q] of ds.entries()) {
-          tong++; const so = `Câu ${i + 1}. `, lv = q.lv ? ` [${{ B: 'Biết', H: 'Hiểu', V: 'Vận dụng' }[q.lv] || q.lv}]` : '';
+          tong++; const so = `Câu ${i + 1}. `, lv = nhanMuc(q.lv);
           if (p === 'mc') {
             const dung = q.a || 0, ord = xaoTron(q.o.map((_, j) => j));
             b += PL(so, T(q.q) + lv) + await hinh(q.img) + ord.map((oi, j) => P(`${ABCD[j]}. ${T(q.o[oi])}`)).join('') + DA(ABCD[ord.indexOf(dung)]) + LG(q.e);
           } else if (p === 'tf') {
-            b += PL(so, T(q.ctx)) + await hinh(q.img) + q.s.map((x, j) => P(`${'abcd'[j]}) ${T(x[0])}`)).join('');
+            b += PL(so, T(q.ctx)) + await hinh(q.img) + q.s.map((x, j) => P(`${'abcd'[j]}) ${T(x[0])}${nhanMuc(x[2])}`)).join('');
             b += DA(q.s.map((x, j) => `${'abcd'[j]}) ${x[1] ? 'Đúng' : 'Sai'}`).join('   ')) + q.s.map((x, j) => x[3] && T(x[3]) ? PL(`Giải thích ${'abcd'[j]}): `, T(x[3]), { i: true, c: '1F4E79' }) : '').join('');
           } else if (p === 'sa') {
             b += PL(so, T(q.q) + lv) + await hinh(q.img) + DA(String(q.a).replace('.', ',') + (q.type === 'set' ? ' (dãy số theo thứ tự tăng dần)' : '')) + LG(q.e);
@@ -422,7 +424,8 @@ async function xuatCauHoiDocx(topicIds, cheDo) {
             if (q.bank) b += PL('Từ gợi ý: ', xaoTron(tu.concat(q.bank.map(x => T(x)))).join(' / '), { i: true });
             b += DA((q.a || []).map((x, j) => { const v = String(tr(x)).split('|'); return `(${j + 1}) ${v[0]}${v.length > 1 ? ' (chấp nhận: ' + v.slice(1).join(', ') + ')' : ''}`; }).join(';  '));
           } else if (p === 'ms') {
-            b += PL(so, T(q.q) + ' (chọn TẤT CẢ phương án đúng)') + q.o.map((o, j) => P(`${ABCD[j]}. ${T(o)}`)).join('') + DA((q.a || []).map(j => ABCD[j]).join(', '));
+            const ord = xaoTron(q.o.map((_, j) => j));
+            b += PL(so, T(q.q) + ' (chọn TẤT CẢ phương án đúng)') + ord.map((oi, j) => P(`${ABCD[j]}. ${T(q.o[oi])}`)).join('') + DA((q.a || []).map(j => ABCD[ord.indexOf(j)]).sort().join(', '));
           } else if (p === 'od') {
             const ord = xaoTron(q.o.map((_, j) => j));
             b += PL(so, T(q.q)) + ord.map((oi, j) => P(`${ABCD[j]}. ${T(q.o[oi])}`)).join('') + DA(q.o.map((_, j) => ABCD[ord.indexOf(j)]).join(' → '));

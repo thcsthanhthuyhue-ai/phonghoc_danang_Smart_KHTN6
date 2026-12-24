@@ -516,7 +516,7 @@ function showQ0() {
   const chk = EX.checked[k];
   if (BT_DANG.includes(x.p)) h += baiTapThemHTML(x, it, a, k, chk);
   if (x.p === 'mc') h += `<div class="mcopts">` + EX.ord[k].map((oi, pos) => { let c = a === oi ? 'sel' : ''; if (chk) { if (oi === it.a) c += ' key'; if (a === oi && oi !== it.a) c += ' wrongsel'; } return `<button class="opt ${c}" data-o="${oi}"><span class="L">${LETTERS[pos]}.</span><span>${texify(tr(it.o[oi]))}</span></button>`; }).join('') + `</div>`;
-  if (x.p === 'tf') h += `<table class="tf">` + it.s.map((s, j) => { const v = a[j]; const mark = chk ? (v === s[1] ? ' <span class="rv-ok">✔</span>' : ' <span class="rv-no">✘ ' + (s[1] ? ui('T') : ui('F')) + '</span>') : ''; return `<tr><td class="s">${'abcd'[j]}) ${texify(tr(s[0]))}${mark}${chk && s[3] ? `<div class="explain">💡 ${texify(tr(s[3]))}</div>` : ''}</td><td><div class="yn"><button data-j="${j}" data-v="1" class="${v === true ? 'selT' : ''}">${ui('T')}</button><button data-j="${j}" data-v="0" class="${v === false ? 'selF' : ''}">${ui('F')}</button></div></td></tr>`; }).join('') + `</table>`;
+  if (x.p === 'tf') h += `<table class="tf">` + it.s.map((s, j) => { const v = a[j]; const mark = chk ? (v === s[1] ? ' <span class="rv-ok">✔</span>' : ' <span class="rv-no">✘ ' + (s[1] ? ui('T') : ui('F')) + '</span>') : ''; return `<tr><td class="s">${'abcd'[j]}) ${texify(tr(s[0]))}${mark}${chk ? `<div class="explain">${s[3] ? `💡 ${texify(tr(s[3]))} ` : ''}<span class="lv">${tr(UI.levels[s[2]] || '')}</span></div>` : ''}</td><td><div class="yn"><button data-j="${j}" data-v="1" class="${v === true ? 'selT' : ''}">${ui('T')}</button><button data-j="${j}" data-v="0" class="${v === false ? 'selF' : ''}">${ui('F')}</button></div></td></tr>`; }).join('') + `</table>`;
   if (x.p === 'sa') h += `<div class="sa"><label class="lbl">${ui('answer')}:</label><input id="saIn" maxlength="4" inputmode="none" autocomplete="off" value="${esc(a)}"><span class="boxes" id="saBx"></span></div>${chk && !test ? '' : banPhimAo()}`;
   h += `</div>`;
   if (chk) {
@@ -525,7 +525,7 @@ function showQ0() {
     if (x.p === 'sa') verdict = saCorrect(it, a) ? ui('correct') : ui('wrong') + ' ' + ui('keyAns') + ': <b>' + dispAns(it.a) + '</b>';
     if (x.p === 'tf') { const n = it.s.filter((s, j) => a[j] === s[1]).length; verdict = ui('right4', { k: n }); }
     if (BT_DANG.includes(x.p)) { const [o, n] = chamThem(x, it, a); verdict = o === n ? ui('correct') : ui('rightOf', { k: o, n }); }
-    h += `<div class="explain big"><b>${verdict}</b>${it.e ? `<br>💡 <b>${ui('explain')}:</b> ${texify(tr(it.e))}` : ''}<span class="lv">${tr(UI.levels[it.lv || (it.s && it.s[0][2])] || '')}</span></div>`;
+    h += `<div class="explain big"><b>${verdict}</b>${it.e ? `<br>💡 <b>${ui('explain')}:</b> ${texify(tr(it.e))}` : ''}${it.lv ? `<span class="lv">${tr(UI.levels[it.lv] || '')}</span>` : ''}</div>`;
   }
   const body = $('#exBody'); body.innerHTML = h; $('#exam').scrollTop = 0;
   const lockAns = test ? false : !!chk;
@@ -760,7 +760,7 @@ function reviewHTML(rec, lang) {
     if (BT_DANG.includes(p)) { h += `<div class="qq rv"><p class="qt"><b class="n">${ui('q')} ${k + 1}.</b> ${p === 'fl' ? ui('p5ask') : texify(tr(it.q))}</p>${p === 'ds' ? IMG(it.img) : ''}${baiTapThemHTML({ t, p, i }, it, a, k, true, rec.ord)}</div>`; LANG = L0; TEX_DEC = D0; return; }
     h += `<div class="qq rv ${en ? 'enq' : ''}">${en ? '<div class="enbadge">🇬🇧 English</div>' : ''}<p class="qt"><b class="n">${ui('q')} ${k + 1}.</b> ${texify(tr(p === 'tf' ? it.ctx : it.q))}</p>${IMG(it.img)}`;
     if (p === 'mc') h += `<div class="mcopts">` + rec.ord[k].map((oi, pos) => `<button class="opt ${oi === it.a ? 'key' : ''} ${a === oi ? (oi === it.a ? 'sel' : 'wrongsel') : ''}" tabindex="-1"><span class="L">${LETTERS[pos]}.</span><span>${texify(tr(it.o[oi]))}</span></button>`).join('') + `</div>`;
-    if (p === 'tf') h += `<table class="tf">` + it.s.map((s, j) => `<tr><td class="s">${'abcd'[j]}) ${texify(tr(s[0]))}${s[3] ? `<div class="explain">💡 ${texify(tr(s[3]))}</div>` : ''}</td><td class="nowrap">${ui('yourAns')}: <b>${a[j] === null ? '—' : a[j] ? ui('T') : ui('F')}</b><br>${ui('keyAns')}: <b class="${a[j] === s[1] ? 'rv-ok' : 'rv-no'}">${s[1] ? ui('T') : ui('F')}</b></td></tr>`).join('') + `</table>`;
+    if (p === 'tf') h += `<table class="tf">` + it.s.map((s, j) => `<tr><td class="s">${'abcd'[j]}) ${texify(tr(s[0]))}<div class="explain">${s[3] ? `💡 ${texify(tr(s[3]))} ` : ''}<span class="lv">${tr(UI.levels[s[2]] || '')}</span></div></td><td class="nowrap">${ui('yourAns')}: <b>${a[j] === null ? '—' : a[j] ? ui('T') : ui('F')}</b><br>${ui('keyAns')}: <b class="${a[j] === s[1] ? 'rv-ok' : 'rv-no'}">${s[1] ? ui('T') : ui('F')}</b></td></tr>`).join('') + `</table>`;
     if (p === 'sa') h += `<p>${ui('yourAns')}: <b>${esc(dispAns(a || '—'))}</b> · ${ui('keyAns')}: <b class="${saCorrect(it, a) ? 'rv-ok' : 'rv-no'}">${dispAns(it.a)}</b></p>`;
     if (it.e) h += `<div class="explain">💡 ${texify(tr(it.e))}</div>`;
     h += `</div>`; LANG = L0; TEX_DEC = D0;
