@@ -81,6 +81,7 @@ async function cityStart(mode, topic) {
       try { installExam(e, await CITY.examBank(e._id)); } catch (er) { return feedback($('#sFb'), 'bad', '✘ ' + esc(er.message)); }
       cfg = { minutes: e.minutes, show: !!e.show, en: e.en || null, need: e.need || [12, 5, 6], examId: e._id, examSchool: e.school, examOwner: e.ownerUid || '' };
     }
+    $('#sGo').disabled = true; if (!cfg) await Promise.race([loadSettings(), new Promise(z => setTimeout(z, 4000))]); // lấy cài đặt chung mới nhất (phần tiếng Anh, thời gian…) trước khi ra đề
     closeModal('startBox'); startExam(mode, pick, info, cfg);
   };
 }
@@ -365,7 +366,7 @@ function buildPaper0(topic, cfg) {
   const parts = { mc: [], tf: [], sa: [] };
   if (topic === 'GV' || /^EX_/.test(topic)) {
     const nd = cfg && cfg.need || [12, 5, 6], need = { mc: nd[0], tf: nd[1], sa: nd[2] }, enCfg = cfg ? cfg.en : SET.en, wantEn = enCfg && enCfg.mode && enCfg.mode !== 'none';
-    ['mc', 'tf', 'sa'].forEach(p => { let ord = shuffledIdx(BANKS[topic][p].length); if (wantEn) ord = ord.filter(i => BANKS[topic][p][i].en).concat(ord.filter(i => !BANKS[topic][p][i].en)).slice(0, need[p]); ord.slice(0, need[p]).forEach(i => parts[p].push({ t: topic, p, i })); });
+    ['mc', 'tf', 'sa'].forEach(p => { let ord = shuffledIdx(BANKS[topic][p].length); if (wantEn) ord = ord.filter(i => BANKS[topic][p][i].en).concat(ord.filter(i => !BANKS[topic][p][i].en)).slice(0, need[p]); else ord = ord.filter(i => !BANKS[topic][p][i].en).concat(ord.filter(i => BANKS[topic][p][i].en)); /* khai 'Không có' tiếng Anh: câu [EN] chỉ dùng khi thiếu câu tiếng Việt */ ord.slice(0, need[p]).forEach(i => parts[p].push({ t: topic, p, i })); });
     ['mc', 'tf', 'sa'].forEach(p => parts[p] = shuffledIdx(parts[p].length).map(i => parts[p][i]));
   } else if (!isCH(topic)) {
     ['mc', 'tf', 'sa'].forEach(p => shuffledIdx(BANKS[topic][p].length).forEach(i => parts[p].push({ t: topic, p, i })));
