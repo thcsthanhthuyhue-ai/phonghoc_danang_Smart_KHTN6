@@ -127,7 +127,6 @@ const LS_RES = 'PDLA_KHTN6_results', LS_ROSTER = 'PDLA_KHTN6_roster', LS_PW = 'P
   LS_SET = 'PDLA_KHTN6_settings', LS_BK = 'PDLA_KHTN6_backend', LS_VIS = 'PDLA_KHTN6_visits', LS_LANG = 'PDLA_KHTN6_lang', LS_MUTE = 'PDLA_KHTN6_mute';
 const EMBED = (() => { try { return JSON.parse(JSON.stringify(window.APP_CFG || {})); } catch (_) { return {}; } })();
 const DEF_SET = { testMinutes: 45, practiceMinutes: 45, showAnswers: false, graceSec: 6, fullscreen: true, source: 'both' };
-const VISIT_BASE = 11200; // số lượt truy cập ban đầu
 const LS_GV = 'PDLA_KHTN6_gvbank';
 let SET = Object.assign({}, DEF_SET, EMBED.settings || {}, store.get(LS_SET, {}));
 const BK = () => Object.assign({ backend: 'local', sheetUrl: '', fb: { apiKey: '', projectId: '' } }, EMBED, store.get(LS_BK, {}));
@@ -298,7 +297,7 @@ async function countVisit() {
     if (s) { store.set('PDLA_KHTN6_visits_pending', 0); store.set(SRV, { total: s.total, today: s.today, day }); VISITS = s; updVisits(); }
   } catch (_) { store.set('PDLA_KHTN6_visits_pending', cho); }
 }
-const visTotal = () => VISITS ? VISIT_BASE + VISITS.total : VISIT_BASE;
+const visTotal = () => VISITS ? VISITS.total : 0;
 function updVisits() { const b = $('#hdVisits'); if (b) b.innerHTML = `👁 <b>${visTotal().toLocaleString('vi-VN')}</b> <span class="hide-sm">${ui('visits')}</span>`; }
 function showVisits() {
   modal('visBox', '👁 ' + ui('visitsTitle'), `<div class="scorebox"><div>${ui('allTime')}<b>${visTotal().toLocaleString('vi-VN')}</b></div><div>${ui('today')}<b>${VISITS ? VISITS.today.toLocaleString('vi-VN') : '…'}</b></div></div>${VISITS && !VISITS.server ? `<p class="note">${ui('localCount')}</p>` : ''}`, `<button class="btn main" onclick="closeModal('visBox')">${ui('close')}</button>`, true);
@@ -1186,7 +1185,7 @@ function renderAdmin(tab) {
   $('#sTest').onclick = async () => {
     if (JSON.stringify(readBK()) !== JSON.stringify(BK()) && !await requireSuper('Đổi cấu hình máy chủ để kiểm tra kết nối.')) return;
     store.set(LS_BK, readBK()); store.set('PDLA_KHTN6_sheetKey', $('#gKey').value); sessionStorage.removeItem('PDLA_fb_anon');
-    try { const v = await NET.hit(false); if (!v) return feedback($('#sFb'), 'info', 'Đang ở chế độ "Chỉ máy này".'); feedback($('#sFb'), 'good', `✔ Kết nối thành công. Máy chủ ghi nhận ${(VISIT_BASE + v.total).toLocaleString('vi-VN')} lượt truy cập (đã gồm ${VISIT_BASE.toLocaleString('vi-VN')} lượt ban đầu).`); }
+    try { const v = await NET.hit(false); if (!v) return feedback($('#sFb'), 'info', 'Đang ở chế độ "Chỉ máy này".'); feedback($('#sFb'), 'good', `✔ Kết nối thành công. Máy chủ ghi nhận ${(v.total).toLocaleString('vi-VN')} lượt truy cập.`); }
     catch (e) { feedback($('#sFb'), 'bad', '✘ Không kết nối được: ' + esc(e.message)); }
   };
   $('#gCode').onclick = () => download(new Blob([APPS_SCRIPT], { type: 'text/plain;charset=utf-8' }), 'MayChu_PhongDoLuongAo_AppsScript.gs.txt');
