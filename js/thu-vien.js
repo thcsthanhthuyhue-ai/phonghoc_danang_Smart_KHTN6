@@ -419,7 +419,7 @@ function winMini(ov, on) { // thu nhỏ thành thanh nhỏ ở đáy màn hình;
 }
 function winBind(ov, close) { // gắn 3 nút cho một cửa sổ (modal hoặc màn hình toàn phần tự vẽ)
   const mn = ov.querySelector('.wmin'), mx = ov.querySelector('.wmax'), bk = ov.querySelector('.wback');
-  if (mn) mn.onclick = e => { e.stopPropagation(); winMini(ov, !ov.classList.contains('wmini')); };
+  if (mn) mn.onclick = e => { e.stopPropagation(); winMini(ov, !ov.classList.contains('wmini')); if (ov.id === 'exam' && typeof AC !== 'undefined' && AC.on && ov.classList.contains('wmini')) AC.away('mini'); }; // đang kiểm tra mà thu nhỏ bài thi = rời màn hình
   if (mx) mx.onclick = e => { e.stopPropagation(); if (ov.classList.contains('wmini')) return winMini(ov, false); ov.classList.toggle('wmaxi'); mx.textContent = ov.classList.contains('wmaxi') ? '❐' : '☐'; };
   if (bk) bk.onclick = e => { e.stopPropagation(); if (ov.classList.contains('wmini')) return winMini(ov, false); if (typeof ov._back === 'function' && ov._back() !== false) return; close(); };
   const head = ov.querySelector('.ph, .wtop'); if (head) head.addEventListener('click', e => { if (ov.classList.contains('wmini') && !e.target.closest('button')) winMini(ov, false); });

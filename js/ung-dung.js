@@ -819,7 +819,7 @@ function showResult(rec, g, sent) {
     ${sent === 'sent' ? '<br>' + ui('sent') : sent === 'fail' ? '<br>' + ui('sendFail') : ''}</p>
     ${canReview ? reviewHTML(rec) : `<div class="fb show info">🔒 ${ui('reviewHidden')}</div>`}</div>`;
   const ov = modal('exam', '📊 ' + ui('result') + ' – ' + esc(topicName(rec.topic)), '', `<button class="btn ghost" onclick="closeModal('exam')">${ui('close')}</button><button class="btn main" id="rvAgain">${ui('again')}</button>`);
-  ov.classList.remove('testmode');
+  ov.classList.remove('testmode'); winMini(ov, false); // bài bị thu khi đang thu nhỏ: mở lại để thấy kết quả
   ov.querySelector('.pb').outerHTML = h;
   $('#rvAgain').onclick = () => { closeModal('exam'); openStart(rec.mode, rec.topic); };
   if (rec.score10 >= 8) confetti(rec.score10 >= 9);
@@ -858,13 +858,13 @@ const AC = {
   thieuFull() { return SET.fullscreen && canFull() && !AC.noFull && !isFull(); },
   /* HS đã quay lại trong số giây cho phép (kể cả vừa bấm "Cắt"/"Thoát" cuộc gọi, tin nhắn) → tự làm bài tiếp */
   back() {
-    if (!EX || !EX.awayAt || AC.why === 'print') return false;
+    if (!EX || !EX.awayAt || AC.why === 'print' || AC.why === 'mini') return false; // 'mini': phải bấm nút quay lại
     if (document.hidden || !document.hasFocus() || AC.small()) return false;
     if (AC.thieuFull()) { // đã quay lại nhưng trình duyệt mất toàn màn hình: phải chạm nút, cho đếm lại từ đầu một lần
       if (AC.why !== 'fullscreen') { AC.why = 'fullscreen'; EX.awayAt = Date.now(); saveProg(); }
       return false;
     }
-    AC.tiep(); return true;
+    AC.tiep(); toast(`⚠️ Em vừa rời màn hình kiểm tra${EX.warns ? ` (lần ${EX.warns})` : ''}. Rời quá ${SET.graceSec} giây là bài tự nộp.`); return true;
   },
   tiep() {
     // điện thoại: chỉ bị che thoáng qua (chuông gọi, thông báo) mà không mở ứng dụng khác → không tính là vi phạm
@@ -930,6 +930,7 @@ function showGuard() {
     if (Date.now() - EX.awayAt > SET.graceSec * 1000) return autoSubmit('away');
     if (SET.fullscreen && canFull() && !isFull()) { AC.t0 = Date.now() - 2000; goFull(); }
     if (AC.small()) { toast(laCamUng() ? '⚠️ Hãy tắt cửa sổ nổi / chia đôi màn hình và mở trình duyệt toàn màn hình.' : '⚠️ Hãy phóng to cửa sổ trình duyệt (nút ☐ hoặc phím F11) rồi bấm lại.'); return; }
+    const wx = $('#exam'); if (wx && wx.classList.contains('wmini')) winMini(wx, false); 
     AC.tiep();
   };
 }
