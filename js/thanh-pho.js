@@ -96,10 +96,12 @@ function forceChangePw(title) {
   });
 }
 /* xác nhận lại bằng mật khẩu của chính tài khoản trước thao tác thay đổi */
+let REAUTH_LOI = ''; // lí do lần xác nhận mật khẩu gần nhất không thành công
 async function cityReauth(what) {
+  REAUTH_LOI = '';
   const pw = await askPassword('🛡 Xác nhận thay đổi', `${what}<br>Nhập <b>mật khẩu tài khoản</b> của thầy/cô để xác nhận:`);
-  if (pw === null) return false;
-  try { await CITY.signIn(CITY.U.email, pw); return true; } catch (e) { toast('✘ ' + e.message + ' – chưa thay đổi gì'); return false; }
+  if (pw === null) { REAUTH_LOI = 'chưa nhập mật khẩu xác nhận'; return false; }
+  try { await CITY.signIn(CITY.U.email, pw); return true; } catch (e) { REAUTH_LOI = e.message; toast('✘ ' + e.message + ' – chưa thay đổi gì'); return false; }
 }
 
 /* ================== QUẢN TRỊ – CHẾ ĐỘ THÀNH PHỐ ================== */
@@ -370,7 +372,7 @@ async function cSet(box) {
   $('#gsEn').onchange = sync; sync();
   $('#gsSave').onclick = async () => {
     const s = Object.assign({}, SET, { testMinutes: +$('#gsM').value || 45, practiceMinutes: +$('#gsP').value || 45, graceSec: +$('#gsG').value || 6, showAnswers: $('#gsS').checked, fullscreen: $('#gsF').checked, en: { mode: $('#gsEn').value, value: +$('#gsEv').value || 0 } });
-    if (!await cityReauth('Lưu cài đặt chung cho toàn hệ thống.')) return;
+    if (!await cityReauth('Lưu cài đặt chung cho toàn hệ thống.')) return feedback($('#gsFb'), 'bad', `✘ <b>CHƯA LƯU</b>: ${esc(REAUTH_LOI)}.<br>Hãy bấm lưu lại và nhập đúng mật khẩu của tài khoản <b>${esc(CITY.U ? CITY.U.email : '')}</b> (mật khẩu dùng khi đăng nhập). Máy chủ vẫn đang lưu – phần tiếng Anh: <b>${enLabel(SET.en) || 'Không có'}</b>.`);
     try { await CITY.set('config/settings', { json: JSON.stringify(s) }); const ok = await loadSettings(), dung = ok && JSON.stringify(SET.en) === JSON.stringify(s.en); if (ok && !dung) feedback($('#gsFb'), 'bad', `✘ Máy chủ chưa nhận lựa chọn mới, vẫn đang lưu: <b>${enLabel(SET.en) || 'Không có'}</b>. Hãy bấm lưu lại.`); else bao(ok, '✔ Đã lưu. '); if (dung) toast('✔ Đã lưu'); } catch (e) { feedback($('#gsFb'), 'bad', '✘ Chưa lưu được: ' + esc(e.message)); toast('✘ ' + e.message); }
   };
 }
