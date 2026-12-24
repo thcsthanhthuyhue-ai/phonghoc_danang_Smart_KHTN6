@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 16. Hỗn hợp các chất | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🥤 Pha trộn với nước</button><button data-tab="t2">🌡 Độ tan và nhiệt độ</button><button data-tab="t3">🧪 Tinh khiết hay hỗn hợp?</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Thêm một chất vào cốc nước rồi khuấy</h2><p style="margin:0">Quan sát kết quả: <b>dung dịch</b> (trong suốt, đồng nhất), <b>huyền phù</b> (hạt chất rắn lơ lửng, để lâu lắng xuống) hay <b>nhũ tương</b> (giọt chất lỏng phân tán, để lâu tách lớp).</p></div><div class="grid2"><div class="card"><svg id="cup" class="stage" viewBox="0 0 400 340"></svg><div class="row"><button class="btn main" id="stir">🥄 Khuấy</button><button class="btn" id="wait">⏳ Để yên 10 phút</button><button class="btn ghost" id="empty">🗑 Đổ cốc</button></div></div><div class="card"><h3>Chọn chất cho vào nước</h3><div class="seg" id="subs"></div><div class="fb" id="mixFb"></div><div class="tablewrap"><table class="data" id="mixT"><tr><th>Chất</th><th>Kết quả</th><th>Loại hỗn hợp</th></tr></table></div></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Hoà tan đường hay muối – nhiệt độ ảnh hưởng thế nào?</h2><p style="margin:0">Cốc chứa <b>100 g nước</b>. Chọn chất, chọn nhiệt độ, thêm từng thìa (mỗi thìa 10 g). Khi chất không tan thêm được nữa, dung dịch đã <b>bão hoà</b> – chất rắn đọng lại ở đáy cốc. Số liệu độ tan lấy theo bảng độ tan thực nghiệm.</p></div><div class="grid2"><div class="card"><svg id="sol" class="stage" viewBox="0 0 400 320"></svg><div class="row"><button class="btn main" id="add">➕ Thêm 1 thìa (10 g)</button><button class="btn ghost" id="reset">↺ Làm lại</button></div></div><div class="card"><div class="seg" id="chat"><button class="on" data-c="duong">🍬 Đường</button><button data-c="muoi">🧂 Muối ăn</button></div><label class="lbl">Nhiệt độ nước: <span class="pill" id="tv"></span></label><input type="range" id="temp" min="0" max="100" step="10" value="20"><p class="big" id="solT"></p><div class="fb" id="solFb"></div><svg id="chart" class="stage" style="margin-top:8px"></svg><p class="cap">Độ tan (g chất / 100 g nước) theo nhiệt độ: tím – đường, xanh – muối ăn.</p></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Chất tinh khiết và hỗn hợp</h2><p style="margin:0"><b>Chất tinh khiết</b> chỉ chứa một chất, có tính chất xác định. <b>Hỗn hợp</b> chứa từ hai chất trở lên. Hỗn hợp <b>đồng nhất</b> có thành phần giống nhau ở mọi vị trí; hỗn hợp <b>không đồng nhất</b> thì không.</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 16. Hỗn hợp các chất</h2><ol><li><b>Chất tinh khiết</b> chỉ chứa một chất; <b>hỗn hợp</b> chứa từ hai chất trở lên.</li><li>Hỗn hợp <b>đồng nhất</b>: thành phần giống nhau ở mọi vị trí (dung dịch muối, không khí). Hỗn hợp <b>không đồng nhất</b>: huyền phù, nhũ tương…</li><li><b>Dung dịch</b> = dung môi + chất tan (đồng nhất); <b>huyền phù</b>: hạt rắn lơ lửng; <b>nhũ tương</b>: giọt chất lỏng phân tán trong chất lỏng khác.</li><li>Mỗi chất có khả năng tan khác nhau; với nhiều chất rắn (như đường), nhiệt độ càng cao thì tan càng nhiều.</li></ol><div class="key">🔑 Dung dịch trong suốt – huyền phù lắng cặn – nhũ tương tách lớp.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const SUB = { muoi: ['🧂 Muối ăn', 'dd', '#ffffff'], duong: ['🍬 Đường', 'dd', '#ffffff'], con: ['🍶 Cồn (rượu)', 'dd', '#ffffff'], cat: ['🏖 Cát', 'hp', '#c8a26b'], phan: ['🖍 Bột phấn', 'hp', '#f5f5f5'], dau: ['🫒 Dầu ăn', 'nt', '#f9d342'], sua: ['🥛 Sữa tươi', 'nt', '#fffdf5'] };
+const KIND = { dd: 'Dung dịch', hp: 'Huyền phù', nt: 'Nhũ tương' };
+(function () {
+  const svg = $('#cup'); let cur = null, stirred = false, settled = false;
+  $('#subs').innerHTML = Object.keys(SUB).map(k => `<button data-k="${k}">${SUB[k][0]}</button>`).join('');
+  function draw() {
+    let s = '<rect width="400" height="340" fill="#fdfbff"/><path d="M110 40 L130 300 Q200 320 270 300 L290 40" fill="none" stroke="#90a4ae" stroke-width="5"/>';
+    s += '<path d="M118 110 L132 296 Q200 314 268 296 L282 110Z" fill="#bbdefb" opacity=".75"/>';
+    if (cur) { const [n, k, c] = SUB[cur], R = seeded(9);
+      if (!stirred) { if (k === 'nt') s += `<ellipse cx="200" cy="112" rx="80" ry="8" fill="${c}"/>`; else for (let i = 0; i < 60; i++) s += `<circle cx="${150 + R() * 100}" cy="${280 + R() * 14}" r="${k === 'dd' ? 2.5 : 3.5}" fill="${c === '#ffffff' ? '#cfd8dc' : c}"/>`; }
+      else if (k === 'dd') s += '<path d="M118 110 L132 296 Q200 314 268 296 L282 110Z" fill="#e3f2fd" opacity=".5"/>';
+      else if (k === 'hp') { for (let i = 0; i < 90; i++) { const y = settled ? 270 + R() * 26 : 120 + R() * 170; s += `<circle cx="${135 + R() * 130}" cy="${y}" r="3" fill="${c}" stroke="#8d6e63" stroke-width=".5"/>`; } }
+      else { if (settled) s += `<path d="M120 110 L124 150 L276 150 L282 110Z" fill="${c}" opacity=".9"/>`; else for (let i = 0; i < 80; i++) s += `<circle cx="${135 + R() * 130}" cy="${120 + R() * 170}" r="${2 + R() * 3}" fill="${c}" opacity=".9"/>`; }
+      s += `<text x="200" y="30" text-anchor="middle" font-size="18" font-weight="700">${n} + nước</text>`; }
+    svg.innerHTML = s;
+  }
+  $$('#subs button').forEach(b => b.onclick = () => { cur = b.dataset.k; stirred = settled = false; $$('#subs button').forEach(x => x.classList.toggle('on', x === b)); feedback($('#mixFb'), 'info', 'Bấm 🥄 Khuấy để trộn đều.'); draw(); });
+  $('#stir').onclick = () => { if (!cur) return toast('Hãy chọn một chất trước'); stirred = true; settled = false; draw();
+    const k = SUB[cur][1]; feedback($('#mixFb'), 'info', k === 'dd' ? 'Chất tan hết, cốc nước trong suốt.' : k === 'hp' ? 'Các hạt chất rắn lơ lửng, nước bị đục.' : 'Chất lỏng phân tán thành những giọt nhỏ, hỗn hợp đục.'); };
+  $('#wait').onclick = () => { if (!cur || !stirred) return toast('Hãy chọn chất và khuấy trước'); settled = true; draw(); const [n, k] = SUB[cur];
+    const msg = { dd: 'Để lâu vẫn trong suốt, đồng nhất ⇒ <b>dung dịch</b>. Chất bị hoà tan là <b>chất tan</b>, nước là <b>dung môi</b>.', hp: 'Để lâu, chất rắn lắng xuống đáy ⇒ <b>huyền phù</b> (hỗn hợp không đồng nhất).', nt: 'Để lâu, chất lỏng tách thành lớp riêng ⇒ <b>nhũ tương</b> (hỗn hợp không đồng nhất).' }[k];
+    feedback($('#mixFb'), 'good', msg);
+    if (![...$$('#mixT td:first-child')].some(td => td.textContent === n)) { const tr = document.createElement('tr'); tr.innerHTML = `<td>${n}</td><td>${k === 'dd' ? 'tan hết, trong suốt' : k === 'hp' ? 'lắng cặn' : 'tách lớp'}</td><td><b>${KIND[k]}</b></td>`; $('#mixT').appendChild(tr); } };
+  $('#empty').onclick = () => { cur = null; stirred = settled = false; $$('#subs button').forEach(x => x.classList.remove('on')); draw(); };
+  draw();
+})();
+/* Bảng độ tan (g/100 g nước) – số liệu thực nghiệm */
+const DT = { duong: [[0, 179], [20, 204], [40, 238], [60, 287], [80, 362], [100, 487]], muoi: [[0, 35.7], [20, 35.9], [40, 36.4], [60, 37.1], [80, 38.0], [100, 39.2]] };
+const doTan = (c, t) => { const a = DT[c]; for (let i = 1; i < a.length; i++) if (t <= a[i][0]) return a[i - 1][1] + (a[i][1] - a[i - 1][1]) * (t - a[i - 1][0]) / (a[i][0] - a[i - 1][0]); return a[a.length - 1][1]; };
+(function () {
+  let c = 'duong', m = 0; const svg = $('#sol');
+  function draw() {
+    const t = +$('#temp').value, S = doTan(c, t), tan = Math.min(m, S), du = Math.max(0, m - S);
+    $('#tv').textContent = t + ' °C';
+    let s = '<rect width="400" height="320" fill="#fdfbff"/><path d="M110 40 L125 290 Q200 306 275 290 L290 40" fill="none" stroke="#90a4ae" stroke-width="5"/>';
+    const hot = Math.round(255 - t * 1.6); s += `<path d="M116 100 L126 286 Q200 302 274 286 L284 100Z" fill="rgb(255,${hot},${hot})" opacity=".35"/>`;
+    const R = seeded(4); for (let i = 0; i < Math.min(140, du / 2); i++) s += `<rect x="${135 + R() * 130}" y="${278 - R() * Math.min(30, du / 6)}" width="4" height="4" fill="${c === 'duong' ? '#fff' : '#eceff1'}" stroke="#90a4ae" stroke-width=".6"/>`;
+    s += `<text x="200" y="30" text-anchor="middle" font-size="17" font-weight="700">100 g nước ở ${t} °C</text>`;
+    svg.innerHTML = s;
+    $('#solT').innerHTML = `Đã cho ${m} g · đã tan ${fmt(tan, 0)} g`;
+    if (m === 0) feedback($('#solFb'), 'info', `Ở ${t} °C, 100 g nước hoà tan tối đa khoảng <b>${fmt(S, 0)} g</b> ${c === 'duong' ? 'đường' : 'muối ăn'}.`);
+    else if (du > 0) feedback($('#solFb'), 'bad', `Dung dịch đã <b>bão hoà</b>: còn ${fmt(du, 0)} g không tan đọng ở đáy. Thử tăng nhiệt độ xem sao!`);
+    else feedback($('#solFb'), 'good', `Chất tan hết. Có thể hoà tan thêm khoảng ${fmt(S - m, 0)} g nữa.`);
+    const g = doThi($('#chart'), { w: 420, h: 220, xMax: 100, yMax: 500, xLab: 't (°C)', yLab: 'g/100 g nước', ds: [{ pts: DT.duong, mau: '#8e1f8f' }, { pts: DT.muoi, mau: '#1565c0' }], diem: [[t, S, '#c2185b']] });
+  }
+  $$('#chat button').forEach(b => b.onclick = () => { c = b.dataset.c; m = 0; $$('#chat button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('#add').onclick = () => { m += 10; draw(); }; $('#reset').onclick = () => { m = 0; draw(); }; $('#temp').oninput = draw; draw();
+})();
+sortGame($('#g1'), [{ t: '💧 Nước cất', bin: 0 }, { t: '🧂 Muối ăn tinh khiết', bin: 0 }, { t: '🫧 Khí oxygen', bin: 0 }, { t: '🍬 Đường kính trắng tinh khiết', bin: 0 },
+  { t: '🌬 Không khí', bin: 1 }, { t: '🌊 Nước biển', bin: 1 }, { t: '🥛 Sữa', bin: 1 }, { t: '🍋 Nước chanh đường', bin: 1 }, { t: '🟤 Nước bùn', bin: 1 }], ['Chất tinh khiết', 'Hỗn hợp']);
+sortGame($('#g2'), [{ t: '🧂 Nước muối', bin: 0 }, { t: '🍬 Nước đường', bin: 0 }, { t: '🌬 Không khí', bin: 0 }, { t: '🟤 Nước phù sa', bin: 1, e: 'Huyền phù.' }, { t: '🫒 Dầu ăn lắc với nước', bin: 1, e: 'Nhũ tương.' }, { t: '🥗 Đĩa rau trộn', bin: 1 }, { t: '🧱 Vữa xây (cát + xi măng)', bin: 1 }], ['Hỗn hợp đồng nhất', 'Hỗn hợp không đồng nhất']);
+
+buildQuiz($('#quiz'), [{"q": "Hỗn hợp là", "o": ["vật chất chứa từ hai chất trở lên trộn lẫn với nhau", "chỉ chứa một chất duy nhất", "chất có nhiệt độ sôi xác định", "chất không tan trong nước"], "a": 0}, {"q": "Chất nào là chất tinh khiết?", "o": ["Nước cất", "Nước biển", "Không khí", "Sữa"], "a": 0}, {"q": "Hoà tan muối ăn vào nước thu được", "o": ["dung dịch", "huyền phù", "nhũ tương", "chất tinh khiết"], "a": 0}, {"q": "Khuấy bột phấn vào nước, để lâu thấy chất rắn lắng xuống. Hỗn hợp đó là", "o": ["huyền phù", "dung dịch", "nhũ tương", "chất tinh khiết"], "a": 0}, {"q": "Lắc dầu ăn với nước, để lâu thấy tách lớp. Hỗn hợp ban đầu là", "o": ["nhũ tương", "dung dịch", "huyền phù", "chất tinh khiết"], "a": 0}, {"q": "Trong nước đường, chất tan là", "o": ["đường", "nước", "cốc", "thìa"], "a": 0}, {"q": "Khi tăng nhiệt độ của nước, lượng đường hoà tan được", "o": ["tăng lên", "giảm đi", "không đổi", "bằng 0"], "a": 0, "e": "Ở 20 °C, 100 g nước hoà tan khoảng 204 g đường; ở 80 °C khoảng 362 g."}, {"q": "Ở 20 °C, 100 g nước hoà tan tối đa khoảng 36 g muối. Cho 50 g muối vào 100 g nước ở 20 °C, khuấy kĩ thì", "o": ["còn khoảng 14 g muối không tan", "muối tan hết", "nước biến mất", "muối biến thành đường"], "a": 0, "e": "50 − 36 = 14 g."}]);
+</script>
+</body>
+</html>

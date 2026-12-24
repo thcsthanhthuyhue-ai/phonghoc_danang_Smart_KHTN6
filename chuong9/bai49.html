@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 49. Năng lượng hao phí | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">💡 So sánh bóng đèn</button><button data-tab="t2">🔧 Giảm hao phí</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Năng lượng có ích và năng lượng hao phí</h2><p style="margin:0">Năng lượng toàn phần = năng lượng có ích + năng lượng hao phí. Chọn loại đèn, cùng nhận 100 J điện năng, xem bao nhiêu thành ánh sáng (có ích), bao nhiêu thành nhiệt (hao phí).</p></div><div class="card"><div class="seg" id="den"><button class="on" data-v="0">Đèn sợi đốt</button><button data-v="1">Đèn compact</button><button data-v="2">Đèn LED</button></div><svg id="cot" class="stage" viewBox="0 0 560 260"></svg><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Cách giảm năng lượng hao phí</h2><p style="margin:0">Xếp mỗi việc làm vào nhóm phù hợp.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 49. Năng lượng hao phí</h2><ol><li>Năng lượng toàn phần = năng lượng có ích + năng lượng <b>hao phí</b>. Hao phí thường ở dạng nhiệt, âm thanh.</li><li>Giảm hao phí: dùng thiết bị hiệu suất cao (đèn LED), giảm ma sát (tra dầu mỡ), tắt thiết bị khi không dùng.</li></ol><div class="key">🔑 Toàn phần = có ích + hao phí.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+const DEN = [['Đèn sợi đốt', 5, 'rất nóng khi sáng'], ['Đèn compact', 20, 'hơi ấm'], ['Đèn LED', 40, 'gần như không nóng']];
+function ve(i) { const [ten, ci] = DEN[i], sv = $('#cot'); sv.innerHTML = '<rect width="560" height="260" fill="#fffde7"/>';
+  [['Điện năng cung cấp', 100, '#1565c0', 60], ['Có ích (ánh sáng)', ci, '#fbc02d', 230], ['Hao phí (nhiệt)', 100 - ci, '#e53935', 400]].forEach(([n, v, c, x]) => { S('rect', { x, y: 220 - v * 1.8, width: 90, height: v * 1.8, fill: c, rx: 6 }, sv); S('text', { x: x + 45, y: 214 - v * 1.8, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, text: v + ' J' }, sv); S('text', { x: x + 45, y: 245, 'text-anchor': 'middle', 'font-size': 13, text: n }, sv); });
+  $('#fb').innerHTML = `${ten}: cứ 100 J điện năng chỉ có khoảng <b>${ci} J</b> thành ánh sáng (có ích), <b>${100 - ci} J</b> hao phí thành nhiệt (đèn ${DEN[i][2]}). Đèn hao phí càng ít càng tiết kiệm năng lượng. (Số liệu gần đúng, minh hoạ.)`; }
+segOn('den', v => ve(+v)); ve(0);
+sortGame($('#g1'), [{ t: '🛢️ Tra dầu mỡ cho máy, xích xe', bin: 0 }, { t: '💡 Dùng đèn LED thay đèn sợi đốt', bin: 0 }, { t: '🍲 Đậy nắp nồi khi nấu', bin: 0 }, { t: '🔌 Rút phích cắm khi không dùng', bin: 0 }, { t: '📺 Bật ti vi khi không ai xem', bin: 1 }, { t: '🚪 Mở tủ lạnh lâu', bin: 1 }], ['Giảm hao phí', 'Gây hao phí']);
+
+buildQuiz($('#quiz'), [{"q": "Khi đèn sợi đốt sáng, năng lượng hao phí chủ yếu ở dạng", "o": ["năng lượng nhiệt", "năng lượng âm thanh", "thế năng", "hoá năng"], "a": 0}, {"q": "Năng lượng toàn phần bằng", "o": ["năng lượng có ích cộng năng lượng hao phí", "năng lượng có ích trừ hao phí", "chỉ năng lượng có ích", "chỉ năng lượng hao phí"], "a": 0}, {"q": "Loại đèn nào ít hao phí năng lượng nhất?", "o": ["Đèn LED", "Đèn sợi đốt", "Đèn dầu", "Nến"], "a": 0}, {"q": "Tra dầu mỡ cho xích xe đạp giúp", "o": ["giảm ma sát, giảm năng lượng hao phí", "tăng năng lượng hao phí", "xe nặng hơn", "xe kêu to hơn"], "a": 0}, {"q": "Một động cơ nhận 100 J, có ích 70 J. Năng lượng hao phí là", "o": ["30 J", "170 J", "70 J", "100 J"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 53. Mặt Trăng | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌗 Các pha của Mặt Trăng</button><button data-tab="t2">📅 Sắp xếp các pha</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Hình dạng nhìn thấy của Mặt Trăng thay đổi theo ngày âm lịch</h2><p style="margin:0">Mặt Trăng không tự phát sáng; ta thấy phần Mặt Trăng được Mặt Trời chiếu sáng. Kéo thanh trượt theo ngày âm lịch.</p></div><div class="grid2"><div class="card"><svg id="qd" class="stage" viewBox="0 0 400 320"></svg></div><div class="card"><svg id="pha" class="stage" viewBox="0 0 300 300"></svg><p class="big" id="ten" style="text-align:center"></p></div></div><div class="card"><label class="lbl">Ngày âm lịch: <span class="pill" id="nv"></span></label><input type="range" id="n" min="1" max="29" step="1" value="8"></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Thứ tự các pha trong một tháng âm lịch</h2><p style="margin:0">Chạm theo đúng thứ tự từ đầu tháng.</p></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 53. Mặt Trăng</h2><ol><li>Mặt Trăng không tự phát sáng, ta thấy phần Mặt Trăng được Mặt Trời chiếu sáng hướng về Trái Đất.</li><li>Các pha: trăng mới → lưỡi liềm → bán nguyệt đầu tháng → trăng tròn (khoảng ngày 15) → bán nguyệt cuối tháng → lưỡi liềm → trăng mới; chu kì khoảng 29,5 ngày.</li></ol><div class="key">🔑 Không trăng – Lưỡi liềm – Bán nguyệt – Tròn.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const PHA = [[1, 'Không trăng (trăng mới)'], [4, 'Trăng lưỡi liềm đầu tháng'], [8, 'Trăng bán nguyệt đầu tháng'], [12, 'Trăng khuyết đầu tháng'], [15, 'Trăng tròn'], [19, 'Trăng khuyết cuối tháng'], [23, 'Trăng bán nguyệt cuối tháng'], [27, 'Trăng lưỡi liềm cuối tháng'], [30, 'Không trăng (trăng mới)']];
+function ve() { const n = +$('#n').value; $('#nv').textContent = 'ngày ' + n; const f = (n - 1) / 29.5, ang = f * 2 * Math.PI, sv = $('#qd');
+  sv.innerHTML = '<rect width="400" height="320" fill="#0d1b3e"/><text x="380" y="30" text-anchor="end" fill="#fdd835" font-size="14">ánh sáng Mặt Trời ←</text>'; for (let i = 0; i < 5; i++) S('line', { x1: 390, y1: 60 + i * 50, x2: 330, y2: 60 + i * 50, stroke: '#fff59d', 'stroke-dasharray': '5 5' }, sv);
+  S('circle', { cx: 200, cy: 160, r: 30, fill: '#1e88e5' }, sv); S('circle', { cx: 200, cy: 160, r: 110, fill: 'none', stroke: '#555', 'stroke-dasharray': '4 4' }, sv);
+  const mx = 200 + Math.cos(ang) * 110, my = 160 - Math.sin(ang) * 110; S('circle', { cx: mx, cy: my, r: 16, fill: '#424242' }, sv); S('path', { d: `M${mx} ${my - 16} A16 16 0 0 1 ${mx} ${my + 16} Z`, fill: '#eee' }, sv);
+  const s2 = $('#pha'), lit = (1 - Math.cos(ang)) / 2, waxing = Math.sin(ang) >= 0; s2.innerHTML = '<rect width="300" height="300" fill="#0d1b3e"/>';
+  S('circle', { cx: 150, cy: 150, r: 100, fill: '#263238' }, s2);
+  const rx = Math.abs(1 - 2 * lit) * 100, side = waxing ? 1 : 0;
+  if (lit > 0.02) S('path', { d: `M150 50 A100 100 0 0 ${side} 150 250 A${rx} 100 0 0 ${lit < .5 ? 1 - side : side} 150 50`, fill: '#fff8e1' }, s2);
+  const p = PHA.reduce((b, x) => Math.abs(x[0] - n) < Math.abs(b[0] - n) ? x : b); $('#ten').textContent = p[1]; }
+$('#n').oninput = ve; ve();
+sapXep($('#o1'), ['Không trăng (trăng mới)', 'Trăng lưỡi liềm đầu tháng', 'Trăng bán nguyệt đầu tháng', 'Trăng tròn', 'Trăng bán nguyệt cuối tháng', 'Trăng lưỡi liềm cuối tháng']);
+
+buildQuiz($('#quiz'), [{"q": "Mặt Trăng sáng vì", "o": ["phản chiếu ánh sáng Mặt Trời", "tự phát ra ánh sáng", "có nhiều đèn", "Trái Đất chiếu sáng trực tiếp"], "a": 0}, {"q": "Trăng tròn thường xuất hiện vào khoảng ngày", "o": ["15 âm lịch", "1 âm lịch", "8 âm lịch", "29 âm lịch"], "a": 0}, {"q": "Chu kì các pha Mặt Trăng (một tháng âm lịch) khoảng", "o": ["29,5 ngày", "7 ngày", "365 ngày", "24 giờ"], "a": 0}, {"q": "Đầu tháng âm lịch (ngày 1) hầu như không nhìn thấy Mặt Trăng vì", "o": ["phần được chiếu sáng quay về phía Mặt Trời, không hướng về Trái Đất", "Mặt Trăng biến mất", "Mặt Trăng tắt đèn", "trời luôn có mây"], "a": 0}, {"q": "Hình dạng nhìn thấy của Mặt Trăng thay đổi vì", "o": ["vị trí của Mặt Trăng so với Trái Đất và Mặt Trời thay đổi", "Mặt Trăng to nhỏ khác nhau", "mây che", "Trái Đất ngừng quay"], "a": 0}]);
+</script>
+</body>
+</html>

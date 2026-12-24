@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 36–37. Động vật. Thực hành quan sát và nhận biết một số nhóm động vật | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🦴 Có xương sống hay không?</button><button data-tab="t2">🔑 Nhận biết nhóm</button><button data-tab="t3">⚖️ Vai trò – tác hại</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Động vật không xương sống và có xương sống</h2><p style="margin:0">Động vật <b>không xương sống</b>: ruột khoang, giun, thân mềm, chân khớp. Động vật <b>có xương sống</b>: cá, lưỡng cư, bò sát, chim, thú.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Khoá lưỡng phân các lớp động vật có xương sống</h2><p style="margin:0">Chọn một con vật rồi trả lời câu hỏi để xác định lớp.</p></div><div class="card"><div id="k1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Động vật có lợi và có hại</h2><p style="margin:0">Cung cấp thực phẩm, sức kéo, dược liệu…; một số truyền bệnh (muỗi, ruồi, chuột), phá hoại mùa màng.</p></div><div class="card"><div id="g2"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 36–37. Động vật. Thực hành quan sát và nhận biết một số nhóm động vật</h2><ol><li>Động vật: đa bào, nhân thực, không có thành tế bào, không có lục lạp; sống dị dưỡng; phần lớn di chuyển được.</li><li><b>Không xương sống</b>: ruột khoang, giun, thân mềm, chân khớp. <b>Có xương sống</b>: cá, lưỡng cư, bò sát, chim, thú.</li><li>Vai trò: thực phẩm, sức kéo, dược liệu, thụ phấn, làm cảnh… Tác hại: truyền bệnh (muỗi, ruồi, chuột), phá hoại mùa màng.</li></ol><div class="key">🔑 Cá – Lưỡng cư – Bò sát – Chim – Thú.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sortGame($('#g1'), [{ t: '🪼 Sứa', bin: 0 }, { t: '🪱 Giun đất', bin: 0 }, { t: '🐌 Ốc sên', bin: 0 }, { t: '🦀 Cua', bin: 0 }, { t: '🦋 Bướm', bin: 0 }, { t: '🐟 Cá chép', bin: 1 }, { t: '🐸 Ếch', bin: 1 }, { t: '🦎 Thằn lằn', bin: 1 }, { t: '🐦 Chim sẻ', bin: 1 }, { t: '🐄 Con bò', bin: 1 }], ['Không xương sống', 'Có xương sống']);
+khoaLP($('#k1'), { q: 'Cơ thể có lông vũ không?', c: [
+  { t: 'Có lông vũ', n: 'Chim' },
+  { t: 'Không có lông vũ', n: { q: 'Có lông mao, nuôi con bằng sữa không?', c: [{ t: 'Có', n: 'Thú' }, { t: 'Không', n: { q: 'Da thế nào?', c: [{ t: 'Có vảy, sống ở nước, thở bằng mang, bơi bằng vây', n: 'Cá' }, { t: 'Da trần, ẩm; sống vừa ở nước vừa ở cạn', n: 'Lưỡng cư' }, { t: 'Da khô, có vảy sừng; sống trên cạn', n: 'Bò sát' }] } }] } }] },
+ [{ em: '🐟', ten: 'Cá' }, { em: '🐸', ten: 'Lưỡng cư' }, { em: '🦎', ten: 'Bò sát' }, { em: '🐦', ten: 'Chim' }, { em: '🐄', ten: 'Thú' }]);
+sortGame($('#g2'), [{ t: '🐄 Cung cấp thịt, sữa', bin: 0 }, { t: '🐝 Ong thụ phấn cho hoa', bin: 0 }, { t: '🐃 Trâu kéo cày', bin: 0 }, { t: '🐕 Chó giữ nhà', bin: 0 }, { t: '🦟 Muỗi truyền bệnh sốt xuất huyết', bin: 1 }, { t: '🐀 Chuột phá hoại mùa màng, truyền bệnh', bin: 1 }, { t: '🪰 Ruồi mang mầm bệnh', bin: 1 }], ['Có lợi', 'Có hại']);
+matchGame($('#m1'), [['Cá', 'Thở bằng mang, bơi bằng vây'], ['Lưỡng cư', 'Da trần, ẩm ướt'], ['Bò sát', 'Da khô có vảy sừng'], ['Chim', 'Có lông vũ, chi trước biến thành cánh'], ['Thú', 'Có lông mao, nuôi con bằng sữa']], ['Thở bằng mang, bơi bằng vây', 'Da trần, ẩm ướt', 'Da khô có vảy sừng', 'Có lông vũ, chi trước biến thành cánh', 'Có lông mao, nuôi con bằng sữa']);
+
+buildQuiz($('#quiz'), [{"q": "Động vật được chia thành 2 nhóm lớn là", "o": ["không xương sống và có xương sống", "trên cạn và dưới nước", "ăn thịt và ăn cỏ", "lớn và nhỏ"], "a": 0}, {"q": "Con vật nào thuộc nhóm không xương sống?", "o": ["Giun đất", "Cá chép", "Ếch", "Chim sẻ"], "a": 0}, {"q": "Ếch thuộc lớp", "o": ["Lưỡng cư", "Bò sát", "Cá", "Thú"], "a": 0}, {"q": "Đặc điểm chỉ có ở lớp Chim là", "o": ["có lông vũ", "có xương sống", "đẻ trứng", "thở bằng phổi"], "a": 0}, {"q": "Động vật nuôi con bằng sữa thuộc lớp", "o": ["Thú", "Chim", "Bò sát", "Lưỡng cư"], "a": 0}, {"q": "Con vật nào truyền bệnh sốt xuất huyết?", "o": ["Muỗi", "Ong", "Bướm", "Giun đất"], "a": 0}, {"q": "Cua, tôm, bướm, nhện thuộc nhóm", "o": ["chân khớp", "thân mềm", "ruột khoang", "giun"], "a": 0}]);
+</script>
+</body>
+</html>

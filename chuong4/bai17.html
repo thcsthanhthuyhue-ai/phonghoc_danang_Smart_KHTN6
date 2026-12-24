@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 17. Tách chất khỏi hỗn hợp | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">⚗️ Phòng tách chất</button><button data-tab="t2">🧂 Làm muối từ nước biển</button><button data-tab="t3">🏠 Tách chất quanh em</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Chọn hỗn hợp và cách tách phù hợp</h2><p style="margin:0">Dựa vào sự khác nhau về tính chất của các chất: chất rắn không tan → <b>lắng, gạn, lọc</b>; chất rắn tan trong nước → <b>cô cạn</b>; hai chất lỏng không tan vào nhau → <b>chiết</b>.</p></div><div class="grid2"><div class="card"><svg id="lab" class="stage" viewBox="0 0 520 360"></svg></div><div class="card"><h3>1. Hỗn hợp</h3><div class="seg" id="hh"></div><h3>2. Cách tách</h3><div class="seg" id="ct"></div><div class="row"><button class="btn main" id="go">▶ Tiến hành</button></div><div class="fb" id="sFb"></div><div class="tablewrap"><table class="data" id="sT"><tr><th>Hỗn hợp</th><th>Cách tách</th><th>Thu được</th></tr></table></div></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Nghề làm muối – ứng dụng của cô cạn</h2><p style="margin:0">Sắp xếp các công đoạn làm muối theo đúng thứ tự.</p></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Ứng dụng tách chất trong đời sống</h2><p style="margin:0">Chọn cách tách phù hợp với mỗi việc làm.</p></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 17. Tách chất khỏi hỗn hợp</h2><ol><li>Dựa vào sự khác nhau về tính chất của các chất để tách chúng ra khỏi hỗn hợp.</li><li><b>Lắng, gạn, lọc</b>: tách chất rắn không tan ra khỏi chất lỏng.</li><li><b>Cô cạn</b>: làm bay hơi chất lỏng để thu chất rắn tan trong đó (làm muối từ nước biển).</li><li><b>Chiết</b>: tách hai chất lỏng không tan vào nhau (dầu và nước).</li></ol><div class="key">🔑 Không tan → lọc; tan → cô cạn; lỏng không hoà lẫn → chiết.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const HH = { cat: ['🏖 Nước + cát', 'loc', 'nước trong và cát'], muoi: ['🧂 Nước muối', 'co', 'muối ăn (kết tinh)'], dau: ['🫒 Dầu ăn + nước', 'chiet', 'dầu ăn và nước riêng'], sat: ['🧲 Bột sắt + cát', 'namcham', 'bột sắt và cát riêng'] };
+const CT = { loc: '🧻 Lắng – lọc', co: '🔥 Cô cạn', chiet: '⚗️ Chiết', namcham: '🧲 Dùng nam châm' };
+(function () {
+  let h = null, c = null, busy = false; const svg = $('#lab');
+  $('#hh').innerHTML = Object.keys(HH).map(k => `<button data-k="${k}">${HH[k][0]}</button>`).join('');
+  $('#ct').innerHTML = Object.keys(CT).map(k => `<button data-k="${k}">${CT[k]}</button>`).join('');
+  $$('#hh button').forEach(b => b.onclick = () => { h = b.dataset.k; $$('#hh button').forEach(x => x.classList.toggle('on', x === b)); idle(); });
+  $$('#ct button').forEach(b => b.onclick = () => { c = b.dataset.k; $$('#ct button').forEach(x => x.classList.toggle('on', x === b)); });
+  function idle() { svg.innerHTML = '<rect width="520" height="360" fill="#fdfbff"/><text x="260" y="180" text-anchor="middle" font-size="22">' + (h ? HH[h][0] : 'Chọn hỗn hợp') + '</text>'; }
+  const run = (fn, dur) => new Promise(res => { const t0 = performance.now(); const st = t => { const p = Math.min(1, (t - t0) / dur); fn(p); if (p < 1) requestAnimationFrame(st); else res(); }; requestAnimationFrame(st); });
+  async function loc() { await run(p => { svg.innerHTML = `<rect width="520" height="360" fill="#fdfbff"/><path d="M180 60 L340 60 L270 160 L270 230 L250 230 L250 160Z" fill="#fff" stroke="#607d8b" stroke-width="4"/><path d="M196 70 L324 70 L262 150Z" fill="#f5f5f5" stroke="#bdbdbd"/>
+      <path d="M210 ${80 + 0 * p} L310 80 L262 ${140}Z" fill="#c8a26b" opacity="${0.4 + p * 0.6}"/><rect x="215" y="260" width="90" height="80" fill="none" stroke="#90a4ae" stroke-width="4"/><rect x="218" y="${336 - 60 * p}" width="84" height="${60 * p}" fill="#bbdefb"/>
+      <circle cx="260" cy="${232 + (p * 400) % 30}" r="4" fill="#64b5f6"/><text x="260" y="30" text-anchor="middle" font-size="17" font-weight="700">Lọc: cát giữ lại trên giấy lọc, nước trong chảy xuống</text>`; }, 3500); }
+  async function co() { await run(p => { const R = seeded(2); let k = ''; for (let i = 0; i < 40 * p; i++) k += `<rect x="${200 + R() * 120}" y="${215 + R() * 10}" width="6" height="6" fill="#fff" stroke="#90a4ae"/>`;
+      svg.innerHTML = `<rect width="520" height="360" fill="#fdfbff"/><path d="M190 200 Q260 250 330 200Z" fill="#e0e0e0" stroke="#757575" stroke-width="3"/><path d="M198 205 Q260 ${240 - 25 * p} 322 205Z" fill="#bbdefb" opacity="${1 - p}"/>${k}
+      <rect x="248" y="280" width="24" height="40" fill="#90a4ae"/><path d="M260 280 q-14 -24 0 -46 q14 22 0 46" fill="#ff9800"/><line x1="200" y1="260" x2="320" y2="260" stroke="#455a64" stroke-width="4"/>
+      ${[0, 1, 2].map(i => `<path d="M${230 + i * 30} ${190 - 40 * ((p * 3 + i / 3) % 1)} q6 -10 0 -20" stroke="#90a4ae" fill="none" stroke-width="3" opacity="${1 - p}"/>`).join('')}<text x="260" y="40" text-anchor="middle" font-size="17" font-weight="700">Cô cạn: nước bay hơi, muối kết tinh lại</text>`; }, 4500); }
+  async function chiet() { await run(p => { svg.innerHTML = `<rect width="520" height="360" fill="#fdfbff"/><path d="M220 50 Q200 150 250 200 L250 250 L270 250 L270 200 Q320 150 300 50Z" fill="#fff" stroke="#607d8b" stroke-width="4"/>
+      <path d="M216 ${70 + 40 * p} Q207 150 252 196 L268 196 Q313 150 304 ${70 + 40 * p}Z" fill="#bbdefb"/><path d="M216 ${70 + 40 * p} L304 ${70 + 40 * p} L302 ${110 + 40 * p} L218 ${110 + 40 * p}Z" fill="#f9d342"/>
+      <rect x="244" y="228" width="32" height="10" fill="#455a64"/><rect x="215" y="280" width="90" height="70" fill="none" stroke="#90a4ae" stroke-width="4"/><rect x="218" y="${346 - 55 * p}" width="84" height="${55 * p}" fill="#bbdefb"/>
+      <text x="260" y="30" text-anchor="middle" font-size="17" font-weight="700">Chiết: mở khoá cho lớp nước bên dưới chảy ra trước</text>`; }, 3500); }
+  async function namcham() { await run(p => { const R = seeded(6); let s = ''; for (let i = 0; i < 60; i++) { const fe = i % 2, x = 180 + R() * 160, y = 260 + R() * 40; s += `<circle cx="${fe ? x + (260 - x) * p : x}" cy="${fe ? y + (120 - y) * p : y}" r="3.5" fill="${fe ? '#424242' : '#c8a26b'}"/>`; }
+      svg.innerHTML = `<rect width="520" height="360" fill="#fdfbff"/><path d="M230 60 v50 a30 30 0 0 0 60 0 v-50 h-18 v50 a12 12 0 0 1 -24 0 v-50Z" fill="#e53935"/>${s}<text x="260" y="30" text-anchor="middle" font-size="17" font-weight="700">Nam châm hút bột sắt, cát ở lại</text>`; }, 3000); }
+  const F = { loc, co, chiet, namcham };
+  $('#go').onclick = async () => {
+    if (busy) return; if (!h || !c) return toast('Hãy chọn hỗn hợp và cách tách');
+    if (HH[h][1] !== c) { const why = { loc: 'Lọc chỉ giữ lại chất rắn KHÔNG tan; ', co: 'Cô cạn dùng khi chất rắn tan trong chất lỏng; ', chiet: 'Chiết dùng cho hai chất lỏng không tan vào nhau; ', namcham: 'Nam châm chỉ hút được sắt và một số kim loại; ' }[c];
+      return feedback($('#sFb'), 'bad', '✘ Cách tách này chưa phù hợp. ' + why + 'hãy nghĩ về tính chất các chất trong hỗn hợp.'); }
+    busy = true; await F[c](); busy = false;
+    feedback($('#sFb'), 'good', `✔ Tách thành công: thu được <b>${HH[h][2]}</b>.`); beep(1400, .07, 2);
+    const tr = document.createElement('tr'); tr.innerHTML = `<td>${HH[h][0]}</td><td>${CT[c]}</td><td>${HH[h][2]}</td>`; $('#sT').appendChild(tr);
+  };
+  idle();
+})();
+sapXep($('#o1'), ['Dẫn nước biển vào ruộng muối', 'Phơi nắng cho nước bay hơi dần', 'Muối kết tinh trên mặt ruộng', 'Cào, gom muối thành đống', 'Rửa sạch, phơi khô, đóng bao muối']);
+matchGame($('#m1'), [['🫖 Tách bã chè khi rót nước chè', 'Lọc'], ['🧂 Làm muối từ nước biển', 'Cô cạn'], ['🛢 Thu gom dầu tràn trên mặt biển', 'Chiết (tách lớp dầu nổi)'], ['🚰 Lọc nước giếng bằng cát, sỏi, than', 'Lọc'], ['🍚 Vo gạo, gạn bỏ nước đục', 'Lắng, gạn'], ['🔩 Tách đinh sắt lẫn trong mùn cưa', 'Dùng nam châm']],
+  ['Lọc', 'Lắng, gạn', 'Cô cạn', 'Chiết (tách lớp dầu nổi)', 'Dùng nam châm']);
+
+buildQuiz($('#quiz'), [{"q": "Để tách cát ra khỏi hỗn hợp cát và nước, nên dùng cách", "o": ["lọc", "cô cạn", "chiết", "đun sôi"], "a": 0}, {"q": "Để thu được muối ăn từ nước muối, nên dùng cách", "o": ["cô cạn", "lọc", "chiết", "dùng nam châm"], "a": 0}, {"q": "Để tách dầu ăn ra khỏi nước, nên dùng cách", "o": ["chiết", "lọc", "cô cạn", "dùng nam châm"], "a": 0}, {"q": "Cách lọc dựa vào", "o": ["sự khác nhau về kích thước hạt và tính tan", "màu sắc của chất", "mùi của chất", "khối lượng của cốc"], "a": 0}, {"q": "Trong phễu chiết, lớp chất lỏng ở dưới là", "o": ["chất lỏng nặng hơn (ví dụ nước)", "dầu ăn", "không khí", "bọt"], "a": 0}, {"q": "Nghề làm muối từ nước biển ứng dụng cách tách", "o": ["cô cạn (cho nước bay hơi)", "lọc", "chiết", "dùng nam châm"], "a": 0}, {"q": "Khi pha trà, tách bã chè khỏi nước chè là ứng dụng của", "o": ["lọc", "cô cạn", "chiết", "kết tinh"], "a": 0}, {"q": "Tách bột sắt lẫn trong bột lưu huỳnh, cách đơn giản nhất là", "o": ["dùng nam châm", "lọc", "cô cạn", "chiết"], "a": 0}]);
+</script>
+</body>
+</html>

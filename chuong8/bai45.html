@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 45. Lực cản của nước | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🚤 Đua thuyền</button><button data-tab="t2">🐟 Hình dạng thoát nước</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Vật chuyển động trong nước chịu lực cản của nước</h2><p style="margin:0">Chọn hình dạng mũi thuyền, cùng một lực đẩy, bấm <b>Xuất phát</b>. Thuyền nào về đích nhanh hơn? Lực cản phụ thuộc hình dạng và diện tích mặt cản.</p></div><div class="card"><svg id="ho" class="stage" viewBox="0 0 560 260"></svg><div class="row"><button class="btn main" id="go">🏁 Xuất phát</button></div><table class="data" id="kq"><tr><th>Thuyền</th><th>Hình dạng mũi</th><th>Thời gian về đích (s)</th></tr></table><div class="fb" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Hình dạng giúp giảm lực cản</h2><p style="margin:0">Cá, tàu ngầm, thuyền đua có hình dạng thon dài, đầu nhọn để giảm lực cản của nước. Xếp các ví dụ.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 45. Lực cản của nước</h2><ol><li>Vật chuyển động trong nước (hoặc không khí) chịu tác dụng của <b>lực cản</b>, ngược hướng chuyển động.</li><li>Lực cản phụ thuộc hình dạng, diện tích mặt cản: vật <b>thon dài, đầu nhọn</b> chịu lực cản nhỏ.</li><li>Ứng dụng: thiết kế thuyền, tàu, đồ bơi giảm lực cản; dù, phao tận dụng lực cản.</li></ol><div class="key">🔑 Thon – nhọn – cản ít.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const TH = [['A', 'Nhọn, thon dài', 0.25, '#43a047'], ['B', 'Tròn', 0.6, '#fb8c00'], ['C', 'Phẳng, bè rộng', 1.2, '#e53935']]; let run = false, t0, pos, done;
+function ve() { const sv = $('#ho'); sv.innerHTML = '<rect width="560" height="260" fill="#b3e5fc"/><line x1="500" y1="10" x2="500" y2="250" stroke="#c62828" stroke-width="4" stroke-dasharray="8 6"/><text x="505" y="24" font-size="14" fill="#c62828">ĐÍCH</text>';
+  TH.forEach((t, i) => { const y = 50 + i * 80, x = pos[i]; const mui = i === 0 ? `M${x + 70} ${y} L${x + 110} ${y + 15} L${x + 70} ${y + 30}` : i === 1 ? `M${x + 70} ${y} Q${x + 100} ${y + 15} ${x + 70} ${y + 30}` : `M${x + 70} ${y} L${x + 74} ${y} L${x + 74} ${y + 30} L${x + 70} ${y + 30}`;
+    S('rect', { x, y, width: 72, height: 30, fill: t[3], stroke: '#263238', 'stroke-width': 2 }, sv);
+    S('path', { d: mui, fill: t[3], stroke: '#263238', 'stroke-width': 2 }, sv); S('text', { x: x + 30, y: y + 21, 'font-size': 15, fill: '#fff', 'font-weight': 700, text: t[0] }, sv); }); }
+function reset() { pos = [20, 20, 20]; done = [0, 0, 0]; run = false; ve(); }
+$('#go').onclick = () => { reset(); run = true; t0 = performance.now(); $('#kq').querySelectorAll('tr.r').forEach(r => r.remove()); };
+loop(dt => { if (!run) return; TH.forEach((t, i) => { if (done[i]) return; const v = 160 / (1 + t[2] * 2); pos[i] += v * dt; if (pos[i] + 100 >= 500) { done[i] = (performance.now() - t0) / 1000; const tr = document.createElement('tr'); tr.className = 'r'; $('#kq').appendChild(tr); tr.innerHTML = `<td>${t[0]}</td><td>${t[1]}</td><td>${fmt(done[i], 1)}</td>`; } });
+  ve(); if (done.every(Boolean)) { run = false; feedback($('#fb'), 'good', '✔ Thuyền A (mũi nhọn, thon dài) về đích nhanh nhất vì chịu <b>lực cản của nước nhỏ nhất</b>; thuyền C (mũi phẳng, bè rộng) chịu lực cản lớn nhất.'); } });
+reset();
+sortGame($('#g1'), [{ t: '🐟 Thân cá thon dài, đầu nhọn', bin: 0 }, { t: '🚤 Thuyền đua mũi nhọn', bin: 0 }, { t: '🏊 Vận động viên bơi đội mũ bơi, mặc đồ bơi bó sát', bin: 0 }, { t: '🛟 Phao bè rộng giúp nổi ổn định, đi chậm', bin: 1 }, { t: '🪂 Dù mở rộng để rơi chậm', bin: 1 }, { t: '⚓ Thả neo cho thuyền đứng lại', bin: 1 }], ['Giảm lực cản', 'Tận dụng lực cản']);
+
+buildQuiz($('#quiz'), [{"q": "Vật chuyển động trong nước chịu tác dụng của", "o": ["lực cản của nước", "lực hút của nam châm", "lực ma sát nghỉ", "lực đàn hồi của lò xo"], "a": 0}, {"q": "Thuyền có hình dạng nào chịu lực cản của nước ít nhất?", "o": ["Mũi nhọn, thân thon dài", "Mũi phẳng, bè rộng", "Hình hộp vuông", "Hình tròn to"], "a": 0}, {"q": "Lực cản của nước có hướng", "o": ["ngược hướng chuyển động của vật", "cùng hướng chuyển động", "luôn hướng lên", "luôn hướng xuống"], "a": 0}, {"q": "Vận động viên bơi mặc đồ bơi bó sát để", "o": ["giảm lực cản của nước", "tăng lực cản của nước", "tăng trọng lượng", "giữ ấm"], "a": 0}, {"q": "Ngoài nước, vật chuyển động trong không khí cũng chịu", "o": ["lực cản của không khí", "lực ma sát nghỉ", "lực đẩy của lò xo", "không có lực nào"], "a": 0}]);
+</script>
+</body>
+</html>

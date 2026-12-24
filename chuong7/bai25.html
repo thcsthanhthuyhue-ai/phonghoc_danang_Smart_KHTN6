@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 25–26. Hệ thống phân loại sinh vật. Khoá lưỡng phân | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🪜 Bậc phân loại</button><button data-tab="t2">👑 Năm giới sinh vật</button><button data-tab="t3">🔑 Khoá lưỡng phân</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Các bậc phân loại từ lớn đến nhỏ</h2><p style="margin:0"><b>Giới → Ngành → Lớp → Bộ → Họ → Chi (giống) → Loài</b>. Chạm lần lượt theo thứ tự từ lớn đến nhỏ.</p></div><div class="card"><div id="o1"></div></div><div class="card"><h3>Ví dụ: phân loại con hổ</h3><table class="data"><tr><th>Bậc</th><th>Tên</th></tr><tr><td>Giới</td><td>Động vật</td></tr><tr><td>Ngành</td><td>Dây sống</td></tr><tr><td>Lớp</td><td>Thú</td></tr><tr><td>Bộ</td><td>Ăn thịt</td></tr><tr><td>Họ</td><td>Mèo</td></tr><tr><td>Chi</td><td>Báo</td></tr><tr><td>Loài</td><td>Hổ – <i>Panthera tigris</i></td></tr></table><p class="note">Tên khoa học gồm 2 phần: tên chi (viết hoa chữ đầu) + tên loài, in nghiêng.</p></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Khởi sinh – Nguyên sinh – Nấm – Thực vật – Động vật</h2><p style="margin:0">Xếp mỗi sinh vật vào đúng giới.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Xây dựng và sử dụng khoá lưỡng phân</h2><p style="margin:0">Mỗi bước chia các sinh vật thành <b>2 nhóm</b> theo một đặc điểm đối lập (có/không). Chọn một sinh vật và trả lời từng câu hỏi để xác định tên.</p></div><div class="card"><div id="k1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 25–26. Hệ thống phân loại sinh vật. Khoá lưỡng phân</h2><ol><li>Phân loại sinh vật giúp gọi đúng tên và tìm hiểu sinh vật dễ dàng hơn.</li><li>Bậc phân loại từ lớn đến nhỏ: <b>Giới → Ngành → Lớp → Bộ → Họ → Chi → Loài</b>. Tên khoa học: <i>Tên chi + tên loài</i>.</li><li>5 giới: <b>Khởi sinh, Nguyên sinh, Nấm, Thực vật, Động vật</b>.</li><li><b>Khoá lưỡng phân</b>: mỗi bước chia thành 2 nhóm theo đặc điểm đối lập cho đến khi xác định được từng sinh vật.</li></ol><div class="key">🔑 Giới – Ngành – Lớp – Bộ – Họ – Chi – Loài.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sapXep($('#o1'), ['Giới', 'Ngành', 'Lớp', 'Bộ', 'Họ', 'Chi (giống)', 'Loài']);
+sortGame($('#g1'), [{ t: 'Vi khuẩn lao', bin: 0 }, { t: '🧫 Vi khuẩn lactic', bin: 0 }, { t: '🟢 Trùng roi', bin: 1 }, { t: '🌊 Tảo lục đơn bào', bin: 1 }, { t: '🍄 Nấm rơm', bin: 2 }, { t: '🍞 Nấm men', bin: 2 }, { t: '🌾 Cây lúa', bin: 3 }, { t: '🌿 Cây dương xỉ', bin: 3 }, { t: '🐟 Cá chép', bin: 4 }, { t: '🐝 Con ong', bin: 4 }], ['Khởi sinh', 'Nguyên sinh', 'Nấm', 'Thực vật', 'Động vật']);
+khoaLP($('#k1'), { q: 'Có chân không?', c: [
+  { t: 'Có chân', n: { q: 'Có cánh không?', c: [{ t: 'Có cánh', n: 'Con chim bồ câu' }, { t: 'Không có cánh', n: { q: 'Có 4 chân hay 8 chân?', c: [{ t: '4 chân', n: 'Con mèo' }, { t: '8 chân', n: 'Con nhện' }] } }] } },
+  { t: 'Không có chân', n: { q: 'Sống ở nước hay trên cạn?', c: [{ t: 'Sống ở nước, có vây', n: 'Con cá' }, { t: 'Sống trên cạn', n: 'Con giun đất' }] } }] },
+ [{ em: '🐦', ten: 'Con chim bồ câu' }, { em: '🐱', ten: 'Con mèo' }, { em: '🕷️', ten: 'Con nhện' }, { em: '🐟', ten: 'Con cá' }, { em: '🪱', ten: 'Con giun đất' }]);
+
+buildQuiz($('#quiz'), [{"q": "Các bậc phân loại sinh vật từ lớn đến nhỏ là", "o": ["giới → ngành → lớp → bộ → họ → chi → loài", "loài → chi → họ → bộ → lớp → ngành → giới", "giới → lớp → ngành → bộ → họ → loài → chi", "ngành → giới → lớp → họ → bộ → chi → loài"], "a": 0}, {"q": "Sinh vật được chia thành mấy giới?", "o": ["5 giới", "3 giới", "4 giới", "7 giới"], "a": 0}, {"q": "Vi khuẩn thuộc giới", "o": ["Khởi sinh", "Nguyên sinh", "Nấm", "Thực vật"], "a": 0}, {"q": "Tên khoa học của loài được viết", "o": ["bằng 2 từ: tên chi + tên loài, in nghiêng", "bằng tiếng Việt", "tuỳ ý", "bằng 1 từ viết hoa"], "a": 0}, {"q": "Khoá lưỡng phân chia sinh vật ở mỗi bước thành", "o": ["2 nhóm có đặc điểm đối lập", "3 nhóm", "5 giới", "nhiều nhóm tuỳ ý"], "a": 0}, {"q": "Bậc phân loại nhỏ nhất là", "o": ["loài", "chi", "họ", "giới"], "a": 0}, {"q": "Nấm men thuộc giới", "o": ["Nấm", "Thực vật", "Khởi sinh", "Động vật"], "a": 0}]);
+</script>
+</body>
+</html>

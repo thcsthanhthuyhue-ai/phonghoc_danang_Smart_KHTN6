@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 54. Hệ Mặt Trời | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🪐 Tám hành tinh</button><button data-tab="t2">🔢 Thứ tự hành tinh</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Hệ Mặt Trời gồm Mặt Trời và 8 hành tinh quay quanh</h2><p style="margin:0">Chạm vào từng hành tinh để xem thông tin. Các hành tinh chuyển động quanh Mặt Trời theo quỹ đạo gần tròn.</p></div><div class="card"><svg id="hmt" class="stage" viewBox="0 0 600 340"></svg><div class="fb show info" id="fb">Chạm vào một hành tinh.</div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Thứ tự từ gần đến xa Mặt Trời</h2><p style="margin:0">Chạm lần lượt theo đúng thứ tự.</p></div><div class="card"><div id="o1"></div></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 54. Hệ Mặt Trời</h2><ol><li>Hệ Mặt Trời gồm <b>Mặt Trời</b> (ngôi sao) ở trung tâm và <b>8 hành tinh</b> quay quanh: Thuỷ, Kim, Trái Đất, Hoả, Mộc, Thổ, Thiên Vương, Hải Vương.</li><li>Các hành tinh chuyển động quanh Mặt Trời theo quỹ đạo gần tròn; hành tinh càng xa Mặt Trời thì quay một vòng càng lâu.</li></ol><div class="key">🔑 Thuỷ – Kim – Trái Đất – Hoả – Mộc – Thổ – Thiên Vương – Hải Vương.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const PL=[["Sao Thuỷ", "☿", "Gần Mặt Trời nhất, nhỏ nhất"], ["Sao Kim", "♀", "Sáng nhất trên bầu trời đêm sau Mặt Trăng"], ["Trái Đất", "🌍", "Hành tinh có sự sống"], ["Sao Hoả", "♂", "Hành tinh đỏ"], ["Sao Mộc", "♃", "Lớn nhất"], ["Sao Thổ", "♄", "Có vành đai rõ nhất"], ["Sao Thiên Vương", "⛢", "Trục quay nằm nghiêng"], ["Sao Hải Vương", "♆", "Xa Mặt Trời nhất"]];
+const R = [40, 58, 78, 98, 140, 180, 220, 256], SZ = [5, 8, 8, 6, 20, 17, 12, 12], CL = ['#9e9e9e', '#ffcc80', '#42a5f5', '#e53935', '#d7a86e', '#e6c878', '#80deea', '#3f51b5']; let t = 0, sel = -1;
+loop(dt => { t += dt; const sv = $('#hmt'); sv.innerHTML = '<rect width="600" height="340" fill="#060b1f"/>'; S('circle', { cx: 300, cy: 170, r: 22, fill: '#fdd835' }, sv);
+  R.forEach((r, i) => { S('ellipse', { cx: 300, cy: 170, rx: r, ry: r * 0.55, fill: 'none', stroke: '#333' }, sv); const a = t * 1.6 / Math.sqrt(i + 1) + i; const x = 300 + Math.cos(a) * r, y = 170 + Math.sin(a) * r * .55;
+    const c = S('circle', { cx: x, cy: y, r: SZ[i] / 1.6 + 3, fill: CL[i], stroke: sel === i ? '#fff' : 'none', 'stroke-width': 2, style: 'cursor:pointer' }, sv); c.onclick = () => { sel = i; feedback($('#fb'), 'info', `<b>${i + 1}. ${PL[i][0]}</b>: ${PL[i][2]}.`); };
+    if (i === 5) S('ellipse', { cx: x, cy: y, rx: 16, ry: 5, fill: 'none', stroke: '#e6c878', 'stroke-width': 2 }, sv); }); });
+sapXep($('#o1'), PL.map(p => p[0]));
+sortGame($('#g1'), [{ t: '☀️ Mặt Trời', bin: 0 }, { t: '🌍 Trái Đất', bin: 1 }, { t: '🪐 Sao Thổ', bin: 1 }, { t: '🔴 Sao Hoả', bin: 1 }, { t: '🌙 Mặt Trăng', bin: 2 }], ['Ngôi sao', 'Hành tinh', 'Vệ tinh']);
+
+buildQuiz($('#quiz'), [{"q": "Hệ Mặt Trời gồm", "o": ["Mặt Trời và 8 hành tinh quay quanh cùng các thiên thể khác", "chỉ có Trái Đất và Mặt Trăng", "9 ngôi sao", "Mặt Trời và Ngân Hà"], "a": 0}, {"q": "Hành tinh gần Mặt Trời nhất là", "o": ["Sao Thuỷ", "Sao Kim", "Trái Đất", "Sao Hải Vương"], "a": 0}, {"q": "Hành tinh lớn nhất trong Hệ Mặt Trời là", "o": ["Sao Mộc", "Trái Đất", "Sao Thuỷ", "Sao Hoả"], "a": 0}, {"q": "Trái Đất là hành tinh thứ mấy tính từ Mặt Trời?", "o": ["Thứ ba", "Thứ nhất", "Thứ năm", "Thứ tám"], "a": 0}, {"q": "Mặt Trời là", "o": ["một ngôi sao", "một hành tinh", "một vệ tinh", "một sao chổi"], "a": 0}]);
+</script>
+</body>
+</html>

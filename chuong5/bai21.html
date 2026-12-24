@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 21. Thực hành: Quan sát và phân biệt một số loại tế bào | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧪 Làm tiêu bản vảy hành</button><button data-tab="t2">🔬 Quan sát bằng kính hiển vi</button><button data-tab="t3">🔍 Trứng cá bằng kính lúp</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Các bước làm tiêu bản biểu bì vảy hành</h2><p style="margin:0">Sắp xếp đúng thứ tự các bước (theo SGK), rồi sang tab “Quan sát” để xem tiêu bản bằng kính hiển vi ảo.</p></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Quan sát tế bào nhỏ bằng kính hiển vi</h2><p style="margin:0">Quan sát ở vật kính 10x rồi chuyển sang 40x. Tìm thành tế bào, nhân, tế bào chất.</p></div><div class="card"><div id="hv"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Quan sát tế bào lớn bằng mắt thường hoặc kính lúp</h2><p style="margin:0">Trứng cá là tế bào lớn, có thể quan sát bằng mắt thường hoặc kính lúp.</p></div><div class="card"><div id="lp"></div></div><div class="card"><h2>📝 Thu hoạch</h2><div id="g1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 21. Thực hành: Quan sát và phân biệt một số loại tế bào</h2><ol><li>Tế bào lớn (trứng cá) quan sát bằng mắt thường hoặc kính lúp; tế bào nhỏ (biểu bì vảy hành) phải dùng kính hiển vi.</li><li>Làm tiêu bản: lột lớp biểu bì → đặt lên lam kính có giọt nước → đậy lamen (trượt từ một cạnh) → thấm nước thừa → quan sát 10x rồi 40x.</li><li>Ở tế bào vảy hành thấy rõ thành tế bào, nhân, tế bào chất.</li></ol><div class="key">🔑 Quan sát vật kính nhỏ trước – vật kính lớn sau.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sapXep($('#o1'), ['Dùng dao mổ tách lấy một vảy hành, tạo vết cắt hình vuông nhỏ (7 – 8 mm) ở mặt trong', 'Dùng panh/kim mũi mác lột nhẹ lớp tế bào trên cùng (lớp biểu bì)', 'Đặt lớp tế bào lên lam kính đã nhỏ sẵn một giọt nước cất', 'Đậy lamen bằng cách trượt lamen từ một cạnh, dùng giấy thấm hút nước thừa', 'Đặt lam kính lên bàn kính, quan sát ở vật kính 10x rồi chuyển sang 40x']);
+kinhAo($('#hv'), [
+ { ten: '🧅 Biểu bì vảy hành', moTa: 'tế bào hình đa giác, thành tế bào rõ, nhân nằm sát thành.', ve(g, R) { VE.luoiTB(g, R, { w: 80, h: 36 }); } },
+ { ten: '🌿 Lá thài lài tía', moTa: 'tế bào có lục lạp màu xanh.', ve(g, R) { VE.luoiTB(g, R, { w: 52, h: 34, mau: '#f3e5f5', vien: '#6a1b9a', nhan: '#4a148c', hat: 4 }); } },
+ { ten: '👄 Niêm mạc miệng', moTa: 'tế bào hình dạng không đều, không có thành tế bào.', ve(g, R) { VE.te(g, R, { n: 9, r0: 45 }); } }
+]);
+kinhAo($('#lp'), [{ ten: '🐟 Trứng cá', moTa: 'mỗi trứng cá là một tế bào hình cầu.', ve(g) { VE.trungCa(g); } }], { loai: 'lup' });
+sortGame($('#g1'), [{ t: '🧅 Tế bào vảy hành', bin: 1 }, { t: '🌿 Tế bào lá thài lài', bin: 1 }, { t: '👄 Tế bào niêm mạc miệng', bin: 1 }, { t: '🐟 Tế bào trứng cá', bin: 0 }, { t: '🍊 Tép cam', bin: 0 }], ['Quan sát được bằng mắt thường / kính lúp', 'Phải dùng kính hiển vi']);
+
+buildQuiz($('#quiz'), [{"q": "Lớp tế bào dùng làm tiêu bản ở vảy hành là", "o": ["lớp biểu bì mặt trong vảy hành", "toàn bộ củ hành", "rễ hành", "lá hành khô"], "a": 0}, {"q": "Khi đậy lamen cần", "o": ["trượt lamen từ một cạnh để tránh bọt khí", "ấn mạnh lamen xuống", "đậy thật nhanh từ trên xuống", "không cần nước"], "a": 0}, {"q": "Tế bào trứng cá có thể quan sát bằng", "o": ["mắt thường hoặc kính lúp", "chỉ kính hiển vi điện tử", "ống nhòm", "kính thiên văn"], "a": 0}, {"q": "Ở tế bào biểu bì vảy hành quan sát rõ", "o": ["thành tế bào và nhân", "lục lạp", "roi", "vùng nhân"], "a": 0}, {"q": "Giấy thấm dùng để", "o": ["hút phần nước thừa tràn ra ngoài lamen", "nhuộm màu tế bào", "lau vật kính", "giữ lam kính"], "a": 0}, {"q": "Khi quan sát tiêu bản, nên dùng vật kính nào trước?", "o": ["10x", "40x", "100x", "không cần vật kính"], "a": 0}, {"q": "Tế bào niêm mạc miệng khác tế bào vảy hành ở chỗ", "o": ["không có thành tế bào nên hình dạng không đều", "có lục lạp", "không có nhân", "to bằng quả trứng"], "a": 0}]);
+</script>
+</body>
+</html>

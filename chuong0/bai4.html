@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 4. Sử dụng kính hiển vi quang học | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔬 Cấu tạo kính hiển vi</button><button data-tab="t2">🧫 Quan sát mẫu vật</button><button data-tab="t3">📋 Các bước sử dụng</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Các bộ phận của kính hiển vi quang học</h2><p style="margin:0">Kính hiển vi quang học phóng to ảnh của vật khoảng <b>40 – 3 000 lần</b>. Chạm vào các số để tìm hiểu từng bộ phận, sau đó bấm “Tự kiểm tra”.</p></div><div class="card"><div id="xp"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Thực hành với kính hiển vi ảo</h2><p style="margin:0">Chọn mẫu → <b>bật đèn</b> → chọn vật kính nhỏ (4x, 10x) → vặn <b>ốc to</b> tìm ảnh → vặn <b>ốc nhỏ</b> cho rõ nét → chuyển sang vật kính 40x và chỉnh lại ốc nhỏ. Độ phóng đại = số ghi trên thị kính × số ghi trên vật kính.</p></div><div class="card"><div id="hv"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Sắp xếp 5 bước sử dụng kính hiển vi</h2><p style="margin:0">Theo sách giáo khoa.</p></div><div class="card"><div id="o1"></div></div><div class="card"><h2>Tính độ phóng đại</h2><div class="row"><label class="lbl">Thị kính <select class="sel" id="tk"><option>5</option><option selected>10</option><option>15</option></select> x</label><label class="lbl">Vật kính <select class="sel" id="vk"><option>4</option><option selected>10</option><option>40</option><option>100</option></select> x</label></div><p class="big" id="dp"></p></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 4. Sử dụng kính hiển vi quang học</h2><ol><li><b>Kính hiển vi quang học</b> phóng to ảnh khoảng <b>40 – 3 000 lần</b>, dùng quan sát vật rất nhỏ như tế bào, vi khuẩn.</li><li>Bộ phận chính: <b>ống kính</b> (thị kính, đĩa quay, vật kính), <b>ốc điều chỉnh</b> (ốc to, ốc nhỏ), <b>bàn kính</b> có kẹp; ngoài ra có đèn, thân kính, chân kính.</li><li>5 bước: chọn vật kính → bật đèn → đặt tiêu bản, hạ vật kính sát tiêu bản (nhìn ngoài) → nhìn thị kính, vặn ốc to đưa vật kính lên đến khi thấy mẫu → vặn ốc nhỏ cho rõ nét.</li><li>Độ phóng đại = số trên thị kính × số trên vật kính.</li></ol><div class="key">🔑 Thị kính 10x × vật kính 40x = phóng to 400 lần.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+khamPha($('#xp'), { w: 440, h: 460, nen(svg) {
+  svg.innerHTML = `<rect width="440" height="460" fill="#fdfbff"/>
+  <path d="M120 430 L320 430 L300 400 L140 400Z" fill="#455a64"/><path d="M250 400 C250 300 300 260 290 160 L270 150 C280 250 230 300 225 400Z" fill="#546e7a"/>
+  <rect x="120" y="275" width="170" height="16" rx="4" fill="#37474f"/><rect x="185" y="295" width="40" height="18" rx="4" fill="#ffeb3b"/>
+  <rect x="190" y="60" width="34" height="120" rx="6" fill="#607d8b" transform="rotate(-12 207 120)"/><rect x="178" y="30" width="30" height="40" rx="5" fill="#263238" transform="rotate(-12 193 50)"/>
+  <ellipse cx="225" cy="195" rx="38" ry="12" fill="#78909c"/><rect x="205" y="200" width="12" height="40" fill="#90a4ae"/><rect x="230" y="200" width="10" height="32" fill="#b0bec5"/>
+  <circle cx="300" cy="300" r="22" fill="#263238"/><circle cx="300" cy="300" r="12" fill="#90a4ae"/><circle cx="300" cy="350" r="12" fill="#263238"/>
+  <rect x="140" y="268" width="50" height="6" fill="#bdbdbd"/>`; },
+  diem: [{ x: 160, y: 40, ten: 'Thị kính', mo: 'Kính để mắt nhìn vào, có ghi 5x, 10x, 15x…' }, { x: 175, y: 120, ten: 'Ống kính', mo: 'Nối thị kính với đĩa quay gắn vật kính.' }, { x: 270, y: 190, ten: 'Đĩa quay gắn vật kính', mo: 'Xoay đĩa để đổi vật kính.' }, { x: 190, y: 232, ten: 'Vật kính', mo: 'Kính ở sát vật cần quan sát, có ghi 4x, 10x, 40x, 100x.' }, { x: 110, y: 283, ten: 'Bàn kính', mo: 'Nơi đặt tiêu bản, có kẹp giữ.' }, { x: 205, y: 330, ten: 'Đèn chiếu sáng', mo: 'Chiếu sáng mẫu vật (kính cũ dùng gương phản chiếu ánh sáng).' }, { x: 340, y: 285, ten: 'Ốc to', mo: 'Đưa ống kính lên xuống nhanh để tìm ảnh.' }, { x: 335, y: 360, ten: 'Ốc nhỏ', mo: 'Điều chỉnh chậm cho ảnh thật rõ nét.' }, { x: 300, y: 230, ten: 'Thân kính', mo: 'Giá đỡ, nối các bộ phận; cầm vào thân kính khi di chuyển kính.' }, { x: 160, y: 440, ten: 'Chân kính', mo: 'Đỡ toàn bộ kính, giúp kính đứng vững.' }] });
+kinhAo($('#hv'), [
+ { ten: '🧅 Vảy hành', moTa: 'các tế bào hình đa giác xếp sát nhau, mỗi tế bào có một nhân.', ve(g, R) { VE.luoiTB(g, R, {}); } },
+ { ten: '🌿 Lá rêu', moTa: 'tế bào chứa nhiều hạt lục lạp màu xanh.', ve(g, R) { VE.luoiTB(g, R, { w: 46, h: 30, mau: '#e8f5e9', vien: '#558b2f', nhan: '#33691e', hat: 6 }); } },
+ { ten: '💧 Giọt nước ao', moTa: 'trùng roi (màu xanh) và trùng giày đang bơi.', ve(g) { VE.trungRoi(g, -60, -40, 1.3, 20); VE.trungGiay(g, 60, 60, 1, -15); VE.trungRoi(g, 70, -90, 1, 160); },
+   dong(g, t) { const e = g.querySelectorAll('g'); e.forEach((x, i) => { const b = x.getAttribute('data-b') || x.getAttribute('transform'); x.setAttribute('data-b', b); x.setAttribute('transform', `translate(${8 * Math.sin(t * (1 + i * .3))} ${5 * Math.cos(t * (0.8 + i * .2))}) ` + b); }); } }
+]);
+sapXep($('#o1'), ['Chọn vật kính thích hợp (10x, 40x hoặc 100x) theo mục đích quan sát', 'Bật công tắc đèn và điều chỉnh độ sáng phù hợp', 'Đặt tiêu bản lên bàn kính, kẹp giữ; vặn ốc to hạ vật kính gần sát tiêu bản (không để chạm)', 'Mắt nhìn vào thị kính, vặn ốc to ngược lại đưa vật kính lên từ từ đến khi thấy mẫu vật', 'Vặn ốc nhỏ thật chậm đến khi thấy mẫu vật thật rõ nét']);
+const dp = () => $('#dp').textContent = `${$('#tk').value} × ${$('#vk').value} = ${(+$('#tk').value) * (+$('#vk').value)} lần`;
+$('#tk').onchange = dp; $('#vk').onchange = dp; dp();
+
+buildQuiz($('#quiz'), [{"q": "Kính hiển vi quang học có thể phóng to ảnh của vật khoảng", "o": ["40 – 3 000 lần", "3 – 20 lần", "2 – 5 lần", "hàng triệu lần"], "a": 0}, {"q": "Bộ phận để mắt nhìn vào khi quan sát là", "o": ["thị kính", "vật kính", "bàn kính", "chân kính"], "a": 0}, {"q": "Tiêu bản được đặt ở", "o": ["bàn kính", "thị kính", "đĩa quay", "chân kính"], "a": 0}, {"q": "Ốc nhỏ dùng để", "o": ["điều chỉnh ảnh thật rõ nét", "bật đèn", "đổi vật kính", "giữ tiêu bản"], "a": 0}, {"q": "Thị kính 10x, vật kính 40x thì độ phóng đại của kính là", "o": ["400 lần", "50 lần", "30 lần", "4 lần"], "a": 0, "e": "10 × 40 = 400."}, {"q": "Vì sao khi vặn ốc to hạ vật kính phải nhìn từ bên ngoài?", "o": ["Để vật kính không chạm làm vỡ tiêu bản", "Để mắt đỡ mỏi", "Để đèn sáng hơn", "Để đổi được vật kính"], "a": 0}, {"q": "Mẫu vật nào phải dùng kính hiển vi mới quan sát được?", "o": ["Tế bào biểu bì vảy hành", "Con kiến", "Gân lá", "Tép bưởi"], "a": 0}, {"q": "Khi di chuyển kính hiển vi, cần", "o": ["một tay cầm thân kính, một tay đỡ chân kính", "cầm vào thị kính", "kéo dây điện", "cầm vào bàn kính"], "a": 0}]);
+</script>
+</body>
+</html>

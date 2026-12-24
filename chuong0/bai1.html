@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 1. Giới thiệu về Khoa học tự nhiên | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔭 KHTN là gì?</button><button data-tab="t2">🧭 Các lĩnh vực</button><button data-tab="t3">🌱 Vật sống – vật không sống</button><button data-tab="t4">⚙️ KHTN và đời sống</button><button data-tab="t5">✅ Luyện tập</button><button data-tab="t6">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Hoạt động nào là nghiên cứu khoa học tự nhiên?</h2><p style="margin:0">Khoa học tự nhiên nghiên cứu các <b>sự vật, hiện tượng của thế giới tự nhiên</b>, tìm ra tính chất, quy luật của chúng. Chạm một thẻ rồi chạm ô phù hợp.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Năm lĩnh vực chính của KHTN</h2><p style="margin:0"><b>Vật lí</b> (vật chất, năng lượng, chuyển động), <b>Hoá học</b> (chất và sự biến đổi của chất), <b>Sinh học</b> (vật sống), <b>Thiên văn học</b> (bầu trời, thiên thể), <b>Khoa học Trái Đất</b> (Trái Đất và bầu khí quyển). Xếp mỗi hiện tượng vào đúng lĩnh vực.</p></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Vật sống có những đặc điểm gì?</h2><p style="margin:0">Vật sống có các biểu hiện: <b>trao đổi chất, lớn lên, sinh sản, cảm ứng, vận động</b>… Vật không sống không có những biểu hiện đó. Hãy phân loại.</p></div><div class="card"><div id="g3"></div></div>
+</section>
+<section class="tab" id="t4">
+<div class="card goal"><h2>Ứng dụng của khoa học tự nhiên</h2><p style="margin:0">Thành tựu của KHTN được áp dụng vào công nghệ để chế tạo sản phẩm phục vụ đời sống. Chọn lĩnh vực đã đóng góp nhiều nhất cho mỗi thành tựu.</p></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t5"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t6"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 1. Giới thiệu về Khoa học tự nhiên</h2><ol><li><b>Khoa học tự nhiên</b> nghiên cứu các sự vật, hiện tượng tự nhiên, tìm ra tính chất và quy luật của chúng.</li><li>Các lĩnh vực chính: <b>Vật lí, Hoá học, Sinh học, Thiên văn học, Khoa học Trái Đất</b>.</li><li><b>Vật sống</b> có trao đổi chất, lớn lên, sinh sản, cảm ứng…; <b>vật không sống</b> không có các biểu hiện đó.</li><li>Thành tựu của KHTN được ứng dụng vào công nghệ, y học, nông nghiệp… phục vụ đời sống, đồng thời cần sử dụng có trách nhiệm để bảo vệ môi trường.</li></ol><div class="key">🔑 KHTN = tìm hiểu tự nhiên bằng quan sát, thí nghiệm, đo đạc → giải thích → ứng dụng vào đời sống.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sortGame($('#g1'), [
+ { t: '🌈 Tìm hiểu vì sao có cầu vồng', bin: 0 }, { t: '🧫 Nuôi vi khuẩn làm sữa chua', bin: 0 }, { t: '🧲 Tìm hiểu lực hút của nam châm', bin: 0 },
+ { t: '🌡 Đo nhiệt độ nước sôi', bin: 0 }, { t: '🌱 Theo dõi hạt đậu nảy mầm', bin: 0 },
+ { t: '🎵 Sáng tác một bài hát', bin: 1, e: 'Đây là hoạt động nghệ thuật.' }, { t: '📜 Học thuộc một bài thơ', bin: 1 }, { t: '⚽ Tập sút bóng vào khung thành', bin: 1, e: 'Đây là hoạt động thể thao, không nghiên cứu hiện tượng tự nhiên.' }
+], ['🔬 Nghiên cứu KHTN', '🚫 Không phải nghiên cứu KHTN']);
+sortGame($('#g2'), [
+ { t: '⚡ Dòng điện làm bóng đèn sáng', bin: 0 }, { t: '🏃 Quả bóng lăn chậm dần rồi dừng', bin: 0 },
+ { t: '🔥 Đốt cháy cây nến', bin: 1 }, { t: '🍳 Sắt để lâu ngoài trời bị gỉ', bin: 1 },
+ { t: '🌳 Cây xanh quang hợp', bin: 2 }, { t: '🐸 Nòng nọc phát triển thành ếch', bin: 2 },
+ { t: '🌕 Các pha của Mặt Trăng', bin: 3 }, { t: '☄️ Sao chổi bay quanh Mặt Trời', bin: 3 },
+ { t: '🌋 Núi lửa phun trào', bin: 4 }, { t: '🌧 Mưa hình thành từ mây', bin: 4 }
+], ['Vật lí', 'Hoá học', 'Sinh học', 'Thiên văn học', 'Khoa học Trái Đất']);
+sortGame($('#g3'), [
+ { t: '🐈 Con mèo', bin: 0 }, { t: '🌻 Cây hoa hướng dương', bin: 0 }, { t: '🍄 Cây nấm', bin: 0 }, { t: '🐟 Con cá', bin: 0 }, { t: 'Vi khuẩn', bin: 0 },
+ { t: '🪨 Hòn đá', bin: 1 }, { t: '🚗 Chiếc ô tô', bin: 1, e: 'Ô tô chạy được nhưng không tự lớn lên, không sinh sản.' }, { t: '🤖 Rô-bốt', bin: 1 }, { t: '💧 Giọt nước', bin: 1 }, { t: '🪑 Cái ghế gỗ', bin: 1, e: 'Gỗ lấy từ cây, nhưng cái ghế không còn sống.' }
+], ['🌱 Vật sống', '🪨 Vật không sống']);
+matchGame($('#m1'), [['💉 Vaccine phòng bệnh', 'Sinh học'], ['☀️ Pin mặt trời', 'Vật lí'], ['🌾 Phân bón cho cây trồng', 'Hoá học'], ['🛰 Dự báo thời tiết, bão', 'Khoa học Trái Đất'], ['🔭 Kính thiên văn quan sát hành tinh', 'Thiên văn học'], ['🧴 Xà phòng, chất tẩy rửa', 'Hoá học']],
+ ['Vật lí', 'Hoá học', 'Sinh học', 'Thiên văn học', 'Khoa học Trái Đất']);
+
+buildQuiz($('#quiz'), [{"q": "Khoa học tự nhiên là ngành khoa học nghiên cứu về", "o": ["các sự vật, hiện tượng của thế giới tự nhiên", "lịch sử loài người", "các tác phẩm văn học", "luật lệ giao thông"], "a": 0}, {"q": "Hiện tượng nào thuộc lĩnh vực Hoá học?", "o": ["Đốt cháy giấy thành tro", "Quả táo rơi xuống đất", "Hạt đậu nảy mầm", "Mặt Trăng tròn vào ngày rằm"], "a": 0}, {"q": "Hiện tượng nào thuộc lĩnh vực Sinh học?", "o": ["Gà con nở ra từ trứng", "Nước sôi ở 100 °C", "Sắt bị gỉ", "Sao băng vụt qua bầu trời"], "a": 0}, {"q": "Đâu là vật sống?", "o": ["Con giun đất", "Hòn đá", "Chiếc xe đạp", "Quyển sách"], "a": 0}, {"q": "Đặc điểm nào giúp phân biệt vật sống với vật không sống?", "o": ["Có trao đổi chất, lớn lên, sinh sản", "Có thể di chuyển được", "Có màu sắc", "Có khối lượng"], "a": 0}, {"q": "Ứng dụng nào là thành tựu của KHTN trong y học?", "o": ["Sản xuất vaccine", "Viết truyện cổ tích", "Vẽ tranh sơn mài", "Sáng tác nhạc"], "a": 0}, {"q": "Nghiên cứu sự chuyển động của các hành tinh thuộc lĩnh vực", "o": ["Thiên văn học", "Hoá học", "Sinh học", "Khoa học Trái Đất"], "a": 0}, {"q": "Vì sao ô tô không phải là vật sống dù có thể chuyển động?", "o": ["Ô tô không tự lớn lên, không sinh sản", "Ô tô làm bằng kim loại", "Ô tô cần người lái", "Ô tô chạy bằng xăng"], "a": 0, "e": "Vật sống phải có đủ các biểu hiện sống: trao đổi chất, lớn lên, sinh sản, cảm ứng…"}]);
+</script>
+</body>
+</html>

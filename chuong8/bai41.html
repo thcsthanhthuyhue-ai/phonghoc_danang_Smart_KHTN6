@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 41. Biểu diễn lực | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">➡️ Vẽ mũi tên lực</button><button data-tab="t2">🎯 Đọc mũi tên</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Biểu diễn lực bằng mũi tên</h2><p style="margin:0">Mũi tên biểu diễn lực có: <b>gốc</b> đặt tại vật chịu lực (điểm đặt), <b>hướng</b> (phương và chiều) là hướng của lực, <b>độ dài</b> tỉ lệ với độ lớn của lực theo một tỉ xích. Kéo thanh trượt để vẽ lực kéo chiếc xe.</p></div><div class="card"><label class="lbl">Độ lớn lực kéo: <span class="pill" id="Fv"></span></label><input type="range" id="F" min="5" max="40" step="5" value="20"><label class="lbl">Chiều: </label><div class="seg" id="ch"><button class="on" data-v="1">Sang phải ➡️</button><button data-v="-1">Sang trái ⬅️</button></div><label class="lbl"> Tỉ xích: 1 ô (1 cm) ứng với </label><div class="seg" id="tx"><button class="on" data-v="5">5 N</button><button data-v="10">10 N</button></div><svg id="ve" class="stage" viewBox="0 0 560 220"></svg><div class="fb show info" id="mt"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Đọc độ lớn lực từ hình vẽ</h2><p style="margin:0">Mỗi ô ứng với số niu tơn ghi ở tỉ xích. Đếm số ô của mũi tên rồi nhập độ lớn của lực.</p></div><div class="card"><svg id="dc" class="stage" viewBox="0 0 560 200"></svg><div class="row"><input id="ans" inputmode="decimal" placeholder="Độ lớn lực (N)" style="max-width:180px"><button class="btn main" id="chk">Kiểm tra</button><button class="btn ghost" id="moi">🎲 Câu khác</button></div><div class="fb" id="dfb"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 41. Biểu diễn lực</h2><ol><li>Lực có <b>độ lớn</b> và <b>hướng</b> (phương, chiều); đơn vị niu tơn (N).</li><li>Biểu diễn lực bằng <b>mũi tên</b>: gốc tại điểm đặt (trên vật chịu lực); phương, chiều trùng phương, chiều của lực; độ dài tỉ lệ với độ lớn theo tỉ xích.</li></ol><div class="key">🔑 Gốc – Phương – Chiều – Độ lớn.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+let dir = 1, scale = 5;
+function draw() { const F = +$('#F').value, sv = $('#ve'); $('#Fv').textContent = F + ' N'; sv.innerHTML = '';
+  for (let x = 20; x <= 540; x += 40) S('line', { x1: x, y1: 20, x2: x, y2: 200, stroke: '#eee' }, sv); for (let y = 20; y <= 200; y += 40) S('line', { x1: 20, y1: y, x2: 540, y2: y, stroke: '#eee' }, sv);
+  S('rect', { x: 230, y: 110, width: 100, height: 50, rx: 8, fill: '#90caf9', stroke: '#1565c0', 'stroke-width': 3 }, sv); S('circle', { cx: 250, cy: 165, r: 12, fill: '#455a64' }, sv); S('circle', { cx: 310, cy: 165, r: 12, fill: '#455a64' }, sv);
+  const o = dir > 0 ? 330 : 230, L = F / scale * 40, x2 = o + dir * L;
+  S('line', { x1: o, y1: 135, x2, y2: 135, stroke: '#c62828', 'stroke-width': 5 }, sv); S('path', { d: `M${x2} 135 l${-dir * 14} -9 l0 18z`, fill: '#c62828' }, sv); S('circle', { cx: o, cy: 135, r: 6, fill: '#c62828' }, sv);
+  S('line', { x1: 40, y1: 40, x2: 80, y2: 40, stroke: '#333', 'stroke-width': 3 }, sv); S('text', { x: 88, y: 45, 'font-size': 15, text: `${scale} N` }, sv);
+  S('text', { x: x2 + dir * 10, y: 128, 'font-size': 18, 'font-weight': 700, fill: '#c62828', 'text-anchor': dir > 0 ? 'start' : 'end', text: 'F' }, sv);
+  $('#mt').innerHTML = `Lực kéo: <b>điểm đặt</b> tại xe; <b>phương</b> nằm ngang; <b>chiều</b> ${dir > 0 ? 'từ trái sang phải' : 'từ phải sang trái'}; <b>độ lớn</b> ${F} N ⇒ mũi tên dài ${F / scale} ô (tỉ xích 1 ô ứng với ${scale} N).`; }
+$('#F').oninput = draw; segOn('ch', v => { dir = +v; draw(); }); segOn('tx', v => { scale = +v; draw(); }); draw();
+let Q;
+function moi() { const sc = [2, 5, 10][Math.floor(Math.random() * 3)], n = 2 + Math.floor(Math.random() * 5), up = Math.random() < .5; Q = sc * n; const sv = $('#dc'); sv.innerHTML = '';
+  for (let x = 20; x <= 540; x += 40) S('line', { x1: x, y1: 10, x2: x, y2: 190, stroke: '#eee' }, sv);
+  S('circle', { cx: 100, cy: 100, r: 30, fill: '#ffcc80', stroke: '#e65100', 'stroke-width': 3 }, sv);
+  S('line', { x1: 130, y1: 100, x2: 130 + n * 40, y2: 100, stroke: '#2e7d32', 'stroke-width': 5 }, sv); S('path', { d: `M${130 + n * 40} 100 l-14 -9 l0 18z`, fill: '#2e7d32' }, sv);
+  S('line', { x1: 380, y1: 170, x2: 420, y2: 170, stroke: '#333', 'stroke-width': 3 }, sv); S('text', { x: 428, y: 175, 'font-size': 15, text: `${sc} N` }, sv);
+  $('#ans').value = ''; feedback($('#dfb'), 'info', 'Mũi tên dài bao nhiêu ô? Mỗi ô ứng với bao nhiêu niu tơn?'); }
+$('#moi').onclick = moi; $('#chk').onclick = () => { const v = parseFloat(String($('#ans').value).replace(',', '.')); feedback($('#dfb'), v === Q ? 'good' : 'bad', v === Q ? `✔ Đúng: lực có độ lớn ${Q} N.` : `✘ Chưa đúng. Đếm số ô của mũi tên rồi nhân với số niu tơn của 1 ô.`); }; moi();
+
+buildQuiz($('#quiz'), [{"q": "Lực được biểu diễn bằng", "o": ["một mũi tên", "một đoạn thẳng không có đầu nhọn", "một điểm", "một hình tròn"], "a": 0}, {"q": "Gốc của mũi tên biểu diễn lực đặt tại", "o": ["vật chịu tác dụng của lực (điểm đặt)", "vật gây ra lực", "mép trang giấy", "bất kì chỗ nào"], "a": 0}, {"q": "Độ dài mũi tên biểu diễn lực cho biết", "o": ["độ lớn của lực theo tỉ xích", "khối lượng của vật", "màu sắc của vật", "thời gian tác dụng"], "a": 0}, {"q": "Tỉ xích 1 cm ứng với 10 N. Mũi tên dài 3 cm biểu diễn lực có độ lớn", "o": ["30 N", "3 N", "13 N", "300 N"], "a": 0}, {"q": "Lực kéo có phương nằm ngang, chiều từ trái sang phải nghĩa là", "o": ["mũi tên nằm ngang, đầu nhọn hướng sang phải", "mũi tên thẳng đứng hướng lên", "mũi tên nằm ngang, đầu nhọn hướng sang trái", "không vẽ được"], "a": 0}]);
+</script>
+</body>
+</html>

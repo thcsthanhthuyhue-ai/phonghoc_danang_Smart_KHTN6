@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 22. Cơ thể sinh vật | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌱 Vật sống – vật không sống</button><button data-tab="t2">🔬 Đơn bào – đa bào</button><button data-tab="t3">📊 So sánh</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Đặc trưng của cơ thể sống</h2><p style="margin:0">Vật sống có các đặc trưng: <b>cảm ứng, sinh trưởng, sinh sản, hô hấp, bài tiết, dinh dưỡng</b>. Xếp mỗi vật vào đúng nhóm, rồi chạm vào từng đặc trưng để xem ví dụ.</p></div><div class="card"><div id="g1"></div></div><div class="card"><h3>Sáu đặc trưng của cơ thể sống</h3><div class="cards3" id="dt"></div><div class="fb" id="dtFb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Cơ thể đơn bào và cơ thể đa bào</h2><p style="margin:0">Cơ thể <b>đơn bào</b> chỉ gồm 1 tế bào (vi khuẩn, trùng roi, trùng giày, amip, tảo lục đơn bào…). Cơ thể <b>đa bào</b> gồm nhiều tế bào (cây xanh, con người, con mèo…). Quan sát vài sinh vật đơn bào qua kính hiển vi ảo.</p></div><div class="card"><div id="hv"></div></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Đơn bào hay đa bào?</h2><p style="margin:0">Đọc đặc điểm, chọn đúng loại cơ thể.</p></div><div class="card"><div id="q2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 22. Cơ thể sinh vật</h2><ol><li>Cơ thể sống có các đặc trưng: <b>cảm ứng, sinh trưởng, sinh sản, hô hấp, bài tiết, dinh dưỡng</b>.</li><li><b>Cơ thể đơn bào</b>: cấu tạo từ 1 tế bào (vi khuẩn, trùng roi, trùng giày, amip, nấm men…).</li><li><b>Cơ thể đa bào</b>: cấu tạo từ nhiều tế bào, các tế bào phân hoá đảm nhận chức năng khác nhau (thực vật, động vật, nấm rơm…).</li></ol><div class="key">🔑 Một tế bào → đơn bào; nhiều tế bào → đa bào.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sortGame($('#g1'), [{ t: '🐱 Con mèo', bin: 0 }, { t: '🌳 Cây bàng', bin: 0 }, { t: '🍄 Cây nấm', bin: 0 }, { t: 'Vi khuẩn', bin: 0 }, { t: '🪨 Hòn đá', bin: 1 }, { t: '🚗 Ô tô', bin: 1 }, { t: '🤖 Rô-bốt', bin: 1 }, { t: '🪵 Cái bàn gỗ', bin: 1 }], ['Vật sống', 'Vật không sống']);
+const DT = [['👆 Cảm ứng', 'Cây trinh nữ cụp lá khi bị chạm; em rụt tay khi chạm vật nóng.'], ['📈 Sinh trưởng', 'Cây con lớn dần thành cây trưởng thành; em cao lên mỗi năm.'], ['🐣 Sinh sản', 'Gà đẻ trứng, nở ra gà con; cây ra hoa, kết hạt.'], ['💨 Hô hấp', 'Lấy khí oxygen, thải khí carbon dioxide.'], ['🚽 Bài tiết', 'Thải chất thải ra khỏi cơ thể: người và động vật thải mồ hôi, nước tiểu, khí carbon dioxide.'], ['🍚 Dinh dưỡng', 'Lấy chất dinh dưỡng từ môi trường: cây hút nước và chất khoáng, động vật ăn thức ăn.']];
+$('#dt').innerHTML = DT.map((d, i) => `<div class="c" data-i="${i}"><span class="em">${d[0].split(' ')[0]}</span>${d[0].split(' ').slice(1).join(' ')}</div>`).join('');
+$$('#dt .c').forEach(c => c.onclick = () => { const d = DT[+c.dataset.i]; $$('#dt .c').forEach(x => x.classList.toggle('on', x === c)); feedback($('#dtFb'), 'info', `<b>${d[0]}</b>: ${d[1]}`); });
+kinhAo($('#hv'), [
+ { ten: '🟢 Trùng roi', moTa: 'trùng roi – cơ thể đơn bào, có roi để di chuyển, có lục lạp.', ve(g) { [[-80, -40, 0], [60, 30, 140], [-20, 90, 60]].forEach(([x, y, a]) => VE.trungRoi(g, x, y, 1.4, a)); } },
+ { ten: '👟 Trùng giày', moTa: 'trùng giày – cơ thể đơn bào hình chiếc giày, có lông bơi.', ve(g) { VE.trungGiay(g, -40, -40, 1.5, 20); VE.trungGiay(g, 60, 70, 1.2, -30); } },
+ { ten: '🫧 Trùng biến hình (amip)', moTa: 'amip – cơ thể đơn bào, hình dạng luôn thay đổi.', ve(g) { VE.amip(g, -30, 0, 1.8); } },
+ { ten: '🔬 Vi khuẩn', moTa: 'vi khuẩn – cơ thể đơn bào nhân sơ, rất nhỏ.', ve(g, R) { VE.vk(g, R, { kieu: 'que', n: 70 }); } }
+], { vatKinh: [10, 40] });
+sortGame($('#g2'), [{ t: 'Vi khuẩn E. coli', bin: 0 }, { t: '🟢 Trùng roi', bin: 0 }, { t: '🫧 Trùng biến hình', bin: 0 }, { t: '🍞 Nấm men', bin: 0 }, { t: '🌽 Cây ngô', bin: 1 }, { t: '🐟 Con cá', bin: 1 }, { t: '🧍 Con người', bin: 1 }, { t: '🍄 Nấm rơm', bin: 1 }], ['Cơ thể đơn bào', 'Cơ thể đa bào']);
+buildQuiz($('#q2'), [
+ { q: 'Cơ thể được cấu tạo từ 1 tế bào, tế bào đó thực hiện mọi hoạt động sống. Đó là cơ thể', o: ['đơn bào', 'đa bào', 'không phải cơ thể sống', 'thực vật'], a: 0 },
+ { q: 'Cơ thể gồm nhiều tế bào, mỗi loại tế bào đảm nhận chức năng khác nhau. Đó là cơ thể', o: ['đa bào', 'đơn bào', 'vi khuẩn', 'trùng roi'], a: 0 },
+ { q: 'Hiện tượng cây trinh nữ cụp lá khi chạm vào thể hiện đặc trưng', o: ['cảm ứng', 'sinh sản', 'bài tiết', 'hô hấp'], a: 0 }
+]);
+
+buildQuiz($('#quiz'), [{"q": "Cơ thể sinh vật có các đặc trưng sống nào?", "o": ["Cảm ứng, sinh trưởng, sinh sản, hô hấp, bài tiết, dinh dưỡng", "Chỉ có hô hấp", "Chỉ di chuyển", "Có màu xanh"], "a": 0}, {"q": "Vật nào sau đây là vật sống?", "o": ["Con giun đất", "Hòn đá", "Chiếc xe đạp", "Quả bóng"], "a": 0}, {"q": "Cơ thể đơn bào là cơ thể", "o": ["được cấu tạo từ một tế bào", "được cấu tạo từ nhiều tế bào", "không có tế bào", "chỉ có ở động vật"], "a": 0}, {"q": "Sinh vật nào là cơ thể đơn bào?", "o": ["Trùng roi", "Cây lúa", "Con chó", "Nấm rơm"], "a": 0}, {"q": "Sinh vật nào là cơ thể đa bào?", "o": ["Cây hoa hồng", "Vi khuẩn lao", "Trùng giày", "Tảo lục đơn bào"], "a": 0}, {"q": "Em rụt tay lại khi chạm vào cốc nước nóng. Đó là đặc trưng", "o": ["cảm ứng", "sinh trưởng", "sinh sản", "dinh dưỡng"], "a": 0}]);
+</script>
+</body>
+</html>

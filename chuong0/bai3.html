@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 3. Sử dụng kính lúp | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔍 Kính lúp ảo</button><button data-tab="t2">🧩 Cấu tạo kính lúp</button><button data-tab="t3">📋 Sử dụng và bảo quản</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Quan sát vật nhỏ bằng kính lúp</h2><p style="margin:0">Đặt kính lúp <b>gần sát vật</b>, mắt nhìn vào mặt kính, rồi <b>từ từ dịch kính ra xa</b> cho đến khi nhìn rõ. Kéo thanh trượt để thay đổi khoảng cách. Kính lúp phóng to ảnh khoảng <b>3 – 20 lần</b>.</p></div><div class="card"><div id="lup"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Các bộ phận của kính lúp</h2><p style="margin:0">Chạm vào các số để tìm hiểu.</p></div><div class="card"><div id="xp"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Sắp xếp các bước sử dụng kính lúp</h2><p style="margin:0">Chạm các bước theo đúng thứ tự.</p></div><div class="card"><div id="o1"></div></div><div class="card safety"><h2>⚠️ Lưu ý</h2><p><b>Không nhìn Mặt Trời qua kính lúp</b> để tránh tổn thương mắt. Lau kính bằng khăn mềm; không để mặt kính tiếp xúc với vật nhám, bẩn.</p></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 3. Sử dụng kính lúp</h2><ol><li><b>Kính lúp</b> là dụng cụ phóng to ảnh của vật khoảng <b>3 – 20 lần</b>, dùng quan sát vật nhỏ (gân lá, côn trùng, chữ nhỏ…).</li><li>Cấu tạo: mặt kính (thuỷ tinh/nhựa trong suốt), khung kính, tay cầm.</li><li>Cách dùng: đặt kính gần sát vật, mắt nhìn vào mặt kính, từ từ dịch kính ra xa đến khi thấy vật rõ nét.</li><li>Bảo quản: lau bằng khăn mềm, nước sạch; không để mặt kính tiếp xúc vật nhám, bẩn. Không nhìn Mặt Trời qua kính lúp.</li></ol><div class="key">🔑 Gần sát vật → dịch ra xa từ từ → dừng ở vị trí nhìn rõ nhất.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+kinhAo($('#lup'), [
+ { ten: '☝️ Vân tay', moTa: 'các đường vân tay cong, chạy song song.', ve(g) { for (let r = 12; r < 160; r += 9) S('ellipse', { cx: 0, cy: 20, rx: r * 0.8, ry: r, fill: 'none', stroke: '#8d6e63', 'stroke-width': 3.5 }, g); } },
+ { ten: '🍃 Gân lá', moTa: 'gân chính và các gân phụ toả ra hai bên.', ve(g) { S('path', { d: 'M-150 120 Q0 -40 150 -120', stroke: '#2e7d32', 'stroke-width': 8, fill: 'none' }, g); S('rect', { x: -200, y: -200, width: 400, height: 400, fill: '#a5d6a7', opacity: .35 }, g); for (let k = -6; k <= 6; k++) { const x = k * 22; S('path', { d: `M${x} ${-x * 0.8} q40 -50 90 -60`, stroke: '#388e3c', 'stroke-width': 3, fill: 'none' }, g); S('path', { d: `M${x} ${-x * 0.8} q-30 50 -80 70`, stroke: '#388e3c', 'stroke-width': 3, fill: 'none' }, g); } } },
+ { ten: '🐜 Con kiến', moTa: 'cơ thể gồm đầu, ngực, bụng và 6 chân.', ve(g) { [[-50, 0, 22], [0, 0, 18], [55, 0, 30]].forEach(([x, y, r]) => S('ellipse', { cx: x, cy: y, rx: r, ry: r * 0.8, fill: '#3e2723' }, g)); for (let k = -1; k <= 1; k++) { S('path', { d: `M${k * 12} 5 l${-20 + k * 10} 45`, stroke: '#3e2723', 'stroke-width': 4 }, g); S('path', { d: `M${k * 12} -5 l${-20 + k * 10} -45`, stroke: '#3e2723', 'stroke-width': 4 }, g); } S('path', { d: 'M-65 -10 q-20 -30 -10 -50 M-65 -5 q-35 -10 -45 -35', stroke: '#3e2723', 'stroke-width': 3, fill: 'none' }, g); } },
+ { ten: '🔤 Dòng chữ nhỏ', moTa: 'dòng chữ rất nhỏ hiện rõ từng nét.', ve(g) { S('text', { x: 0, y: -20, 'text-anchor': 'middle', 'font-size': 14, text: 'KHOA HỌC TỰ NHIÊN 6' }, g); S('text', { x: 0, y: 6, 'text-anchor': 'middle', 'font-size': 10, text: 'Kính lúp giúp quan sát vật nhỏ' }, g); } }
+], { loai: 'lup' });
+khamPha($('#xp'), { w: 520, h: 320, nen: '<rect width="520" height="320" fill="#fdfbff"/><circle cx="200" cy="140" r="100" fill="#e3f2fd" stroke="#455a64" stroke-width="16"/><circle cx="200" cy="140" r="100" fill="none" stroke="#90a4ae" stroke-width="3"/><path d="M270 210 L420 300" stroke="#5d4037" stroke-width="30" stroke-linecap="round"/><path d="M160 90 q20 -20 50 -15" stroke="#fff" stroke-width="8" fill="none" opacity=".8"/>',
+  diem: [{ x: 200, y: 140, ten: 'Mặt kính', mo: 'Làm bằng thuỷ tinh hoặc nhựa trong suốt, phần giữa dày hơn phần rìa; tạo ảnh phóng to của vật.' }, { x: 290, y: 60, ten: 'Khung kính', mo: 'Giữ và bảo vệ mặt kính.' }, { x: 380, y: 276, ten: 'Tay cầm', mo: 'Để cầm kính khi quan sát.' }] });
+sapXep($('#o1'), ['Đặt kính lúp gần sát vật mẫu, mắt nhìn vào mặt kính', 'Từ từ dịch kính ra xa vật', 'Dừng lại khi nhìn thấy vật rõ nét', 'Quan sát, ghi chép hoặc vẽ lại mẫu vật', 'Lau kính bằng khăn mềm và cất vào hộp']);
+
+buildQuiz($('#quiz'), [{"q": "Kính lúp thường phóng to ảnh của vật khoảng", "o": ["3 – 20 lần", "40 – 3 000 lần", "1 000 – 10 000 lần", "không phóng to được"], "a": 0}, {"q": "Khi dùng kính lúp, lúc đầu cần đặt kính", "o": ["gần sát vật mẫu", "cách vật thật xa", "sau lưng vật", "sát vào mắt người bên cạnh"], "a": 0}, {"q": "Vật nào nên quan sát bằng kính lúp?", "o": ["Gân của chiếc lá", "Tế bào vi khuẩn", "Tế bào vảy hành", "Virus cúm"], "a": 0}, {"q": "Bộ phận tạo ảnh phóng to của kính lúp là", "o": ["mặt kính", "tay cầm", "khung kính", "hộp đựng kính"], "a": 0}, {"q": "Việc làm nào giúp bảo quản kính lúp đúng cách?", "o": ["Lau bằng khăn mềm", "Lau bằng giấy nhám", "Để kính trên cát", "Dùng kính để gõ vào bàn"], "a": 0}, {"q": "Vì sao không được nhìn Mặt Trời qua kính lúp?", "o": ["Vì ánh sáng hội tụ có thể làm tổn thương mắt", "Vì Mặt Trời quá nhỏ", "Vì kính lúp sẽ bị gỉ", "Vì không nhìn thấy gì"], "a": 0}, {"q": "Khi đã nhìn rõ vật mà tiếp tục dịch kính lúp ra xa hơn nữa thì ảnh", "o": ["mờ đi", "rõ hơn mãi", "biến thành màu đỏ", "không thay đổi"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 30–31. Nguyên sinh vật. Thực hành quan sát nguyên sinh vật | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔬 Quan sát nguyên sinh vật</button><button data-tab="t2">🦟 Bệnh do nguyên sinh vật</button><button data-tab="t3">🌊 Vai trò</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Đa số nguyên sinh vật là cơ thể đơn bào, nhân thực</h2><p style="margin:0">Quan sát trùng roi, trùng giày, trùng biến hình (amip) trong giọt nước ao. Chú ý cách di chuyển.</p></div><div class="card"><div id="hv"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Sốt rét và kiết lị</h2><p style="margin:0">Bệnh <b>sốt rét</b> do trùng sốt rét (<i>Plasmodium</i>) truyền qua muỗi Anopheles. Bệnh <b>kiết lị</b> do trùng kiết lị (<i>Entamoeba</i>) lây qua thức ăn, nước uống. Sắp xếp các bước muỗi truyền bệnh sốt rét.</p></div><div class="card"><div id="o1"></div></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Nguyên sinh vật có lợi và có hại</h2><p style="margin:0">Tảo cung cấp oxygen, làm thức ăn cho động vật dưới nước; một số gây bệnh cho người.</p></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 30–31. Nguyên sinh vật. Thực hành quan sát nguyên sinh vật</h2><ol><li><b>Nguyên sinh vật</b>: đa số đơn bào, nhân thực, kích thước hiển vi (trùng roi, trùng giày, trùng biến hình, tảo…).</li><li>Có lợi: tảo tạo oxygen, làm thức ăn cho động vật thuỷ sinh, làm thạch… Có hại: gây bệnh sốt rét, kiết lị.</li><li><b>Sốt rét</b>: trùng sốt rét – muỗi Anopheles truyền. Phòng: ngủ màn, diệt muỗi. <b>Kiết lị</b>: lây qua ăn uống. Phòng: ăn chín uống sôi.</li></ol><div class="key">🔑 Sốt rét – muỗi; kiết lị – ăn uống.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+kinhAo($('#hv'), [
+ { ten: '🟢 Trùng roi', moTa: 'trùng roi: di chuyển bằng roi, có lục lạp.', ve(g) { this.e = [VE.trungRoi(g, 0, 0, 1.6)]; }, dong(g, t) { this.e && this.e[0].setAttribute('transform', `translate(${Math.sin(t * .7) * 80} ${Math.cos(t * .5) * 60}) rotate(${t * 25}) scale(1.6)`); } },
+ { ten: '👟 Trùng giày', moTa: 'trùng giày: di chuyển nhờ lông bơi.', ve(g) { this.e = [VE.trungGiay(g, 0, 0, 1.5)]; }, dong(g, t) { this.e && this.e[0].setAttribute('transform', `translate(${Math.cos(t * .5) * 90} ${Math.sin(t * .5) * 50}) rotate(${t * 35}) scale(1.5)`); } },
+ { ten: '🫧 Trùng biến hình', moTa: 'trùng biến hình (amip): di chuyển bằng chân giả, hình dạng luôn thay đổi.', ve(g) { this.e = [VE.amip(g, 0, 0, 1.8)]; }, dong(g, t) { this.e && this.e[0].setAttribute('transform', `translate(${Math.sin(t * .3) * 40} 0) scale(${1.8 + Math.sin(t * 2) * .15} ${1.8 - Math.sin(t * 2) * .15})`); } },
+ { ten: '🌿 Tảo lục', moTa: 'tảo lục đơn bào: có lục lạp, quang hợp.', ve(g, R) { for (let i = 0; i < 26; i++) { const r = seeded(i + 3); S('circle', { cx: (r() - .5) * 1.7 * R, cy: (r() - .5) * 1.7 * R, r: 16, fill: '#a5d6a7', stroke: '#2e7d32', 'stroke-width': 3 }, g); } } }
+], { vatKinh: [10, 40] });
+sapXep($('#o1'), ['Muỗi Anopheles hút máu người bệnh sốt rét, mang trùng sốt rét', 'Muỗi đốt người lành, truyền trùng sốt rét vào máu', 'Trùng sốt rét chui vào hồng cầu, sinh sản và phá vỡ hồng cầu', 'Người bị sốt, rét run từng cơn']);
+sortGame($('#g1'), [{ t: '🛏️ Ngủ màn', bin: 0 }, { t: '🦟 Diệt muỗi, bọ gậy', bin: 0 }, { t: '🌿 Phát quang bụi rậm, khơi thông cống rãnh', bin: 0 }, { t: '🍳 Ăn chín, uống sôi', bin: 1 }, { t: '🧼 Rửa tay trước khi ăn', bin: 1 }, { t: '🥬 Rửa sạch rau sống', bin: 1 }], ['Phòng sốt rét', 'Phòng kiết lị']);
+sortGame($('#g2'), [{ t: '🌿 Tảo quang hợp, tạo oxygen', bin: 0 }, { t: '🐟 Làm thức ăn cho cá, tôm', bin: 0 }, { t: '🍮 Tảo đỏ dùng làm thạch', bin: 0 }, { t: '🦟 Trùng sốt rét gây bệnh', bin: 1 }, { t: '🤢 Trùng kiết lị gây bệnh', bin: 1 }, { t: '🌊 Tảo nở hoa làm cá chết', bin: 1 }], ['Có lợi', 'Có hại']);
+
+buildQuiz($('#quiz'), [{"q": "Phần lớn nguyên sinh vật là cơ thể", "o": ["đơn bào, nhân thực", "đa bào, nhân sơ", "không có tế bào", "đơn bào, nhân sơ"], "a": 0}, {"q": "Trùng biến hình di chuyển bằng", "o": ["chân giả", "roi", "lông bơi", "vây"], "a": 0}, {"q": "Bệnh sốt rét do", "o": ["trùng sốt rét, truyền qua muỗi Anopheles", "vi khuẩn lao", "virus cúm", "nấm mốc"], "a": 0}, {"q": "Bệnh kiết lị lây qua", "o": ["thức ăn, nước uống bị nhiễm bẩn", "muỗi đốt", "không khí", "ánh nắng"], "a": 0}, {"q": "Trùng sốt rét phá huỷ", "o": ["hồng cầu", "xương", "tóc", "móng tay"], "a": 0}, {"q": "Nguyên sinh vật nào có thể quang hợp?", "o": ["Tảo lục", "Trùng giày", "Trùng kiết lị", "Trùng biến hình"], "a": 0}, {"q": "Biện pháp phòng bệnh sốt rét là", "o": ["ngủ màn, diệt muỗi", "uống nước lã", "ăn rau sống", "không rửa tay"], "a": 0}]);
+</script>
+</body>
+</html>

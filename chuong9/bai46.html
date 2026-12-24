@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 46. Năng lượng và sự truyền năng lượng | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🎳 Năng lượng và lực</button><button data-tab="t2">🔁 Truyền năng lượng</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Năng lượng đặc trưng cho khả năng tác dụng lực</h2><p style="margin:0">Vật có năng lượng thì có thể tác dụng lực lên vật khác. Chọn độ cao thả quả bóng lăn xuống máng: bóng càng có nhiều năng lượng thì càng làm đổ nhiều ki gỗ.</p></div><div class="card"><label class="lbl">Độ cao thả bóng: <span class="pill" id="hv"></span></label><input type="range" id="h" min="1" max="5" value="2"><svg id="ki" class="stage" viewBox="0 0 560 240"></svg><div class="row"><button class="btn main" id="tha">🎳 Thả bóng</button></div><div class="fb" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Năng lượng truyền từ vật này sang vật khác</h2><p style="margin:0">Ghép mỗi tình huống với cách năng lượng được truyền đi.</p></div><div class="card"><div id="m1"></div></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 46. Năng lượng và sự truyền năng lượng</h2><ol><li>Năng lượng đặc trưng cho <b>khả năng tác dụng lực</b>: vật có năng lượng có thể tác dụng lực lên vật khác.</li><li>Năng lượng có thể <b>truyền</b> từ vật này sang vật khác, từ nơi này đến nơi khác (truyền nhiệt, truyền qua dây dẫn điện, ánh sáng Mặt Trời…).</li><li><b>Nhiên liệu</b> (củi, than, xăng, dầu, gas…) khi đốt cháy cung cấp năng lượng.</li></ol><div class="key">🔑 Năng lượng ⇒ khả năng tác dụng lực.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+let st = null;
+function ve() { const sv = $('#ki'), h = +$('#h').value; $('#hv').textContent = h; sv.innerHTML = '<rect width="560" height="240" fill="#fff8e1"/>';
+  S('path', { d: `M20 ${200 - h * 30} Q120 200 220 200 L540 200`, stroke: '#8d6e63', 'stroke-width': 6, fill: 'none' }, sv);
+  for (let i = 0; i < 6; i++) { const fallen = st && st.down > i; S('rect', fallen ? { x: 360 + i * 30, y: 186, width: 34, height: 12, rx: 4, fill: '#ef5350' } : { x: 370 + i * 30, y: 150, width: 12, height: 50, rx: 5, fill: '#ef5350' }, sv); }
+  const b = st ? st.b : { x: 26, y: 200 - h * 30 - 12 }; S('circle', { cx: b.x, cy: b.y, r: 12, fill: '#1565c0' }, sv); }
+$('#h').oninput = () => { st = null; ve(); };
+$('#tha').onclick = () => { const h = +$('#h').value; st = { t: 0, h, down: 0, b: { x: 26, y: 200 - h * 30 - 12 }, n: Math.min(6, h + 1) }; };
+loop(dt => { if (!st || st.fin) return; st.t += dt; const p = Math.min(1, st.t / 1.2); st.b.x = 26 + p * 340; st.b.y = p < .55 ? 200 - st.h * 30 * (1 - p / .55) - 12 : 188;
+  if (p >= 1) { st.down = Math.min(st.n, st.down + dt * 8); if (st.down >= st.n) { st.fin = true; feedback($('#fb'), 'good', `Thả ở độ cao ${st.h}: bóng làm đổ <b>${st.n}</b> ki. Thả càng cao, bóng có càng nhiều năng lượng nên <b>tác dụng lực càng mạnh</b> (đổ nhiều ki hơn). Năng lượng của bóng đã truyền sang các ki.`); } } ve(); });
+ve();
+matchGame($('#m1'), [['Bếp đun nóng nồi nước', 'Truyền nhiệt từ bếp sang nồi, nước'], ['Gió làm quay cánh quạt gió', 'Năng lượng của gió truyền cho cánh quạt'], ['Mặt Trời sưởi ấm Trái Đất', 'Năng lượng ánh sáng truyền từ Mặt Trời'], ['Đường dây dẫn điện về nhà', 'Năng lượng điện truyền qua dây dẫn']], ['Truyền nhiệt từ bếp sang nồi, nước', 'Năng lượng của gió truyền cho cánh quạt', 'Năng lượng ánh sáng truyền từ Mặt Trời', 'Năng lượng điện truyền qua dây dẫn']);
+sortGame($('#g1'), [{ t: '🪵 Củi, than', bin: 0 }, { t: '⛽ Xăng, dầu', bin: 0 }, { t: '🔥 Khí gas', bin: 0 }, { t: '☀️ Ánh sáng Mặt Trời', bin: 1 }, { t: '🌬️ Gió', bin: 1 }, { t: '🌊 Dòng nước', bin: 1 }], ['Nhiên liệu (đốt cháy cho năng lượng)', 'Nguồn năng lượng khác']);
+
+buildQuiz($('#quiz'), [{"q": "Năng lượng đặc trưng cho", "o": ["khả năng tác dụng lực", "khối lượng của vật", "kích thước của vật", "màu sắc của vật"], "a": 0}, {"q": "Quả bóng thả ở chỗ càng cao lăn xuống làm đổ càng nhiều ki vì", "o": ["bóng có nhiều năng lượng hơn", "bóng nhẹ hơn", "ki nhẹ hơn", "máng ngắn hơn"], "a": 0}, {"q": "Năng lượng truyền từ bếp sang nồi nước bằng cách", "o": ["truyền nhiệt", "truyền âm", "truyền ánh sáng qua gương", "không truyền được"], "a": 0}, {"q": "Nhiên liệu là", "o": ["vật liệu khi đốt cháy cung cấp năng lượng", "mọi vật có khối lượng", "chỉ có nước", "các loại đá"], "a": 0}, {"q": "Năng lượng điện được truyền từ nhà máy đến các gia đình qua", "o": ["dây dẫn điện", "đường ống nước", "không khí", "đường sắt"], "a": 0}]);
+</script>
+</body>
+</html>

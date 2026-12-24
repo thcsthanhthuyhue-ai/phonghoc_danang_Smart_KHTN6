@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 23. Tổ chức cơ thể đa bào | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧱 Các cấp độ tổ chức</button><button data-tab="t2">🧍 Cơ thể người</button><button data-tab="t3">🌻 Cơ thể thực vật</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể</h2><p style="margin:0">Chạm lần lượt các cấp độ tổ chức từ nhỏ đến lớn của cơ thể đa bào.</p></div><div class="card"><div id="o1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Các cơ quan trong cơ thể người</h2><p style="margin:0">Chạm vào số để xem tên cơ quan và hệ cơ quan chứa nó. Bấm “Tự kiểm tra” để luyện.</p></div><div class="card"><div id="xp1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Hệ chồi và hệ rễ</h2><p style="margin:0">Cây có hoa gồm <b>hệ chồi</b> (thân, lá, hoa, quả) và <b>hệ rễ</b> (rễ).</p></div><div class="card"><div id="xp2"></div></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 23. Tổ chức cơ thể đa bào</h2><ol><li>Cơ thể đa bào có các cấp độ tổ chức: <b>tế bào → mô → cơ quan → hệ cơ quan → cơ thể</b>.</li><li><b>Mô</b>: nhóm tế bào giống nhau cùng thực hiện một chức năng. <b>Cơ quan</b>: nhiều mô cùng thực hiện một chức năng. <b>Hệ cơ quan</b>: nhiều cơ quan phối hợp.</li><li>Người có hệ tiêu hoá, tuần hoàn, hô hấp, thần kinh, vận động, bài tiết… Thực vật có hoa có <b>hệ chồi</b> và <b>hệ rễ</b>.</li></ol><div class="key">🔑 Tế bào – Mô – Cơ quan – Hệ cơ quan – Cơ thể.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const HUMAN="<rect width=\"520\" height=\"420\" fill=\"#fdfbff\"/><circle cx=\"260\" cy=\"60\" r=\"40\" fill=\"#ffe0b2\" stroke=\"#8d6e63\" stroke-width=\"3\"/><path d=\"M200 110 Q260 95 320 110 L340 300 Q260 320 180 300Z\" fill=\"#ffe0b2\" stroke=\"#8d6e63\" stroke-width=\"3\"/><path d=\"M200 120 L140 250 M320 120 L380 250 M220 300 L210 410 M300 300 L310 410\" stroke=\"#ffe0b2\" stroke-width=\"26\" stroke-linecap=\"round\"/>\n<path d=\"M238 150 q-30 0 -30 40 q0 30 30 30 Z M282 150 q30 0 30 40 q0 30 -30 30 Z\" fill=\"#f48fb1\" stroke=\"#ad1457\"/><path d=\"M262 165 q18 0 18 18 q0 22 -18 30 q-18 -8 -18 -30 q0 -18 18 -18Z\" fill=\"#e53935\"/><path d=\"M215 225 Q260 215 305 225 L300 255 Q260 245 220 255Z\" fill=\"#8d6e63\"/><path d=\"M225 260 q35 -10 70 0 q10 25 -5 35 q-30 10 -60 0 q-15 -10 -5 -35Z\" fill=\"#ffab91\" stroke=\"#d84315\"/><path d=\"M252 22 q8 -4 16 0 q10 10 0 28 q-8 4 -16 0 q-10 -18 0 -28Z\" fill=\"#ce93d8\" stroke=\"#6a1b9a\"/>",PLANT="<rect width=\"520\" height=\"420\" fill=\"#e3f2fd\"/><rect y=\"300\" width=\"520\" height=\"120\" fill=\"#a1887f\"/><path d=\"M260 300 L260 120\" stroke=\"#5d4037\" stroke-width=\"12\"/><path d=\"M260 200 q-80 -30 -110 -10 q50 30 110 10Z M260 160 q80 -30 110 -10 q-50 30 -110 10Z\" fill=\"#43a047\" stroke=\"#1b5e20\" stroke-width=\"2\"/>\n<circle cx=\"260\" cy=\"100\" r=\"22\" fill=\"#f06292\"/><circle cx=\"260\" cy=\"100\" r=\"8\" fill=\"#ffeb3b\"/><circle cx=\"330\" cy=\"230\" r=\"14\" fill=\"#ef6c00\"/><path d=\"M260 300 l-40 60 M260 300 l40 70 M260 300 l0 90 M240 330 l-30 10 M280 340 l30 5\" stroke=\"#6d4c41\" stroke-width=\"5\" fill=\"none\"/>";
+
+sapXep($('#o1'), ['Tế bào', 'Mô', 'Cơ quan', 'Hệ cơ quan', 'Cơ thể']);
+matchGame($('#m1'), [['Tế bào', 'Tế bào cơ'], ['Mô', 'Mô cơ (nhiều tế bào cơ)'], ['Cơ quan', 'Dạ dày'], ['Hệ cơ quan', 'Hệ tiêu hoá'], ['Cơ thể', 'Con người']], ['Tế bào cơ', 'Mô cơ (nhiều tế bào cơ)', 'Dạ dày', 'Hệ tiêu hoá', 'Con người']);
+khamPha($('#xp1'), { w: 520, h: 420, nen: HUMAN, diem: [
+ { x: 260, y: 36, ten: 'Não', mo: 'Thuộc <b>hệ thần kinh</b>: điều khiển hoạt động của cơ thể.' },
+ { x: 222, y: 185, ten: 'Phổi', mo: 'Thuộc <b>hệ hô hấp</b>: trao đổi khí (lấy O₂, thải CO₂).' },
+ { x: 262, y: 188, ten: 'Tim', mo: 'Thuộc <b>hệ tuần hoàn</b>: bơm máu đi khắp cơ thể.' },
+ { x: 300, y: 238, ten: 'Gan', mo: 'Thuộc <b>hệ tiêu hoá</b>.' },
+ { x: 260, y: 278, ten: 'Ruột', mo: 'Thuộc <b>hệ tiêu hoá</b>: tiêu hoá và hấp thụ chất dinh dưỡng.' },
+ { x: 140, y: 250, ten: 'Cơ và xương tay', mo: 'Thuộc <b>hệ vận động</b>: giúp cơ thể cử động.' }] });
+khamPha($('#xp2'), { w: 520, h: 420, nen: PLANT, diem: [
+ { x: 260, y: 100, ten: 'Hoa', mo: '<b>Hệ chồi</b> – cơ quan sinh sản.' }, { x: 330, y: 230, ten: 'Quả', mo: '<b>Hệ chồi</b> – chứa hạt.' },
+ { x: 150, y: 190, ten: 'Lá', mo: '<b>Hệ chồi</b> – quang hợp, thoát hơi nước.' }, { x: 260, y: 260, ten: 'Thân', mo: '<b>Hệ chồi</b> – nâng đỡ, vận chuyển các chất.' },
+ { x: 250, y: 380, ten: 'Rễ', mo: '<b>Hệ rễ</b> – hút nước, chất khoáng; giữ cây đứng vững.' }] });
+sortGame($('#g1'), [{ t: '🍃 Lá', bin: 0 }, { t: '🌸 Hoa', bin: 0 }, { t: '🍎 Quả', bin: 0 }, { t: '🪵 Thân', bin: 0 }, { t: '🥕 Rễ cà rốt', bin: 1 }, { t: '🌾 Rễ chùm cây lúa', bin: 1 }], ['Hệ chồi', 'Hệ rễ']);
+
+buildQuiz($('#quiz'), [{"q": "Thứ tự các cấp độ tổ chức của cơ thể đa bào từ nhỏ đến lớn là", "o": ["tế bào → mô → cơ quan → hệ cơ quan → cơ thể", "mô → tế bào → cơ quan → cơ thể", "cơ thể → hệ cơ quan → cơ quan → mô", "tế bào → cơ quan → mô → cơ thể"], "a": 0}, {"q": "Mô là", "o": ["tập hợp các tế bào giống nhau cùng thực hiện một chức năng", "một tế bào", "nhiều cơ quan", "toàn bộ cơ thể"], "a": 0}, {"q": "Tim thuộc hệ cơ quan nào?", "o": ["Hệ tuần hoàn", "Hệ tiêu hoá", "Hệ hô hấp", "Hệ thần kinh"], "a": 0}, {"q": "Phổi thuộc hệ cơ quan nào?", "o": ["Hệ hô hấp", "Hệ tuần hoàn", "Hệ bài tiết", "Hệ vận động"], "a": 0}, {"q": "Cơ thể thực vật có hoa gồm hai hệ cơ quan là", "o": ["hệ chồi và hệ rễ", "hệ tim và hệ phổi", "hệ thân và hệ lá", "hệ hoa và hệ quả"], "a": 0}, {"q": "Cơ quan nào thuộc hệ rễ?", "o": ["Rễ", "Lá", "Hoa", "Quả"], "a": 0}, {"q": "Dạ dày là một", "o": ["cơ quan", "mô", "tế bào", "hệ cơ quan"], "a": 0}]);
+</script>
+</body>
+</html>

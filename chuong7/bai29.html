@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 29. Virus | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧬 Cấu tạo virus</button><button data-tab="t2">⚖️ Virus hay vi khuẩn?</button><button data-tab="t3">🛡️ Phòng bệnh</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Virus chưa có cấu tạo tế bào</h2><p style="margin:0">Virus rất nhỏ (chỉ thấy bằng kính hiển vi điện tử), gồm <b>vỏ protein</b> và <b>vật chất di truyền</b>; một số có thêm <b>vỏ ngoài</b>. Virus chỉ sống kí sinh trong tế bào sinh vật khác.</p></div><div class="card"><div id="xp"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Phân biệt bệnh do virus và do vi khuẩn</h2><p style="margin:0">Bệnh do virus: cúm, sởi, quai bị, thuỷ đậu, COVID-19, dại… Bệnh do vi khuẩn: lao, tả, uốn ván, tiêu chảy…</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Phòng bệnh do virus</h2><p style="margin:0">Tiêm vắc xin, đeo khẩu trang, rửa tay, vệ sinh môi trường, giữ khoảng cách khi có dịch.</p></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 29. Virus</h2><ol><li><b>Virus</b>: kích thước rất nhỏ, <b>chưa có cấu tạo tế bào</b>; gồm vỏ protein + vật chất di truyền (một số có vỏ ngoài).</li><li>Virus sống <b>kí sinh bắt buộc</b> trong tế bào vật chủ. Hình dạng: xoắn, khối, hỗn hợp.</li><li>Bệnh do virus: cúm, sởi, quai bị, thuỷ đậu, COVID-19, dại… Phòng bệnh: <b>vắc xin</b>, khẩu trang, rửa tay, vệ sinh.</li><li>Virus cũng có lợi: dùng sản xuất vắc xin, thuốc trừ sâu sinh học.</li></ol><div class="key">🔑 Virus: chưa có tế bào – kí sinh bắt buộc – phòng bằng vắc xin.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const VIRUS="<rect width=\"520\" height=\"360\" fill=\"#fdfbff\"/><g transform=\"translate(150 140)\"><polygon points=\"0,-90 78,-45 78,45 0,90 -78,45 -78,-45\" fill=\"#ce93d8\" stroke=\"#6a1b9a\" stroke-width=\"6\"/><path d=\"M-40 -30 q20 -30 40 0 t40 0 M-40 10 q20 -30 40 0 t40 0\" stroke=\"#311b92\" stroke-width=\"5\" fill=\"none\"/>\n<rect x=\"-14\" y=\"90\" width=\"28\" height=\"80\" fill=\"#9575cd\" stroke=\"#4527a0\" stroke-width=\"3\"/></g><g transform=\"translate(380 170)\"><circle r=\"85\" fill=\"#ffcdd2\" stroke=\"#c62828\" stroke-width=\"8\"/><circle r=\"62\" fill=\"#ef9a9a\" stroke=\"#b71c1c\" stroke-width=\"3\"/><path d=\"M-30 -10 q15 -25 30 0 t30 0\" stroke=\"#4a148c\" stroke-width=\"5\" fill=\"none\"/><line x1=\"85\" y1=\"0\" x2=\"105\" y2=\"0\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"74\" y1=\"42\" x2=\"91\" y2=\"52\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"43\" y1=\"74\" x2=\"53\" y2=\"91\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"0\" y1=\"85\" x2=\"0\" y2=\"105\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"-42\" y1=\"74\" x2=\"-52\" y2=\"91\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"-74\" y1=\"43\" x2=\"-91\" y2=\"53\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"-85\" y1=\"0\" x2=\"-105\" y2=\"0\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"-74\" y1=\"-42\" x2=\"-91\" y2=\"-52\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"-43\" y1=\"-74\" x2=\"-53\" y2=\"-91\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"0\" y1=\"-85\" x2=\"0\" y2=\"-105\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"42\" y1=\"-74\" x2=\"52\" y2=\"-91\" stroke=\"#c62828\" stroke-width=\"6\"/><line x1=\"74\" y1=\"-43\" x2=\"91\" y2=\"-53\" stroke=\"#c62828\" stroke-width=\"6\"/></g><text x=\"150\" y=\"350\" text-anchor=\"middle\" font-size=\"16\">Virus d\u1ea1ng kh\u1ed1i (\u0111\u1ea7u \u2013 \u0111u\u00f4i)</text><text x=\"380\" y=\"300\" text-anchor=\"middle\" font-size=\"16\">Virus c\u00f3 v\u1ecf ngo\u00e0i (d\u1ea1ng c\u1ea7u)</text>";
+
+khamPha($('#xp'), { w: 520, h: 360, nen: VIRUS, diem: [
+ { x: 150, y: 70, ten: 'Vỏ protein', mo: 'Bao bọc, bảo vệ vật chất di truyền bên trong.' },
+ { x: 150, y: 135, ten: 'Vật chất di truyền', mo: 'Nằm bên trong vỏ protein, giúp virus nhân lên trong tế bào vật chủ.' },
+ { x: 150, y: 270, ten: 'Đuôi', mo: 'Ở một số virus (ví dụ virus kí sinh vi khuẩn), giúp bám vào tế bào vật chủ.' },
+ { x: 380, y: 75, ten: 'Vỏ ngoài và gai', mo: 'Một số virus (cúm, COVID-19…) có vỏ ngoài với các gai bám.' }] });
+sortGame($('#g1'), [{ t: '🤧 Cúm', bin: 0 }, { t: '🔴 Sởi', bin: 0 }, { t: '😷 COVID-19', bin: 0 }, { t: '🐕 Bệnh dại', bin: 0 }, { t: '🫁 Lao phổi', bin: 1 }, { t: '💧 Tả', bin: 1 }, { t: '🩸 Uốn ván', bin: 1 }], ['Do virus', 'Do vi khuẩn']);
+matchGame($('#m1'), [['Virus', 'Chưa có cấu tạo tế bào'], ['Vi khuẩn', 'Đơn bào, nhân sơ'], ['Kính hiển vi điện tử', 'Thấy được virus'], ['Vắc xin', 'Phòng bệnh hiệu quả']], ['Chưa có cấu tạo tế bào', 'Đơn bào, nhân sơ', 'Thấy được virus', 'Phòng bệnh hiệu quả']);
+sortGame($('#g2'), [{ t: '💉 Tiêm vắc xin đầy đủ', bin: 0 }, { t: '😷 Đeo khẩu trang nơi đông người', bin: 0 }, { t: '🧼 Rửa tay thường xuyên', bin: 0 }, { t: '🦟 Diệt muỗi, phát quang bụi rậm', bin: 0 }, { t: '🤝 Dùng chung khăn mặt với người bị cúm', bin: 1 }, { t: '💊 Tự ý dùng kháng sinh để chữa cúm', bin: 1 }], ['Nên làm', 'Không nên làm']);
+
+buildQuiz($('#quiz'), [{"q": "Virus có cấu tạo gồm", "o": ["vỏ protein và vật chất di truyền", "màng tế bào, tế bào chất, nhân", "thành tế bào và lục lạp", "nhiều tế bào"], "a": 0}, {"q": "Virus khác vi khuẩn ở chỗ", "o": ["chưa có cấu tạo tế bào", "có nhân hoàn chỉnh", "có lục lạp", "kích thước lớn hơn"], "a": 0}, {"q": "Bệnh nào sau đây do virus gây ra?", "o": ["Cúm", "Lao phổi", "Tả", "Uốn ván"], "a": 0}, {"q": "Virus chỉ có thể sống và nhân lên", "o": ["bên trong tế bào của sinh vật khác", "trong nước cất", "trên đá", "trong không khí khô"], "a": 0}, {"q": "Để quan sát virus cần dùng", "o": ["kính hiển vi điện tử", "kính lúp", "mắt thường", "kính hiển vi quang học 10x"], "a": 0}, {"q": "Biện pháp phòng bệnh do virus hiệu quả là", "o": ["tiêm vắc xin", "uống kháng sinh khi chưa bệnh", "ăn nhiều đồ ngọt", "không rửa tay"], "a": 0}, {"q": "Kháng sinh có tác dụng chữa bệnh do", "o": ["vi khuẩn (không diệt được virus)", "virus", "mọi bệnh", "nấm và virus"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 34–35. Thực vật. Thực hành phân chia các nhóm thực vật | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌿 Bốn nhóm thực vật</button><button data-tab="t2">📊 Số loài ở Việt Nam</button><button data-tab="t3">🌳 Vai trò</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Rêu – Dương xỉ – Hạt trần – Hạt kín</h2><p style="margin:0">Dùng khoá lưỡng phân để xác định nhóm của từng cây: có mạch dẫn không? có hạt không? có hoa không?</p></div><div class="card"><div id="k1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Thực vật Việt Nam rất đa dạng</h2><p style="margin:0">Biểu đồ số loài các nhóm thực vật ở Việt Nam (số liệu SGK KHTN 6). Nhóm nào nhiều loài nhất?</p></div><div class="card"><svg id="ch" class="stage" viewBox="0 0 560 300"></svg></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Vai trò của thực vật</h2><p style="margin:0">Thực vật cung cấp oxygen, lương thực, gỗ, thuốc; điều hoà khí hậu, chống xói mòn, giữ nước.</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 34–35. Thực vật. Thực hành phân chia các nhóm thực vật</h2><ol><li>Thực vật: đa bào, nhân thực, có <b>lục lạp</b>, tự tổng hợp chất hữu cơ (quang hợp).</li><li>4 nhóm: <b>Rêu</b> (không mạch dẫn) – <b>Dương xỉ</b> (có mạch dẫn, bào tử) – <b>Hạt trần</b> (có hạt, không hoa) – <b>Hạt kín</b> (có hoa, quả, hạt trong quả).</li><li>Vai trò: cung cấp oxygen, lương thực, gỗ, thuốc; điều hoà khí hậu, chống xói mòn, lũ lụt; nơi ở và thức ăn cho động vật.</li></ol><div class="key">🔑 Mạch dẫn? – Hạt? – Hoa?</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+khoaLP($('#k1'), { q: 'Cây có mạch dẫn không?', c: [
+  { t: 'Không có mạch dẫn', n: 'Rêu' },
+  { t: 'Có mạch dẫn', n: { q: 'Cây có hạt không?', c: [{ t: 'Không có hạt (sinh sản bằng bào tử)', n: 'Dương xỉ' }, { t: 'Có hạt', n: { q: 'Có hoa và quả (hạt nằm trong quả) không?', c: [{ t: 'Không có hoa; hạt nằm lộ trên lá noãn (nón)', n: 'Hạt trần' }, { t: 'Có hoa, quả; hạt nằm trong quả', n: 'Hạt kín' }] } }] } }] },
+ [{ em: '🌱', ten: 'Rêu' }, { em: '🌿', ten: 'Dương xỉ' }, { em: '🌲', ten: 'Hạt trần' }, { em: '🌺', ten: 'Hạt kín' }]);
+const D = [['Rêu', 481], ['Dương xỉ', 691], ['Hạt trần', 69], ['Hạt kín', 10300]], svg = $('#ch');
+D.forEach(([n, v], i) => { const h = Math.max(4, Math.log10(v) / 4.1 * 220), x = 60 + i * 125;
+  const b = S('rect', { x, y: 250 - h, width: 80, height: h, rx: 6, fill: ['#81c784', '#4db6ac', '#64b5f6', '#ba68c8'][i], style: 'cursor:pointer' }, svg);
+  S('text', { x: x + 40, y: 245 - h, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, text: v.toLocaleString('vi-VN') }, svg); S('text', { x: x + 40, y: 272, 'text-anchor': 'middle', 'font-size': 15, text: n }, svg); });
+S('text', { x: 10, y: 20, 'font-size': 13, text: 'Số loài (trục chia theo bậc 10)' }, svg); S('line', { x1: 40, y1: 250, x2: 550, y2: 250, stroke: '#333' }, svg);
+sortGame($('#g1'), [{ t: '🌬 Tạo oxygen qua quang hợp', bin: 0 }, { t: '🌧 Giữ nước, chống xói mòn, lũ lụt', bin: 0 }, { t: '🍚 Lương thực, thực phẩm', bin: 1 }, { t: '🪵 Gỗ làm nhà, đồ dùng', bin: 1 }, { t: '🌿 Làm thuốc (ngải cứu, tía tô)', bin: 1 }, { t: '🐒 Nơi ở, thức ăn cho động vật', bin: 0 }], ['Với môi trường, tự nhiên', 'Với đời sống con người']);
+matchGame($('#m1'), [['Rêu', 'Không có mạch dẫn, sống nơi ẩm'], ['Dương xỉ', 'Có mạch dẫn, sinh sản bằng bào tử'], ['Hạt trần (thông)', 'Có hạt, không có hoa'], ['Hạt kín (lúa, cam)', 'Có hoa, quả, hạt nằm trong quả']], ['Không có mạch dẫn, sống nơi ẩm', 'Có mạch dẫn, sinh sản bằng bào tử', 'Có hạt, không có hoa', 'Có hoa, quả, hạt nằm trong quả']);
+
+buildQuiz($('#quiz'), [{"q": "Thực vật được chia thành các nhóm", "o": ["Rêu, Dương xỉ, Hạt trần, Hạt kín", "Tảo, Nấm, Rêu, Hạt kín", "Vi khuẩn, Rêu, Hạt trần", "Cỏ, Cây bụi, Cây gỗ"], "a": 0}, {"q": "Nhóm thực vật không có mạch dẫn là", "o": ["Rêu", "Dương xỉ", "Hạt trần", "Hạt kín"], "a": 0}, {"q": "Cây thông thuộc nhóm", "o": ["Hạt trần", "Hạt kín", "Rêu", "Dương xỉ"], "a": 0}, {"q": "Nhóm thực vật có hoa và quả là", "o": ["Hạt kín", "Hạt trần", "Dương xỉ", "Rêu"], "a": 0}, {"q": "Dương xỉ sinh sản bằng", "o": ["bào tử", "hạt", "hoa", "quả"], "a": 0}, {"q": "Ở Việt Nam, nhóm thực vật có nhiều loài nhất là", "o": ["Hạt kín", "Hạt trần", "Rêu", "Dương xỉ"], "a": 0}, {"q": "Thực vật góp phần chống xói mòn đất nhờ", "o": ["rễ giữ đất, tán lá cản dòng chảy nước mưa", "thải khí carbon dioxide", "có màu xanh", "sinh sản bằng hạt"], "a": 0}]);
+</script>
+</body>
+</html>

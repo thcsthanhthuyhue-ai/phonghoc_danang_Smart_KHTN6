@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 51. Tiết kiệm năng lượng | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🏠 Ngôi nhà tiết kiệm</button><button data-tab="t2">✅ Việc nên làm</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Tắt thiết bị không cần thiết</h2><p style="margin:0">Mỗi ô là một thiết bị đang bật trong 1 giờ. Chạm để tắt những thiết bị không cần dùng và xem lượng điện tiết kiệm được.</p></div><div class="card"><div class="cards3" id="tb"></div><p class="big" id="tong"></p><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Biện pháp tiết kiệm năng lượng</h2><p style="margin:0">Xếp các việc làm vào nhóm phù hợp.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 51. Tiết kiệm năng lượng</h2><ol><li><b>Tiết kiệm năng lượng</b>: sử dụng năng lượng hợp lí, hiệu quả; tắt thiết bị khi không dùng; dùng thiết bị tiết kiệm điện.</li><li>Lợi ích: giảm chi phí, tiết kiệm tài nguyên, giảm ô nhiễm và biến đổi khí hậu.</li></ol><div class="key">🔑 Tắt khi không dùng – chọn thiết bị tiết kiệm.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const TB = [['💡', 'Đèn phòng khách (không ai ở)', 40, 1], ['📺', 'Ti vi (không ai xem)', 100, 1], ['❄️', 'Điều hoà để 18 °C', 1200, 2], ['🧊', 'Tủ lạnh', 100, 0], ['🖥️', 'Máy tính bàn để chờ', 60, 1], ['💡', 'Đèn bàn học (em đang học)', 10, 0]];
+const on = TB.map(() => true);
+function ve() { $('#tb').innerHTML = TB.map((t, i) => `<div class="c ${on[i] ? 'on' : ''}" data-i="${i}"><span class="em">${t[0]}</span>${t[1]}<br><small>${t[2]} W · ${on[i] ? 'đang bật' : 'đã tắt'}</small></div>`).join('');
+  $$('#tb .c').forEach(c => c.onclick = () => { const i = +c.dataset.i; if (TB[i][3] === 0) { toast(i === 3 ? 'Tủ lạnh cần bật liên tục để bảo quản thức ăn' : 'Em đang học, cần đèn bàn'); return; } on[i] = !on[i]; ve(); });
+  const P = TB.reduce((s, t, i) => s + (on[i] ? t[2] : 0), 0), P0 = TB.reduce((s, t) => s + t[2], 0); $('#tong').textContent = `Điện dùng trong 1 giờ: ${fmt(P / 1000, 2)} kWh (tiết kiệm ${fmt((P0 - P) / 1000, 2)} kWh)`;
+  $('#fb').innerHTML = on[2] ? 'Gợi ý: đặt điều hoà ở 26 – 28 °C thay vì 18 °C (chạm vào điều hoà để chỉnh), tắt thiết bị khi không dùng.' : '✔ Tốt! Tắt thiết bị không dùng, để điều hoà ở nhiệt độ hợp lí giúp tiết kiệm điện, giảm chi phí và bảo vệ môi trường.'; }
+ve();
+sortGame($('#g1'), [{ t: '🚶 Đi bộ, đi xe đạp khi đi gần', bin: 0 }, { t: '🚌 Đi phương tiện công cộng', bin: 0 }, { t: '🪟 Tận dụng ánh sáng tự nhiên', bin: 0 }, { t: '🔌 Rút phích cắm sạc khi pin đầy', bin: 0 }, { t: '🚿 Để vòi nước chảy khi đánh răng', bin: 1 }, { t: '❄️ Mở cửa phòng khi bật điều hoà', bin: 1 }, { t: '💡 Bật đèn ban ngày khi phòng đủ sáng', bin: 1 }], ['Tiết kiệm năng lượng', 'Lãng phí năng lượng']);
+
+buildQuiz($('#quiz'), [{"q": "Việc làm nào giúp tiết kiệm năng lượng?", "o": ["Tắt đèn khi ra khỏi phòng", "Mở tủ lạnh lâu", "Bật ti vi khi không xem", "Để điều hoà 16 °C"], "a": 0}, {"q": "Đặt điều hoà ở nhiệt độ nào giúp tiết kiệm điện?", "o": ["26 – 28 °C", "16 °C", "18 °C", "10 °C"], "a": 0}, {"q": "Đi xe đạp thay xe máy khi đi gần giúp", "o": ["tiết kiệm nhiên liệu, giảm ô nhiễm", "tốn nhiều xăng hơn", "tăng khí thải", "không có lợi gì"], "a": 0}, {"q": "Tiết kiệm năng lượng mang lại lợi ích", "o": ["giảm chi phí, bảo vệ môi trường, giảm biến đổi khí hậu", "làm tăng hoá đơn tiền điện", "làm cạn kiệt tài nguyên nhanh hơn", "không có lợi ích"], "a": 0}, {"q": "Thiết bị nào nên giữ bật liên tục?", "o": ["Tủ lạnh đang chứa thức ăn", "Ti vi không ai xem", "Đèn phòng trống", "Máy tính để chờ qua đêm"], "a": 0}]);
+</script>
+</body>
+</html>

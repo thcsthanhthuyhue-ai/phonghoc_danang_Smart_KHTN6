@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 38–39. Đa dạng sinh học. Tìm hiểu sinh vật ngoài thiên nhiên | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌏 Đa dạng sinh học</button><button data-tab="t2">🛡️ Bảo vệ</button><button data-tab="t3">🎒 Tham quan thiên nhiên</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Rừng mưa nhiệt đới và hoang mạc</h2><p style="margin:0">Đa dạng sinh học là sự phong phú về <b>số loài</b> và <b>môi trường sống</b>. Chạm vào từng môi trường để so sánh.</p></div><div class="grid2"><div class="card"><div class="seg" id="mt"><button class="on" data-i="0">🌴 Rừng mưa nhiệt đới</button><button data-i="1">🏜 Hoang mạc</button></div><svg id="sc" class="stage" viewBox="0 0 520 300"></svg></div><div class="card"><p id="mtD"></p></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Bảo vệ đa dạng sinh học</h2><p style="margin:0">Xếp hành động vào nhóm phù hợp.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Tìm hiểu sinh vật ngoài thiên nhiên</h2><p style="margin:0">Chuẩn bị dụng cụ và sắp xếp đúng các bước của buổi tìm hiểu sinh vật ngoài thiên nhiên.</p></div><div class="card"><div id="m1"></div></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 38–39. Đa dạng sinh học. Tìm hiểu sinh vật ngoài thiên nhiên</h2><ol><li><b>Đa dạng sinh học</b>: sự đa dạng, phong phú về số lượng loài và môi trường sống. Rừng mưa nhiệt đới đa dạng nhất; hoang mạc, vùng cực ít đa dạng.</li><li>Vai trò: điều hoà khí hậu, bảo vệ đất, nước; cung cấp lương thực, thực phẩm, thuốc, nguyên liệu.</li><li>Bảo vệ: trồng rừng, lập khu bảo tồn, cấm săn bắt, mua bán động vật hoang dã, tuyên truyền.</li><li>Tìm hiểu ngoài thiên nhiên: chuẩn bị dụng cụ (kính lúp, ống nhòm, sổ, máy ảnh) → quan sát → ghi chép, chụp ảnh → phân loại → báo cáo.</li></ol><div class="key">🔑 Nhiều loài – nhiều môi trường – cần bảo vệ.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+const MT = [
+ ['Nhiều tầng cây, cây gỗ cao, dây leo, nhiều loài động vật (khỉ, chim, côn trùng…). <b>Đa dạng sinh học rất cao</b> vì khí hậu nóng ẩm, nhiều nước.', s => { s += '<rect width="520" height="300" fill="#c8e6c9"/>'; for (let i = 0; i < 9; i++) { const x = 30 + i * 58; s += `<rect x="${x + 22}" y="120" width="14" height="180" fill="#6d4c41"/><circle cx="${x + 29}" cy="${100 + (i % 3) * 25}" r="${45 - (i % 3) * 8}" fill="${['#2e7d32', '#388e3c', '#43a047'][i % 3]}"/>`; } return s + '<text x="80" y="200" font-size="30">🐒</text><text x="300" y="80" font-size="28">🦜</text><text x="420" y="260" font-size="26">🐍</text><text x="200" y="270" font-size="24">🦋</text><text x="360" y="200" font-size="26">🐸</text>'; }],
+ ['Ít cây, chủ yếu xương rồng; ít loài động vật (lạc đà, bò cạp, rắn). <b>Đa dạng sinh học thấp</b> vì khô hạn, ít nước, nhiệt độ chênh lệch lớn.', s => s + '<rect width="520" height="300" fill="#ffe0b2"/><path d="M0 220 Q130 180 260 220 T520 220 V300 H0Z" fill="#ffcc80"/><text x="120" y="230" font-size="46">🌵</text><text x="360" y="215" font-size="40">🌵</text><text x="240" y="250" font-size="38">🐪</text><text x="420" y="280" font-size="22">🦂</text><circle cx="440" cy="60" r="34" fill="#ffb300"/>']];
+const showMT = i => { $('#sc').innerHTML = MT[i][1](''); $('#mtD').innerHTML = MT[i][0]; };
+$$('#mt button').forEach(b => b.onclick = () => { $$('#mt button').forEach(x => x.classList.toggle('on', x === b)); showMT(+b.dataset.i); }); showMT(0);
+sortGame($('#g1'), [{ t: '🌳 Trồng cây gây rừng', bin: 0 }, { t: '🏞 Xây dựng vườn quốc gia, khu bảo tồn', bin: 0 }, { t: '📢 Tuyên truyền bảo vệ động vật hoang dã', bin: 0 }, { t: '🚫 Không mua bán động vật quý hiếm', bin: 0 }, { t: '🪓 Chặt phá rừng làm nương rẫy', bin: 1 }, { t: '🏹 Săn bắt động vật hoang dã', bin: 1 }, { t: '🧪 Xả rác, hoá chất ra sông hồ', bin: 1 }], ['Bảo vệ đa dạng sinh học', 'Làm suy giảm đa dạng sinh học']);
+matchGame($('#m1'), [['Kính lúp', 'Quan sát chi tiết nhỏ'], ['Ống nhòm', 'Quan sát chim, thú ở xa'], ['Máy ảnh / điện thoại', 'Chụp ảnh sinh vật'], ['Sổ ghi chép', 'Ghi đặc điểm, nơi sống'], ['Găng tay', 'Bảo vệ tay khi lấy mẫu']], ['Quan sát chi tiết nhỏ', 'Quan sát chim, thú ở xa', 'Chụp ảnh sinh vật', 'Ghi đặc điểm, nơi sống', 'Bảo vệ tay khi lấy mẫu']);
+sapXep($('#o1'), ['Chuẩn bị dụng cụ, trang phục phù hợp, nghe phổ biến an toàn', 'Quan sát sinh vật và môi trường sống của chúng', 'Chụp ảnh, ghi chép đặc điểm (không hái, bắt bừa bãi)', 'Dùng khoá lưỡng phân để phân loại sinh vật đã gặp', 'Viết báo cáo, trình bày kết quả']);
+
+buildQuiz($('#quiz'), [{"q": "Đa dạng sinh học là", "o": ["sự phong phú về số loài và môi trường sống", "số lượng cá thể của một loài", "chỉ số cây trong rừng", "số động vật nuôi trong nhà"], "a": 0}, {"q": "Môi trường có đa dạng sinh học cao nhất là", "o": ["rừng mưa nhiệt đới", "hoang mạc", "vùng băng giá", "sa mạc cát"], "a": 0}, {"q": "Hoang mạc có ít loài sinh vật vì", "o": ["khô hạn, ít nước", "quá nhiều nước", "nhiều cây cối", "đất màu mỡ"], "a": 0}, {"q": "Hành động bảo vệ đa dạng sinh học là", "o": ["trồng cây gây rừng", "săn bắt động vật hoang dã", "chặt phá rừng", "đốt rừng làm rẫy"], "a": 0}, {"q": "Dụng cụ dùng để quan sát chim ở xa là", "o": ["ống nhòm", "kính lúp", "kính hiển vi", "lam kính"], "a": 0}, {"q": "Khi tìm hiểu sinh vật ngoài thiên nhiên, em không nên", "o": ["hái hoa, bắt động vật bừa bãi", "ghi chép, chụp ảnh", "đi theo nhóm", "mang găng tay"], "a": 0}, {"q": "Đa dạng sinh học có vai trò", "o": ["bảo vệ môi trường, cung cấp nguồn sống cho con người", "gây ô nhiễm", "không có vai trò gì", "làm giảm oxygen"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 52. Chuyển động nhìn thấy của Mặt Trời. Thiên thể | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌅 Mặt Trời mọc – lặn</button><button data-tab="t2">✨ Thiên thể</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Vì sao ta thấy Mặt Trời mọc ở phía đông, lặn ở phía tây?</h2><p style="margin:0">Trái Đất <b>tự quay quanh trục</b> theo hướng từ tây sang đông nên người trên Trái Đất thấy Mặt Trời chuyển động ngược lại: mọc ở phía đông, lặn ở phía tây. Kéo thanh trượt để Trái Đất quay.</p></div><div class="grid2"><div class="card"><svg id="vt" class="stage" viewBox="0 0 400 300"></svg></div><div class="card"><svg id="nd" class="stage" viewBox="0 0 400 300"></svg></div></div><div class="card"><label class="lbl">Giờ trong ngày: <span class="pill" id="gv"></span></label><input type="range" id="g" min="0" max="24" step="0.5" value="6"><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Thiên thể là các vật thể tự nhiên trong vũ trụ</h2><p style="margin:0">Ngôi sao tự phát ra ánh sáng (Mặt Trời là một ngôi sao); hành tinh chuyển động quanh sao; vệ tinh chuyển động quanh hành tinh; sao chổi có đuôi khi đến gần Mặt Trời.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 52. Chuyển động nhìn thấy của Mặt Trời. Thiên thể</h2><ol><li>Trái Đất tự quay quanh trục từ tây sang đông ⇒ ta thấy Mặt Trời <b>mọc ở phía đông, lặn ở phía tây</b>; có ngày và đêm.</li><li><b>Thiên thể</b>: vật thể tự nhiên trong vũ trụ. <b>Sao</b> tự phát sáng (Mặt Trời); <b>hành tinh</b> quay quanh sao; <b>vệ tinh</b> quay quanh hành tinh (Mặt Trăng); <b>sao chổi</b>.</li></ol><div class="key">🔑 Trái Đất quay tây → đông, Mặt Trời mọc đông lặn tây.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+function ve() { const g = +$('#g').value; $('#gv').textContent = g + ' giờ';
+  const a = (g - 12) / 24 * 2 * Math.PI, sv = $('#vt'); sv.innerHTML = '<rect width="400" height="300" fill="#0d1b3e"/>';
+  S('circle', { cx: 40, cy: 150, r: 28, fill: '#fdd835' }, sv); for (let i = 0; i < 5; i++) S('line', { x1: 75, y1: 110 + i * 20, x2: 140, y2: 110 + i * 20, stroke: '#fff59d', 'stroke-dasharray': '6 5' }, sv);
+  S('circle', { cx: 260, cy: 150, r: 80, fill: '#1e88e5' }, sv); S('path', { d: 'M260 70 A80 80 0 0 1 260 230 Z', fill: 'rgba(0,0,0,.55)' }, sv);
+  const px = 260 + Math.cos(Math.PI + a) * 80, py = 150 + Math.sin(Math.PI + a) * 80; S('circle', { cx: px, cy: py, r: 8, fill: '#e53935', stroke: '#fff', 'stroke-width': 2 }, sv); S('text', { x: 260, y: 285, 'text-anchor': 'middle', 'font-size': 13, fill: '#fff', text: 'Nhìn từ cực Bắc: Trái Đất quay từ tây sang đông' }, sv);
+  const day = Math.cos(a) > 0, alt = Math.cos(a), az = Math.sin(a), s2 = $('#nd');
+  s2.innerHTML = `<rect width="400" height="300" fill="${day ? '#90caf9' : '#1a237e'}"/><rect y="220" width="400" height="80" fill="#66bb6a"/>`;
+  S('text', { x: 20, y: 250, 'font-size': 16, 'font-weight': 700, text: 'ĐÔNG' }, s2); S('text', { x: 330, y: 250, 'font-size': 16, 'font-weight': 700, text: 'TÂY' }, s2); S('text', { x: 200, y: 290, 'font-size': 26, 'text-anchor': 'middle', text: '🧍' }, s2);
+  if (alt > -0.1) S('circle', { cx: 200 + az * 170, cy: 220 - alt * 180, r: 20, fill: '#fdd835' }, s2);
+  $('#fb').innerHTML = !day ? 'Nơi em đứng đang quay vào phía không được Mặt Trời chiếu sáng: <b>ban đêm</b>.' : g < 10 ? 'Buổi sáng: Mặt Trời <b>mọc ở phía đông</b>.' : g <= 14 ? 'Buổi trưa: Mặt Trời lên cao nhất.' : 'Buổi chiều: Mặt Trời dần <b>lặn ở phía tây</b>.'; }
+$('#g').oninput = ve; ve();
+sortGame($('#g1'), [{ t: '☀️ Mặt Trời', bin: 0 }, { t: '⭐ Sao Bắc Cực', bin: 0 }, { t: '🌍 Trái Đất', bin: 1 }, { t: '🪐 Sao Thổ', bin: 1 }, { t: '🔴 Sao Hoả', bin: 1 }, { t: '🌙 Mặt Trăng', bin: 2 }, { t: '☄️ Sao chổi Halley', bin: 3 }], ['Ngôi sao', 'Hành tinh', 'Vệ tinh', 'Sao chổi']);
+
+buildQuiz($('#quiz'), [{"q": "Hằng ngày ta thấy Mặt Trời mọc ở phía", "o": ["đông", "tây", "nam", "bắc"], "a": 0}, {"q": "Ta thấy Mặt Trời mọc và lặn vì", "o": ["Trái Đất tự quay quanh trục", "Mặt Trời quay quanh Trái Đất", "Mặt Trăng che Mặt Trời", "gió thổi mây"], "a": 0}, {"q": "Trái Đất tự quay quanh trục theo hướng", "o": ["từ tây sang đông", "từ đông sang tây", "từ bắc xuống nam", "không quay"], "a": 0}, {"q": "Thiên thể tự phát ra ánh sáng là", "o": ["ngôi sao", "hành tinh", "vệ tinh", "Mặt Trăng"], "a": 0}, {"q": "Mặt Trăng là", "o": ["vệ tinh tự nhiên của Trái Đất", "một ngôi sao", "một hành tinh", "một sao chổi"], "a": 0}]);
+</script>
+</body>
+</html>

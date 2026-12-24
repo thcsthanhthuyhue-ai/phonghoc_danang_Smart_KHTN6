@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 24. Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧪 Chuẩn bị mẫu nước ao</button><button data-tab="t2">🔬 Quan sát đơn bào</button><button data-tab="t3">🌿 Quan sát đa bào</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Làm tiêu bản giọt nước ao</h2><p style="margin:0">Sắp xếp đúng thứ tự các bước làm tiêu bản để quan sát sinh vật đơn bào trong nước ao, hồ.</p></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Trùng roi và trùng giày dưới kính hiển vi</h2><p style="margin:0">Bật đèn, chọn vật kính, vặn ốc để ảnh rõ. Các sinh vật đang chuyển động!</p></div><div class="card"><div id="hv"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Quan sát cây rau và con thuỷ tức (mô phỏng)</h2><p style="margin:0">Cây và con vật đều là cơ thể đa bào. Quan sát cây cải bằng kính lúp, rồi xếp các bộ phận vào đúng hệ cơ quan.</p></div><div class="card"><div id="lp"></div></div><div class="card"><h2>📝 Thu hoạch</h2><div id="g1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 24. Thực hành: Quan sát và mô tả cơ thể đơn bào, cơ thể đa bào</h2><ol><li>Sinh vật đơn bào (trùng roi, trùng giày) quan sát bằng <b>kính hiển vi</b> từ giọt nước ao, hồ.</li><li>Trùng roi có roi và lục lạp; trùng giày hình chiếc giày, có lông bơi.</li><li>Cây cải, thuỷ tức… là cơ thể <b>đa bào</b>: có nhiều tế bào tạo thành các cơ quan.</li></ol><div class="key">🔑 Giọt nước ao – lam kính – lamen – 10x rồi 40x.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sapXep($('#o1'), ['Dùng ống hút lấy một giọt nước ao (chỗ có váng xanh)', 'Nhỏ giọt nước lên giữa lam kính', 'Đặt nhẹ lamen lên giọt nước (trượt từ một cạnh)', 'Dùng giấy thấm hút bớt nước thừa', 'Quan sát ở vật kính 10x, sau đó 40x']);
+kinhAo($('#hv'), [
+ { ten: '🟢 Trùng roi', moTa: 'trùng roi: 1 tế bào, có roi, có lục lạp màu xanh.', ve(g) { this.e = [[-80, -40], [60, 30], [-20, 90]].map(([x, y], i) => VE.trungRoi(g, x, y, 1.3, i * 60)); }, dong(g, t) { (this.e || []).forEach((e, i) => { const x = Math.sin(t * .6 + i) * 70, y = Math.cos(t * .5 + i * 2) * 70; e.setAttribute('transform', `translate(${x} ${y}) rotate(${t * 30 + i * 60}) scale(1.3)`); }); } },
+ { ten: '👟 Trùng giày', moTa: 'trùng giày: 1 tế bào, hình chiếc giày, có nhiều lông bơi.', ve(g) { this.e = [VE.trungGiay(g, -40, -40, 1.4, 20), VE.trungGiay(g, 60, 70, 1.1, -30)]; }, dong(g, t) { (this.e || []).forEach((e, i) => { const x = Math.cos(t * .4 + i * 3) * 80, y = Math.sin(t * .4 + i * 3) * 60; e.setAttribute('transform', `translate(${x} ${y}) rotate(${t * 40 + i * 90}) scale(${1.4 - i * .3})`); }); } }
+], { vatKinh: [10, 40] });
+kinhAo($('#lp'), [{ ten: '🥬 Lá cải (gân lá)', moTa: 'lá cải – cơ quan của cơ thể đa bào, thấy rõ gân lá.', ve(g) { S('path', { d: 'M0 -150 C120 -100 120 100 0 160 C-120 100 -120 -100 0 -150Z', fill: '#81c784', stroke: '#2e7d32', 'stroke-width': 4 }, g); S('line', { x1: 0, y1: -150, x2: 0, y2: 160, stroke: '#1b5e20', 'stroke-width': 5 }, g); for (let k = -4; k <= 4; k++) { S('line', { x1: 0, y1: k * 30, x2: 80, y2: k * 30 - 40, stroke: '#2e7d32', 'stroke-width': 2 }, g); S('line', { x1: 0, y1: k * 30, x2: -80, y2: k * 30 - 40, stroke: '#2e7d32', 'stroke-width': 2 }, g); } } }], { loai: 'lup' });
+sortGame($('#g1'), [{ t: '🟢 Trùng roi', bin: 0 }, { t: '👟 Trùng giày', bin: 0 }, { t: '🥬 Cây cải', bin: 1 }, { t: '🪼 Thuỷ tức', bin: 1 }, { t: '🐌 Ốc sên', bin: 1 }, { t: 'Vi khuẩn', bin: 0 }], ['Đơn bào', 'Đa bào']);
+
+buildQuiz($('#quiz'), [{"q": "Muốn quan sát trùng roi, trùng giày nên lấy mẫu ở", "o": ["nước ao, hồ có váng xanh", "nước máy đã đun sôi", "nước biển đóng chai", "nước cất"], "a": 0}, {"q": "Trùng roi, trùng giày là cơ thể", "o": ["đơn bào", "đa bào", "không có tế bào", "thực vật có hoa"], "a": 0}, {"q": "Để quan sát trùng giày cần dùng", "o": ["kính hiển vi", "mắt thường", "kính lúp cầm tay là đủ thấy rõ cấu tạo", "ống nhòm"], "a": 0}, {"q": "Cây cải là cơ thể", "o": ["đa bào", "đơn bào", "nhân sơ", "không có tế bào"], "a": 0}, {"q": "Trùng roi có màu xanh vì có", "o": ["lục lạp", "roi", "lông bơi", "vỏ cứng"], "a": 0}, {"q": "Khi đặt lamen lên giọt nước, cần", "o": ["đặt nhẹ, trượt từ một cạnh để tránh bọt khí", "ấn mạnh", "thổi khô giọt nước", "không cần lamen"], "a": 0}]);
+</script>
+</body>
+</html>

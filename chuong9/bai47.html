@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 47. Một số dạng năng lượng | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧩 Các dạng năng lượng</button><button data-tab="t2">⛰️ Thế năng – động năng</button><button data-tab="t3">♻️ Tái tạo hay không?</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Nhận biết dạng năng lượng</h2><p style="margin:0">Động năng (vật chuyển động), thế năng hấp dẫn (vật ở trên cao), thế năng đàn hồi (vật bị biến dạng như lò xo, dây cao su), năng lượng nhiệt, điện, ánh sáng, âm thanh, hoá năng (năng lượng hoá học).</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Vật ở càng cao, thế năng hấp dẫn càng lớn; vật chuyển động càng nhanh, động năng càng lớn</h2><p style="margin:0">Kéo thanh trượt để đặt quả nặng ở các độ cao, rồi thả rơi xuống cát. Quan sát độ lún của vết cát.</p></div><div class="card"><label class="lbl">Độ cao: <span class="pill" id="hv"></span></label><input type="range" id="h" min="10" max="100" step="10" value="40"><svg id="cat" class="stage" viewBox="0 0 400 320"></svg><button class="btn main" id="tha">⬇️ Thả rơi</button><div class="fb" id="fb"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Năng lượng tái tạo và năng lượng không tái tạo</h2><p style="margin:0">Năng lượng tái tạo được bổ sung liên tục từ tự nhiên (Mặt Trời, gió, nước, sinh khối…). Năng lượng không tái tạo sẽ cạn kiệt (than đá, dầu mỏ, khí tự nhiên…).</p></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 47. Một số dạng năng lượng</h2><ol><li>Một số dạng năng lượng: <b>động năng</b>, <b>thế năng hấp dẫn</b>, <b>thế năng đàn hồi</b>, năng lượng nhiệt, điện, ánh sáng, âm thanh, <b>hoá năng</b>.</li><li>Vật ở càng cao thì thế năng hấp dẫn càng lớn; vật chuyển động càng nhanh thì động năng càng lớn.</li><li><b>Năng lượng tái tạo</b> (Mặt Trời, gió, nước, sinh khối…) được bổ sung liên tục; năng lượng <b>không tái tạo</b> (than đá, dầu mỏ, khí tự nhiên) sẽ cạn kiệt.</li></ol><div class="key">🔑 Chuyển động – Ở cao – Biến dạng – Hoá học.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+sortGame($('#g1'), [{ t: '🚗 Ô tô đang chạy', bin: 0 }, { t: '🏃 Người đang chạy', bin: 0 }, { t: '🪨 Tảng đá trên đỉnh dốc', bin: 1 }, { t: '💧 Nước trên đập thuỷ điện', bin: 1 }, { t: '🏹 Cánh cung đang được kéo căng', bin: 2 }, { t: '🪀 Lò xo bị nén', bin: 2 }, { t: '🔋 Pin, ắc quy', bin: 3 }, { t: '🍚 Thức ăn', bin: 3 }], ['Động năng', 'Thế năng hấp dẫn', 'Thế năng đàn hồi', 'Hoá năng (năng lượng hoá học)']);
+let st = null;
+function ve() { const sv = $('#cat'), h = +$('#h').value; $('#hv').textContent = h + ' cm'; sv.innerHTML = '<rect width="400" height="320" fill="#fafafa"/><rect y="250" width="400" height="70" fill="#ffe082"/>';
+  for (let i = 0; i <= 10; i++) { const y = 250 - i * 22; S('line', { x1: 40, y1: y, x2: 52, y2: y, stroke: '#333' }, sv); if (i % 2 === 0) S('text', { x: 10, y: y + 5, 'font-size': 12, text: i * 10 }, sv); }
+  const dep = st && st.done ? st.h / 4 : 0; if (dep) S('ellipse', { cx: 200, cy: 252 + dep / 2, rx: 34, ry: dep / 2 + 3, fill: '#d7a35d' }, sv);
+  const y = st ? st.y : 250 - h * 2.2 - 30; S('rect', { x: 180, y, width: 40, height: 30, rx: 4, fill: '#546e7a' }, sv); }
+$('#h').oninput = () => { st = null; ve(); };
+$('#tha').onclick = () => { const h = +$('#h').value; st = { h, y: 250 - h * 2.2 - 30, v: 0 }; };
+loop(dt => { if (!st || st.done) return; st.v += 900 * dt; st.y += st.v * dt; const yEnd = 220 + st.h / 4; if (st.y >= yEnd) { st.y = yEnd; st.done = true; feedback($('#fb'), 'good', `Thả từ ${st.h} cm: vết lún sâu khoảng ${fmt(st.h / 10, 0)} mm (mô phỏng). Vật ở <b>càng cao</b> thì <b>thế năng hấp dẫn càng lớn</b>; khi rơi, thế năng chuyển dần thành động năng nên làm cát lún sâu hơn.`); } ve(); });
+ve();
+sortGame($('#g2'), [{ t: '☀️ Năng lượng Mặt Trời', bin: 0 }, { t: '🌬️ Năng lượng gió', bin: 0 }, { t: '🌊 Năng lượng nước (thuỷ điện)', bin: 0 }, { t: '🌿 Sinh khối (rơm rạ, chất thải hữu cơ)', bin: 0 }, { t: '⛏️ Than đá', bin: 1 }, { t: '🛢️ Dầu mỏ', bin: 1 }, { t: '🔥 Khí tự nhiên', bin: 1 }], ['Tái tạo', 'Không tái tạo']);
+
+buildQuiz($('#quiz'), [{"q": "Vật đang chuyển động có", "o": ["động năng", "thế năng đàn hồi", "chỉ năng lượng âm thanh", "không có năng lượng"], "a": 0}, {"q": "Nước chứa trên đập thuỷ điện ở trên cao có", "o": ["thế năng hấp dẫn", "thế năng đàn hồi", "năng lượng âm thanh", "năng lượng ánh sáng"], "a": 0}, {"q": "Lò xo bị nén có", "o": ["thế năng đàn hồi", "thế năng hấp dẫn", "động năng", "năng lượng âm thanh"], "a": 0}, {"q": "Năng lượng nào sau đây là năng lượng tái tạo?", "o": ["Năng lượng gió", "Than đá", "Dầu mỏ", "Khí tự nhiên"], "a": 0}, {"q": "Thức ăn, pin, xăng dự trữ năng lượng ở dạng", "o": ["hoá năng", "động năng", "thế năng đàn hồi", "năng lượng âm thanh"], "a": 0}]);
+</script>
+</body>
+</html>

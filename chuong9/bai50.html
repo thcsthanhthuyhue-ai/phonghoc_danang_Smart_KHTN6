@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 50. Năng lượng tái tạo | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">☀️ Tấm pin Mặt Trời</button><button data-tab="t2">🌍 Ưu điểm – hạn chế</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Điện từ năng lượng Mặt Trời phụ thuộc điều kiện tự nhiên</h2><p style="margin:0">Kéo thanh trượt để đổi giờ trong ngày và chọn thời tiết. Quan sát công suất điện của tấm pin.</p></div><div class="card"><label class="lbl">Giờ: <span class="pill" id="gv"></span></label><input type="range" id="g" min="5" max="19" step="1" value="12"><div class="seg" id="tt"><button class="on" data-v="1">☀️ Nắng</button><button data-v="0.4">⛅ Nhiều mây</button><button data-v="0.1">🌧️ Mưa</button></div><svg id="sun" class="stage" viewBox="0 0 560 260"></svg><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Năng lượng tái tạo</h2><p style="margin:0">Ưu điểm: không cạn kiệt, ít ô nhiễm, giảm biến đổi khí hậu. Hạn chế: phụ thuộc thời tiết, chi phí đầu tư ban đầu cao.</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 50. Năng lượng tái tạo</h2><ol><li><b>Năng lượng tái tạo</b>: Mặt Trời, gió, nước, sinh khối, địa nhiệt… được bổ sung liên tục, ít gây ô nhiễm.</li><li>Hạn chế: phụ thuộc điều kiện tự nhiên (thời tiết, mùa), chi phí đầu tư ban đầu cao.</li><li>Sử dụng năng lượng tái tạo góp phần bảo vệ môi trường, giảm biến đổi khí hậu.</li></ol><div class="key">🔑 Mặt Trời – Gió – Nước – Sinh khối.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+let k = 1;
+function ve() { const g = +$('#g').value, sv = $('#sun'), a = Math.max(0, Math.sin((g - 6) / 12 * Math.PI)), P = Math.round(1000 * a * k); $('#gv').textContent = g + ' giờ';
+  sv.innerHTML = `<rect width="560" height="260" fill="${a > 0 ? '#bbdefb' : '#263238'}"/><rect y="210" width="560" height="50" fill="#a5d6a7"/>`;
+  const x = 40 + (g - 5) / 14 * 480, y = 200 - a * 160; S('circle', { cx: x, cy: y, r: 22, fill: '#fdd835' }, sv);
+  if (k < 1) for (let i = 0; i < 4; i++) S('ellipse', { cx: 100 + i * 120, cy: 60, rx: 70, ry: 24, fill: k < .3 ? '#78909c' : '#eceff1' }, sv);
+  S('polygon', { points: '200,200 360,200 330,150 230,150', fill: '#1a237e', stroke: '#90caf9', 'stroke-width': 2 }, sv); S('text', { x: 280, y: 245, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, text: `Công suất ≈ ${P} W` }, sv);
+  $('#fb').innerHTML = P > 600 ? 'Nắng gắt giữa trưa: tấm pin cho nhiều điện nhất.' : P > 100 ? 'Ánh sáng yếu hơn nên điện ít hơn.' : 'Trời tối hoặc mưa: gần như không có điện ⇒ cần ắc quy dự trữ hoặc kết hợp nguồn khác. (Số liệu minh hoạ cho tấm pin 1 000 W.)'; }
+$('#g').oninput = ve; segOn('tt', v => { k = +v; ve(); }); ve();
+sortGame($('#g1'), [{ t: '♾️ Không bị cạn kiệt', bin: 0 }, { t: '🌱 Ít gây ô nhiễm môi trường', bin: 0 }, { t: '🌡️ Góp phần giảm biến đổi khí hậu', bin: 0 }, { t: '⛅ Phụ thuộc thời tiết', bin: 1 }, { t: '💰 Chi phí lắp đặt ban đầu cao', bin: 1 }], ['Ưu điểm', 'Hạn chế']);
+matchGame($('#m1'), [['Tấm pin Mặt Trời', 'Năng lượng Mặt Trời'], ['Tua bin gió ở Bạc Liêu, Ninh Thuận', 'Năng lượng gió'], ['Nhà máy thuỷ điện Hoà Bình', 'Năng lượng nước'], ['Hầm biogas từ chất thải chăn nuôi', 'Năng lượng sinh khối']], ['Năng lượng Mặt Trời', 'Năng lượng gió', 'Năng lượng nước', 'Năng lượng sinh khối']);
+
+buildQuiz($('#quiz'), [{"q": "Năng lượng tái tạo là năng lượng", "o": ["được bổ sung liên tục từ tự nhiên", "sẽ cạn kiệt sau khi dùng", "chỉ có trong than đá", "không thể sử dụng"], "a": 0}, {"q": "Nguồn năng lượng nào là năng lượng tái tạo?", "o": ["Năng lượng Mặt Trời", "Than đá", "Dầu mỏ", "Khí tự nhiên"], "a": 0}, {"q": "Hạn chế của điện Mặt Trời là", "o": ["phụ thuộc vào thời tiết, ban đêm không có", "gây ô nhiễm nặng", "sẽ cạn kiệt", "thải nhiều khói"], "a": 0}, {"q": "Sử dụng năng lượng tái tạo giúp", "o": ["giảm ô nhiễm môi trường và biến đổi khí hậu", "tăng khí thải", "làm cạn kiệt tài nguyên", "tăng lượng than đá"], "a": 0}, {"q": "Hầm biogas tạo ra năng lượng từ", "o": ["chất thải hữu cơ (sinh khối)", "ánh sáng Mặt Trời trực tiếp", "gió", "dầu mỏ"], "a": 0}]);
+</script>
+</body>
+</html>

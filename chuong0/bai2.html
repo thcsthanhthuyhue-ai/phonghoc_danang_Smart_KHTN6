@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 2. An toàn trong phòng thực hành | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🚨 Tìm lỗi mất an toàn</button><button data-tab="t2">⚠️ Kí hiệu cảnh báo</button><button data-tab="t3">🧯 Xử lí tình huống</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Phòng thực hành có 6 lỗi mất an toàn</h2><p style="margin:0">Chạm vào từng hình trong phòng thực hành. Hình nào là <b>việc làm không an toàn</b>? Tìm đủ 6 lỗi; mỗi lần chạm nhầm vào việc làm đúng sẽ bị trừ điểm.</p></div><div class="grid2"><div class="card"><svg id="room" class="stage" viewBox="0 0 680 400"></svg></div><div class="card"><p class="big" id="rS">0/6</p><div class="fb" id="rFb"></div><button class="btn ghost" id="rAgain">↻ Chơi lại</button></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Phân biệt các loại biển báo</h2><p style="margin:0"><b>Biển cảnh báo</b>: tam giác đều, viền đen, nền vàng. <b>Biển cấm</b>: hình tròn, viền đỏ, gạch chéo. <b>Biển bắt buộc/chỉ dẫn</b>: hình tròn hoặc chữ nhật nền xanh. Chạm biển báo rồi chạm nhóm.</p></div><div class="card"><svg id="sg" class="stage" viewBox="0 0 680 130"></svg><div id="g1"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Em sẽ làm gì?</h2><p style="margin:0">Mỗi tình huống chọn cách xử lí đúng.</p></div><div class="card"><div id="q2"></div></div><div class="card"><h2>Quy định an toàn</h2><ul class="tight"><li>Mặc trang phục gọn gàng, nữ buộc tóc cao; đeo găng tay, khẩu trang, kính bảo vệ mắt khi cần.</li><li>Chỉ làm thí nghiệm khi có người hướng dẫn.</li><li>Không ăn uống, đùa nghịch; không nếm, ngửi hoá chất.</li><li>Nhận biết vật liệu nguy hiểm (sắc nhọn, dễ cháy nổ, chất độc, nguồn điện) trước khi làm thí nghiệm.</li><li>Xong thí nghiệm: thu gom chất thải đúng nơi, lau dọn chỗ làm, xếp dụng cụ đúng chỗ, rửa tay bằng xà phòng.</li></ul></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 2. An toàn trong phòng thực hành</h2><ol><li>Khi học trong phòng thực hành có thể tiếp xúc với nguồn điện, nguồn nhiệt, hoá chất, chất dễ cháy nổ, dụng cụ sắc nhọn… nên phải tuân thủ quy định an toàn.</li><li>Mặc trang phục gọn gàng; đeo kính, găng tay, khẩu trang khi cần; chỉ làm thí nghiệm khi có người hướng dẫn; không ăn uống, đùa nghịch, không nếm, ngửi hoá chất.</li><li>Biển <b>cảnh báo</b>: tam giác vàng viền đen; biển <b>cấm</b>: tròn viền đỏ; biển <b>bắt buộc/chỉ dẫn</b>: nền xanh.</li><li>Xong thí nghiệm: thu gom chất thải đúng nơi, lau dọn, xếp dụng cụ đúng chỗ, rửa tay bằng xà phòng. Có sự cố: báo ngay giáo viên.</li></ol><div class="key">🔑 An toàn là trên hết: quan sát biển báo – làm theo hướng dẫn – báo ngay khi có sự cố.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const SCENE=[[90, 110, "🍔", 1, "Ăn uống trong phòng thực hành – có thể nhiễm hoá chất."], [250, 90, "👅", 1, "Nếm hoá chất – tuyệt đối không được nếm, ngửi trực tiếp hoá chất."], [420, 120, "🏃", 1, "Chạy nhảy, đùa nghịch trong phòng thực hành dễ làm đổ vỡ, gây tai nạn."], [560, 100, "🔥", 1, "Để lọ cồn gần ngọn lửa – chất dễ cháy phải để xa nguồn nhiệt."], [160, 250, "🖐", 1, "Dùng tay kiểm tra độ nóng của vật đang đun – dễ bị bỏng."], [330, 260, "🔌", 1, "Cắm điện bằng tay ướt – nguy hiểm về điện."], [500, 250, "🥽", 0, "Đeo kính bảo vệ mắt – đúng quy định."], [600, 300, "🧤", 0, "Đeo găng tay khi làm thí nghiệm với hoá chất – đúng quy định."], [80, 330, "🧑‍🏫", 0, "Làm thí nghiệm khi có giáo viên hướng dẫn – đúng quy định."], [250, 340, "🧼", 0, "Rửa tay bằng xà phòng sau thí nghiệm – đúng quy định."]];
+const SIGNS=[["🔥", "Chất dễ cháy", "tri"], ["☠️", "Chất độc", "tri"], ["⚡", "Nguồn điện nguy hiểm", "tri"], ["🔪", "Dụng cụ sắc nhọn", "tri"], ["🍷", "Thuỷ tinh dễ vỡ", "tri"], ["♨️", "Nhiệt độ cao", "tri"], ["🍔", "Cấm ăn uống", "cam"], ["🚬", "Cấm hút thuốc, cấm lửa", "cam"], ["📵", "Cấm dùng điện thoại", "cam"], ["🥽", "Bắt buộc đeo kính bảo vệ", "bb"], ["🧤", "Bắt buộc đeo găng tay", "bb"], ["🚿", "Nơi rửa mắt khẩn cấp", "bb"]];
+(function () {
+  const svg = $('#room'); let found = 0, miss = 0;
+  function draw() {
+    svg.innerHTML = '<rect width="680" height="400" fill="#eef6ff"/><rect y="300" width="680" height="100" fill="#d7ccc8"/><rect x="20" y="170" width="640" height="18" rx="4" fill="#8d6e63"/><text x="340" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1565c0">PHÒNG THỰC HÀNH KHTN</text>';
+    found = 0; miss = 0; $('#rS').textContent = '0/6'; $('#rFb').className = 'fb';
+    SCENE.forEach(([x, y, e, bad, msg]) => {
+      const g = S('g', { style: 'cursor:pointer' }, svg); const t = S('text', { x, y, 'font-size': 46, 'text-anchor': 'middle', text: e }, g);
+      g.onclick = () => { if (g.dataset.done) return; g.dataset.done = 1;
+        S('circle', { cx: x, cy: y - 16, r: 34, fill: 'none', stroke: bad ? '#d32f2f' : '#1b8a4b', 'stroke-width': 5 }, g);
+        if (bad) { found++; beep(1300, .07); } else { miss++; }
+        $('#rS').textContent = found + '/6' + (miss ? `  (chạm nhầm ${miss})` : '');
+        feedback($('#rFb'), bad ? 'bad' : 'good', (bad ? '⚠️ Lỗi: ' : '✔ Đúng quy định: ') + msg + (found === 6 ? '<br>🎉 Em đã tìm đủ 6 lỗi mất an toàn!' : ''));
+      };
+    });
+  }
+  $('#rAgain').onclick = draw; draw();
+  const sg = $('#sg');
+  SIGNS.forEach(([e, t, k], i) => { const x = 30 + i * 54, y = 60;
+    if (k === 'tri') S('path', { d: `M${x} ${y - 26} L${x + 26} ${y + 20} L${x - 26} ${y + 20}Z`, fill: '#ffd600', stroke: '#111', 'stroke-width': 3 }, sg);
+    else if (k === 'cam') { S('circle', { cx: x, cy: y, r: 24, fill: '#fff', stroke: '#d32f2f', 'stroke-width': 5 }, sg); }
+    else S('circle', { cx: x, cy: y, r: 24, fill: '#1e88e5' }, sg);
+    S('text', { x, y: y + 9, 'text-anchor': 'middle', 'font-size': 20, text: e }, sg);
+    if (k === 'cam') S('line', { x1: x - 17, y1: y - 17, x2: x + 17, y2: y + 17, stroke: '#d32f2f', 'stroke-width': 4 }, sg);
+    S('text', { x, y: y + 44, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, text: i + 1 }, sg); });
+  sortGame($('#g1'), SIGNS.map(([e, t, k], i) => ({ t: `${i + 1}. ${e} ${t}`, bin: { tri: 0, cam: 1, bb: 2 }[k] })), ['⚠️ Cảnh báo nguy hiểm', '⛔ Biển cấm', '🔵 Bắt buộc / chỉ dẫn']);
+  buildQuiz($('#q2'), [
+    { q: 'Em làm vỡ ống nghiệm thuỷ tinh trên bàn thí nghiệm.', o: ['Báo ngay cho giáo viên, không tự nhặt mảnh vỡ bằng tay', 'Dùng tay nhặt mảnh vỡ bỏ vào thùng rác', 'Lấy giấy che lại rồi làm tiếp', 'Gạt mảnh vỡ xuống sàn'], a: 0 },
+    { q: 'Hoá chất bắn vào mắt bạn cùng nhóm.', o: ['Rửa mắt ngay bằng nhiều nước sạch và báo giáo viên', 'Dụi mắt thật mạnh', 'Nhỏ thêm hoá chất khác để trung hoà', 'Chờ hết giờ rồi đi khám'], a: 0 },
+    { q: 'Em muốn biết lọ hoá chất không có nhãn là chất gì.', o: ['Không dùng, báo giáo viên', 'Nếm thử một chút', 'Ngửi trực tiếp miệng lọ', 'Đổ thử vào cốc nước'], a: 0 },
+    { q: 'Tóc em dài khi làm thí nghiệm có dùng đèn cồn.', o: ['Buộc tóc gọn gàng trước khi làm', 'Để xoã cho thoải mái', 'Cúi sát ngọn lửa để nhìn rõ', 'Nhờ bạn cầm tóc hộ'], a: 0 }
+  ]);
+})();
+
+buildQuiz($('#quiz'), [{"q": "Việc làm nào là an toàn trong phòng thực hành?", "o": ["Đọc kĩ nhãn trên lọ hoá chất trước khi dùng", "Nếm thử hoá chất", "Ăn bánh trong lúc làm thí nghiệm", "Dùng tay thử độ nóng của vật đang đun"], "a": 0}, {"q": "Biển báo hình tam giác đều, viền đen, nền vàng là loại biển", "o": ["cảnh báo nguy hiểm", "cấm", "bắt buộc thực hiện", "chỉ dẫn lối thoát"], "a": 0}, {"q": "Biển báo hình tròn, viền đỏ, có gạch chéo là loại biển", "o": ["cấm", "cảnh báo nguy hiểm", "bắt buộc thực hiện", "thông tin"], "a": 0}, {"q": "Khi làm thí nghiệm với hoá chất, cần", "o": ["đeo kính bảo vệ mắt, găng tay", "đeo kính râm", "mở to quạt hướng vào ngọn lửa", "đứng sát mặt vào ống nghiệm"], "a": 0}, {"q": "Sau khi làm xong thí nghiệm, em cần", "o": ["thu gom chất thải đúng nơi, lau dọn, rửa tay bằng xà phòng", "để nguyên dụng cụ cho tiết sau", "đổ hoá chất thừa vào bồn rửa tay", "mang hoá chất về nhà"], "a": 0}, {"q": "Vì sao phải để cồn, xăng xa nguồn lửa?", "o": ["Vì đó là chất dễ cháy", "Vì đó là chất độc", "Vì đó là thuỷ tinh dễ vỡ", "Vì đó là nguồn điện"], "a": 0}, {"q": "Phát hiện dây điện của thiết bị thí nghiệm bị hở, em nên", "o": ["không chạm vào và báo ngay cho giáo viên", "tự quấn lại bằng giấy", "dùng tay ướt kéo phích cắm ra", "tiếp tục làm thí nghiệm"], "a": 0}, {"q": "Chỉ được làm thí nghiệm khi", "o": ["có người hướng dẫn", "phòng không có ai", "giáo viên đã ra về", "bạn bè rủ rê"], "a": 0}]);
+</script>
+</body>
+</html>

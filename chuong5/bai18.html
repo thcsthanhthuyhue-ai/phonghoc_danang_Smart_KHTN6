@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 18. Tế bào – Đơn vị cơ bản của sự sống | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">📏 Kích thước tế bào</button><button data-tab="t2">🔷 Hình dạng tế bào</button><button data-tab="t3">🧱 Đơn vị của sự sống</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Tế bào to hay nhỏ?</h2><p style="margin:0">Kích thước tế bào khác nhau giữa các nhóm sinh vật và giữa các cơ quan. Rất ít tế bào đủ lớn để nhìn bằng mắt thường; hầu hết phải dùng <b>kính hiển vi</b>. Chạm vào từng tế bào trên thước để xem kích thước (thước chia theo bậc 10 lần).</p></div><div class="card"><svg id="ruler" class="stage" viewBox="0 0 900 260"></svg><div class="fb" id="rFb"></div></div><div class="card"><h3>Quan sát bằng gì?</h3><div id="g1"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Mỗi loại tế bào có hình dạng phù hợp với chức năng</h2><p style="margin:0">Chạm vào từng tế bào để xem hình dạng và chức năng.</p></div><div class="grid2"><div class="card"><div class="cards3" id="cs"></div></div><div class="card"><svg id="shape" class="stage" viewBox="-160 -110 320 220"></svg><h3 id="sN"></h3><p id="sD" class="note"></p></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Vì sao nói tế bào là đơn vị cơ bản của sự sống?</h2><p style="margin:0">Mọi cơ thể sống đều được cấu tạo từ tế bào; tế bào thực hiện các quá trình sống cơ bản: trao đổi chất, lớn lên, sinh sản, cảm ứng. Giống như những viên gạch xây nên ngôi nhà.</p></div><div class="card"><div id="q2"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 18. Tế bào – Đơn vị cơ bản của sự sống</h2><ol><li><b>Tế bào</b> là đơn vị cấu trúc và chức năng cơ bản của cơ thể sống; mọi cơ thể đều được cấu tạo từ tế bào.</li><li>Tế bào thực hiện các quá trình sống cơ bản: trao đổi chất, lớn lên, sinh sản, cảm ứng…</li><li>Hình dạng, kích thước tế bào đa dạng, phù hợp với chức năng (hồng cầu hình đĩa, tế bào thần kinh có sợi dài, tế bào cơ hình sợi…).</li><li>Hầu hết tế bào rất nhỏ, phải dùng kính hiển vi; một số tế bào lớn (trứng cá, tép bưởi) nhìn được bằng mắt thường.</li></ol><div class="key">🔑 Tế bào như viên gạch xây nên ngôi nhà – cơ thể sống.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+/* Thước kích thước (thang logarit): vị trí theo log10 của kích thước tính bằng mét */
+const CELLS = [['Vi khuẩn', 2e-6, 'hv'], ['🔴 Hồng cầu người', 8e-6, 'hv'], ['🧅 Tế bào vảy hành', 2.5e-4, 'hv'], ['🐟 Trứng cá', 1e-3, 'mt'], ['🍊 Tép cam, tép bưởi', 1e-2, 'mt'], ['🥚 Lòng đỏ trứng gà', 3e-2, 'mt'], ['🪶 Trứng đà điểu', 1.5e-1, 'mt']];
+(function () {
+  const svg = $('#ruler'), X = m => 60 + (Math.log10(m) + 7) / 7 * 800;
+  let s = '<rect width="900" height="260" fill="#fdfbff"/><line x1="60" y1="200" x2="860" y2="200" stroke="#333" stroke-width="3"/>';
+  [['100 nm', 1e-7], ['1 µm', 1e-6], ['10 µm', 1e-5], ['0,1 mm', 1e-4], ['1 mm', 1e-3], ['1 cm', 1e-2], ['10 cm', 1e-1], ['1 m', 1]].forEach(([t, m]) => { s += `<line x1="${X(m)}" y1="192" x2="${X(m)}" y2="208" stroke="#333" stroke-width="2"/><text x="${X(m)}" y="228" text-anchor="middle" font-size="14">${t}</text>`; });
+  s += `<rect x="${X(1e-4)}" y="236" width="${X(1) - X(1e-4)}" height="14" fill="#c8e6c9"/><text x="${(X(1e-4) + X(1)) / 2}" y="248" text-anchor="middle" font-size="12">nhìn được bằng mắt thường</text><rect x="${X(2e-7)}" y="236" width="${X(1e-4) - X(2e-7)}" height="14" fill="#bbdefb"/><text x="${(X(2e-7) + X(1e-4)) / 2}" y="248" text-anchor="middle" font-size="12">cần kính hiển vi</text>`;
+  svg.innerHTML = s;
+  CELLS.forEach(([n, m], i) => { const g = S('g', { style: 'cursor:pointer' }, svg), x = X(m), y = 40 + (i % 3) * 48;
+    S('line', { x1: x, y1: y + 14, x2: x, y2: 192, stroke: '#ce93d8', 'stroke-dasharray': '3 3' }, g); S('circle', { cx: x, cy: 200, r: 6, fill: '#8e1f8f' }, g);
+    S('text', { x, y, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, text: n }, g);
+    const sz = m >= 1e-2 ? fmt(m * 100, 1) + ' cm' : m >= 1e-4 ? fmt(m * 1000, 2) + ' mm' : fmt(m * 1e6, 0) + ' µm';
+    g.onclick = () => feedback($('#rFb'), 'info', `<b>${n}</b>: khoảng <b>${sz}</b> → ${m >= 1e-4 ? 'quan sát được bằng mắt thường (rõ hơn với kính lúp).' : 'chỉ quan sát được bằng <b>kính hiển vi</b>.'}`); });
+  sortGame($('#g1'), CELLS.map(([n, m]) => ({ t: n, bin: m >= 1e-4 ? 0 : 1 })), ['👁 Mắt thường / kính lúp', '🔬 Kính hiển vi']);
+})();
+const SH = [
+ ['🔴 Hồng cầu', 'Hình đĩa lõm hai mặt – vận chuyển oxygen trong máu.', g => { S('ellipse', { rx: 90, ry: 60, fill: '#e53935' }, g); S('ellipse', { rx: 45, ry: 28, fill: '#c62828' }, g); }],
+ ['⚡ Tế bào thần kinh', 'Hình sao, có sợi dài – dẫn truyền tín hiệu.', g => { S('circle', { r: 30, fill: '#7e57c2' }, g); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28; S('line', { x1: 0, y1: 0, x2: 70 * Math.cos(a), y2: 70 * Math.sin(a), stroke: '#7e57c2', 'stroke-width': 6 }, g); } S('line', { x1: 0, y1: 0, x2: 150, y2: 10, stroke: '#7e57c2', 'stroke-width': 8 }, g); S('circle', { r: 10, fill: '#311b92' }, g); }],
+ ['💪 Tế bào cơ', 'Hình sợi dài, hình thoi – co, duỗi giúp vận động.', g => { S('path', { d: 'M-150 0 Q0 -40 150 0 Q0 40 -150 0Z', fill: '#ef9a9a', stroke: '#c62828', 'stroke-width': 2 }, g); S('ellipse', { rx: 16, ry: 8, fill: '#b71c1c' }, g); }],
+ ['🧅 Tế bào biểu bì vảy hành', 'Hình đa giác, xếp sát nhau – bảo vệ.', g => { for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { S('rect', { x: i * 60 - 30 + (j % 2) * 20, y: j * 40 - 20, width: 60, height: 40, fill: '#fff8e1', stroke: '#a1887f', 'stroke-width': 2 }, g); S('circle', { cx: i * 60 + (j % 2) * 20, cy: j * 40, r: 5, fill: '#8d6e63' }, g); } }],
+ ['🌿 Tế bào lá cây', 'Hình gần chữ nhật, chứa lục lạp – quang hợp.', g => { S('rect', { x: -70, y: -50, width: 140, height: 100, rx: 10, fill: '#e8f5e9', stroke: '#33691e', 'stroke-width': 5 }, g); for (let k = 0; k < 10; k++) S('ellipse', { cx: -55 + (k % 5) * 27, cy: k < 5 ? -30 : 30, rx: 10, ry: 6, fill: '#43a047' }, g); S('circle', { r: 12, fill: '#795548' }, g); }],
+ ['Vi khuẩn', 'Hình que, hình cầu, hình xoắn – rất nhỏ.', g => { S('rect', { x: -80, y: -20, width: 100, height: 40, rx: 20, fill: '#9575cd' }, g); S('circle', { cx: 60, cy: -40, r: 20, fill: '#9575cd' }, g); S('path', { d: 'M20 50 q15 -20 30 0 t30 0 t30 0', stroke: '#9575cd', 'stroke-width': 10, fill: 'none' }, g); }]];
+$('#cs').innerHTML = SH.map((x, i) => `<div class="c" data-i="${i}"><span class="em">${x[0].split(' ')[0]}</span>${x[0].split(' ').slice(1).join(' ')}</div>`).join('');
+$$('#cs .c').forEach(c => c.onclick = () => { const [n, d, f] = SH[+c.dataset.i]; $$('#cs .c').forEach(x => x.classList.toggle('on', x === c)); $('#shape').innerHTML = ''; f(S('g', {}, $('#shape'))); $('#sN').textContent = n; $('#sD').textContent = d; });
+$('#cs .c').click();
+buildQuiz($('#q2'), [
+ { q: 'Bạn A nói: "Tất cả tế bào có cùng hình dạng nhưng kích thước khác nhau." Ý kiến này', o: ['sai – các loại tế bào khác nhau thường có hình dạng và kích thước khác nhau', 'đúng hoàn toàn', 'đúng với mọi động vật', 'đúng với mọi thực vật'], a: 0 },
+ { q: 'Vì sao tế bào được coi là đơn vị cơ bản của sự sống?', o: ['Vì mọi cơ thể sống đều cấu tạo từ tế bào và tế bào thực hiện các quá trình sống cơ bản', 'Vì tế bào rất nhỏ', 'Vì tế bào có màu xanh', 'Vì tế bào không thay đổi'], a: 0 },
+ { q: 'Tế bào có thể quan sát bằng mắt thường là', o: ['trứng cá', 'vi khuẩn', 'hồng cầu', 'tế bào vảy hành'], a: 0 }
+]);
+
+buildQuiz($('#quiz'), [{"q": "Đơn vị cấu tạo và chức năng cơ bản của cơ thể sống là", "o": ["tế bào", "mô", "cơ quan", "hệ cơ quan"], "a": 0}, {"q": "Phần lớn tế bào chỉ quan sát được bằng", "o": ["kính hiển vi", "mắt thường", "ống nhòm", "kính thiên văn"], "a": 0}, {"q": "Tế bào nào có thể nhìn thấy bằng mắt thường?", "o": ["Trứng cá", "Vi khuẩn", "Hồng cầu", "Tế bào vảy hành"], "a": 0}, {"q": "Hồng cầu có hình", "o": ["đĩa lõm hai mặt", "sợi dài", "sao nhiều cạnh", "que"], "a": 0}, {"q": "Tế bào thần kinh có các sợi dài để", "o": ["dẫn truyền tín hiệu", "chứa thức ăn", "quang hợp", "bảo vệ cơ thể khỏi va đập"], "a": 0}, {"q": "Nhận định đúng về tế bào là", "o": ["các loại tế bào khác nhau thường có hình dạng, kích thước khác nhau", "mọi tế bào đều giống hệt nhau", "tế bào nào cũng to như quả trứng", "chỉ động vật mới có tế bào"], "a": 0}, {"q": "Tế bào thực hiện các quá trình sống cơ bản nào?", "o": ["Trao đổi chất, lớn lên, sinh sản, cảm ứng", "Chỉ sinh sản", "Chỉ lớn lên", "Chỉ cảm ứng"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 40. Lực là gì? | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">⚽ Tác dụng của lực</button><button data-tab="t2">🧲 Tiếp xúc – không tiếp xúc</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Lực làm thay đổi tốc độ, hướng chuyển động và làm biến dạng vật</h2><p style="margin:0">Chọn một tình huống rồi bấm <b>Tác dụng lực</b>. Quan sát quả bóng hoặc lò xo thay đổi thế nào.</p></div><div class="card"><div class="seg" id="tt"><button class="on" data-v="0">Đá quả bóng đang đứng yên</button><button data-v="1">Thủ môn bắt bóng</button><button data-v="2">Hậu vệ đá bóng sang trái</button><button data-v="3">Nén lò xo</button></div><svg id="san" class="stage" viewBox="0 0 560 260"></svg><div class="row"><button class="btn main" id="go">👟 Tác dụng lực</button><button class="btn ghost" id="rs">↺ Làm lại</button></div><div class="fb" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Lực tiếp xúc và lực không tiếp xúc</h2><p style="margin:0">Lực <b>tiếp xúc</b> xuất hiện khi vật gây lực chạm vào vật chịu lực. Lực <b>không tiếp xúc</b> xuất hiện ngay cả khi hai vật không chạm nhau (lực hút của nam châm, lực hút của Trái Đất).</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 40. Lực là gì?</h2><ol><li>Tác dụng đẩy hoặc kéo của vật này lên vật khác gọi là <b>lực</b>. Đơn vị lực là <b>niu tơn (N)</b>.</li><li>Lực có thể làm <b>thay đổi tốc độ</b>, <b>thay đổi hướng chuyển động</b>, <b>làm vật biến dạng</b> (hoặc vừa thay đổi chuyển động vừa biến dạng).</li><li><b>Lực tiếp xúc</b>: vật gây lực chạm vào vật chịu lực. <b>Lực không tiếp xúc</b>: hai vật không chạm nhau (lực hút của Trái Đất, lực của nam châm).</li></ol><div class="key">🔑 Lực = đẩy hoặc kéo; đơn vị niu tơn (N).</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+const sv = $('#san'); let kind = 0, st;
+function ve() {
+  sv.innerHTML = '<rect width="560" height="260" fill="#e8f5e9"/><rect y="200" width="560" height="60" fill="#81c784"/>';
+  if (kind === 3) { st.lx = st.lx ?? 220; let p = 'M60 150'; for (let i = 0; i <= 12; i++) p += ` L${60 + (st.lx - 60) * i / 12} ${i % 2 ? 125 : 175}`; S('rect', { x: 40, y: 110, width: 20, height: 80, fill: '#795548' }, sv); S('path', { d: p, stroke: '#455a64', 'stroke-width': 5, fill: 'none' }, sv); S('rect', { x: st.lx, y: 120, width: 30, height: 60, rx: 6, fill: '#ef6c00' }, sv); S('text', { x: st.lx + 15, y: 108, 'text-anchor': 'middle', 'font-size': 26, text: '✋' }, sv); return; }
+  if (kind === 1) S('text', { x: 470, y: 190, 'font-size': 80, text: '🧤' }, sv);
+  if (kind === 2) S('text', { x: 300, y: 195, 'font-size': 60, text: '🦵' }, sv);
+  S('text', { x: st.x, y: st.y, 'font-size': 44, 'text-anchor': 'middle', text: '⚽' }, sv);
+}
+function reset() { st = { x: kind === 0 ? 120 : kind === 2 ? 60 : 80, y: 195, vx: kind === 0 ? 0 : 260, vy: 0, lx: 220, run: kind !== 0 && kind !== 3, done: false }; feedback($('#fb'), 'info', 'Bấm “Tác dụng lực” để quan sát.'); ve(); }
+segOn('tt', v => { kind = +v; reset(); });
+$('#rs').onclick = reset;
+$('#go').onclick = () => {
+  if (kind === 0) { st.vx = 320; st.run = true; feedback($('#fb'), 'good', 'Quả bóng đang <b>đứng yên</b> → <b>chuyển động</b>: lực làm <b>thay đổi tốc độ</b> của vật.'); }
+  if (kind === 1) { st.stop = true; feedback($('#fb'), 'good', 'Bóng đang bay bị thủ môn bắt dừng lại: lực làm <b>thay đổi tốc độ</b> (giảm đến 0).'); }
+  if (kind === 2) { st.turn = true; feedback($('#fb'), 'good', 'Bóng đang bay thẳng bị đá chệch đi: lực làm <b>thay đổi hướng chuyển động</b>.'); }
+  if (kind === 3) { st.lx = 120; ve(); feedback($('#fb'), 'good', 'Lò xo bị nén ngắn lại: lực làm <b>vật bị biến dạng</b> (thay đổi hình dạng).'); }
+};
+loop(dt => { if (!st || !st.run) return;
+  if (kind === 1 && st.stop && st.x > 430) { st.vx = 0; st.run = false; }
+  if (kind === 2 && st.turn && st.x > 330 && !st.t2) { st.t2 = true; st.vy = -180; st.vx = 120; }
+  st.x += st.vx * dt; st.y += st.vy * dt; if (st.x > 600 || st.y < -20) { st.run = false; } ve(); });
+reset();
+sortGame($('#g1'), [{ t: '🦶 Cầu thủ đá quả bóng', bin: 0 }, { t: '🛒 Đẩy xe hàng trong siêu thị', bin: 0 }, { t: '🎣 Kéo cần câu', bin: 0 }, { t: '🧲 Nam châm hút đinh sắt từ xa', bin: 1 }, { t: '🍎 Quả táo rơi xuống đất', bin: 1 }, { t: '🎈 Thước nhựa cọ vào tóc hút mẩu giấy vụn', bin: 1 }], ['Lực tiếp xúc', 'Lực không tiếp xúc']);
+sortGame($('#g2'), [{ t: '🚲 Đạp xe nhanh dần', bin: 0 }, { t: '🛑 Phanh xe đạp cho xe dừng lại', bin: 0 }, { t: '🏓 Vợt đánh quả bóng bàn bật ngược lại', bin: 1 }, { t: '🎱 Bi va vào thành bàn đổi hướng', bin: 1 }, { t: '🍞 Bóp ổ bánh mì bị méo', bin: 2 }, { t: '🏹 Kéo dây cung cong lại', bin: 2 }], ['Thay đổi tốc độ', 'Thay đổi hướng chuyển động', 'Làm vật biến dạng']);
+
+buildQuiz($('#quiz'), [{"q": "Tác dụng đẩy, kéo của vật này lên vật khác gọi là", "o": ["lực", "năng lượng", "khối lượng", "nhiệt độ"], "a": 0}, {"q": "Lực có thể gây ra những kết quả nào?", "o": ["Thay đổi tốc độ, hướng chuyển động, làm vật biến dạng", "Chỉ làm vật chuyển động nhanh hơn", "Chỉ làm vật biến dạng", "Không làm vật thay đổi gì"], "a": 0}, {"q": "Lực nào sau đây là lực không tiếp xúc?", "o": ["Lực hút của nam châm lên đinh sắt ở gần", "Lực của tay đẩy cửa", "Lực của chân đá bóng", "Lực của búa đóng đinh"], "a": 0}, {"q": "Thủ môn bắt được quả bóng đang bay. Lực của thủ môn đã", "o": ["làm bóng dừng lại (thay đổi tốc độ)", "làm bóng biến dạng mãi mãi", "không tác dụng lên bóng", "làm bóng bay nhanh hơn"], "a": 0}, {"q": "Đơn vị đo lực là", "o": ["niu tơn (N)", "kilôgam (kg)", "mét (m)", "giây (s)"], "a": 0}]);
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 55. Ngân Hà | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌌 Dải Ngân Hà</button><button data-tab="t2">📏 Từ nhỏ đến lớn</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Ngân Hà là một thiên hà – hệ thống gồm rất nhiều ngôi sao</h2><p style="margin:0">Hệ Mặt Trời nằm trong Ngân Hà. Đêm trời quang, không có trăng, ở nơi xa ánh đèn, ta thấy một dải sáng mờ vắt ngang bầu trời – đó là một phần của Ngân Hà. Chạm vào các điểm để tìm hiểu.</p></div><div class="card"><div id="xp"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Sắp xếp từ nhỏ đến lớn</h2><p style="margin:0">Trái Đất nằm trong Hệ Mặt Trời; Hệ Mặt Trời nằm trong Ngân Hà; Ngân Hà là một trong rất nhiều thiên hà của vũ trụ.</p></div><div class="card"><div id="o1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 55. Ngân Hà</h2><ol><li><b>Ngân Hà</b> là một thiên hà – hệ thống gồm hàng trăm tỉ ngôi sao, cùng bụi và khí; có dạng xoắn ốc.</li><li>Hệ Mặt Trời nằm trong Ngân Hà. Từ Trái Đất, ta thấy một phần Ngân Hà là dải sáng mờ vắt ngang bầu trời đêm.</li></ol><div class="key">🔑 Trái Đất ⊂ Hệ Mặt Trời ⊂ Ngân Hà ⊂ Vũ trụ.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+let s = '<rect width="560" height="360" fill="#050816"/>';
+for (let i = 0; i < 420; i++) { const r = seeded(i)(), r2 = seeded(i + 999)(), a = r * 6 * Math.PI, d = 10 + r * 160, x = 280 + Math.cos(a + d / 40) * d, y = 180 + Math.sin(a + d / 40) * d * 0.45; s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r2 * 1.6 + .4).toFixed(1)}" fill="#fff" opacity="${(.4 + r2 * .6).toFixed(2)}"/>`; }
+s += '<ellipse cx="280" cy="180" rx="40" ry="18" fill="#fff3c4" opacity=".7"/>';
+khamPha($('#xp'), { w: 560, h: 360, nen: s, diem: [
+ { x: 280, y: 180, ten: 'Trung tâm Ngân Hà', mo: 'Nơi tập trung rất nhiều sao, sáng nhất.' },
+ { x: 390, y: 205, ten: 'Vị trí Hệ Mặt Trời', mo: 'Hệ Mặt Trời nằm trong Ngân Hà, cách trung tâm khá xa (ở một nhánh xoắn).' },
+ { x: 150, y: 140, ten: 'Các nhánh xoắn', mo: 'Ngân Hà có dạng xoắn ốc, gồm hàng trăm tỉ ngôi sao.' },
+ { x: 470, y: 90, ten: 'Bụi và khí', mo: 'Ngoài sao, Ngân Hà còn có bụi và khí.' }] });
+sapXep($('#o1'), ['Trái Đất', 'Hệ Mặt Trời', 'Ngân Hà', 'Vũ trụ (nhiều thiên hà)']);
+
+buildQuiz($('#quiz'), [{"q": "Ngân Hà là", "o": ["một thiên hà gồm rất nhiều ngôi sao", "một hành tinh", "một ngôi sao", "một dòng sông trên Trái Đất"], "a": 0}, {"q": "Hệ Mặt Trời nằm ở", "o": ["trong Ngân Hà", "ngoài mọi thiên hà", "trung tâm vũ trụ", "trên Mặt Trăng"], "a": 0}, {"q": "Muốn quan sát dải Ngân Hà rõ nhất nên chọn", "o": ["đêm trời quang, không trăng, xa ánh đèn", "giữa trưa nắng", "đêm trăng tròn ở thành phố", "ngày mưa"], "a": 0}, {"q": "Sắp xếp từ nhỏ đến lớn đúng là", "o": ["Trái Đất – Hệ Mặt Trời – Ngân Hà", "Ngân Hà – Trái Đất – Hệ Mặt Trời", "Hệ Mặt Trời – Trái Đất – Ngân Hà", "Ngân Hà – Hệ Mặt Trời – Trái Đất"], "a": 0}, {"q": "Ngân Hà có hình dạng", "o": ["xoắn ốc", "vuông", "tam giác", "hình trụ"], "a": 0}]);
+</script>
+</body>
+</html>

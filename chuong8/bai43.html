@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 43. Trọng lượng, lực hấp dẫn | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🌍 Trên Trái Đất và Mặt Trăng</button><button data-tab="t2">🍎 Lực hấp dẫn</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Khối lượng không đổi, trọng lượng thay đổi</h2><p style="margin:0"><b>Khối lượng</b> là số đo lượng chất của vật (kg). <b>Trọng lượng</b> là độ lớn lực hút của Trái Đất tác dụng lên vật (N). Trên Trái Đất, vật 1 kg có trọng lượng khoảng 10 N. Trên Mặt Trăng lực hút yếu hơn khoảng 6 lần.</p></div><div class="card"><label class="lbl">Khối lượng của phi hành gia và bộ đồ: <span class="pill" id="mv"></span></label><input type="range" id="m" min="20" max="150" step="10" value="120"><div class="seg" id="noi"><button class="on" data-v="1">🌍 Trái Đất</button><button data-v="6">🌕 Mặt Trăng</button></div><div class="cards3" style="margin-top:10px"><div class="c"><span class="em">⚖️</span>Khối lượng<br><b class="big" id="kq1"></b></div><div class="c"><span class="em">⬇️</span>Trọng lượng<br><b class="big" id="kq2"></b></div><div class="c"><span class="em">🦘</span>Nhảy cao được khoảng<br><b class="big" id="kq3"></b></div></div><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Mọi vật có khối lượng đều hút nhau</h2><p style="margin:0">Lực hút giữa các vật có khối lượng gọi là <b>lực hấp dẫn</b>. Trái Đất hút mọi vật về phía nó nên vật rơi xuống đất. Thả các vật và quan sát hướng rơi.</p></div><div class="card"><svg id="td" class="stage" viewBox="0 0 400 400"></svg><button class="btn main" id="tha">🍎 Thả các vật</button><div class="fb" id="tfb"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 43. Trọng lượng, lực hấp dẫn</h2><ol><li><b>Khối lượng</b>: số đo lượng chất của vật, đơn vị kg. <b>Trọng lượng</b>: độ lớn lực hút của Trái Đất lên vật, đơn vị N.</li><li>Trên Trái Đất, vật có khối lượng 100 g có trọng lượng khoảng 1 N (1 kg ↔ khoảng 10 N).</li><li><b>Lực hấp dẫn</b>: lực hút giữa các vật có khối lượng. Lực hút của Trái Đất có phương thẳng đứng, chiều hướng về phía Trái Đất.</li></ol><div class="key">🔑 m (kg) không đổi; P ≈ 10 × m (N) trên Trái Đất.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+let k = 1;
+const upd = () => { const m = +$('#m').value; $('#mv').textContent = m + ' kg'; $('#kq1').textContent = m + ' kg'; $('#kq2').textContent = Math.round(m * 10 / k) + ' N'; $('#kq3').textContent = (k === 1 ? '0,5' : '3') + ' m';
+  $('#fb').innerHTML = k === 1 ? `Trên Trái Đất: trọng lượng ≈ 10 × ${m} = <b>${m * 10} N</b>.` : `Trên Mặt Trăng: khối lượng <b>vẫn là ${m} kg</b> nhưng trọng lượng chỉ khoảng ${m * 10} : 6 ≈ <b>${Math.round(m * 10 / 6)} N</b>, nên phi hành gia nhảy được cao hơn.`; };
+$('#m').oninput = upd; segOn('noi', v => { k = +v; upd(); }); upd();
+const sv = $('#td'); let obj = [];
+function ve() { sv.innerHTML = '<rect width="400" height="400" fill="#0d1b3e"/>'; S('circle', { cx: 200, cy: 200, r: 80, fill: '#42a5f5' }, sv); S('path', { d: 'M150 170 q20 -30 50 -10 q20 20 -10 40 q-30 10 -40 -30z M220 220 q30 -10 30 20 q-10 20 -30 0z', fill: '#66bb6a' }, sv);
+  obj.forEach(o => S('text', { x: o.x, y: o.y, 'font-size': 26, 'text-anchor': 'middle', 'dominant-baseline': 'middle', text: o.e }, sv)); }
+function dat() { obj = [[200, 40, '🍎'], [360, 200, '🪨'], [200, 365, '⚽'], [45, 200, '🎈'], [320, 80, '🪶']].map(([x, y, e]) => ({ x, y, e, run: false })); ve(); }
+$('#tha').onclick = () => { dat(); obj.forEach(o => o.run = true); feedback($('#tfb'), 'good', 'Mọi vật đều rơi về phía <b>tâm Trái Đất</b>: lực hút của Trái Đất (trọng lực) có phương thẳng đứng, chiều hướng về Trái Đất. Ở Việt Nam hay ở phía bên kia Trái Đất, vật đều rơi “xuống đất”.'); };
+loop(dt => { let ch = false; obj.forEach(o => { if (!o.run) return; const dx = 200 - o.x, dy = 200 - o.y, d = Math.hypot(dx, dy); if (d <= 96) { o.run = false; return; } o.x += dx / d * 120 * dt; o.y += dy / d * 120 * dt; ch = true; }); if (ch) ve(); });
+dat();
+
+buildQuiz($('#quiz'), [{"q": "Trọng lượng của vật là", "o": ["độ lớn lực hút của Trái Đất tác dụng lên vật", "lượng chất chứa trong vật", "thể tích của vật", "chiều dài của vật"], "a": 0}, {"q": "Đơn vị của trọng lượng là", "o": ["niu tơn (N)", "kilôgam (kg)", "gam (g)", "lít (l)"], "a": 0}, {"q": "Một vật có khối lượng 2 kg thì trọng lượng khoảng", "o": ["20 N", "2 N", "200 N", "0,2 N"], "a": 0}, {"q": "Đưa vật từ Trái Đất lên Mặt Trăng thì", "o": ["khối lượng không đổi, trọng lượng giảm", "khối lượng giảm, trọng lượng không đổi", "cả hai đều tăng", "cả hai đều không đổi"], "a": 0}, {"q": "Lực hút giữa các vật có khối lượng gọi là", "o": ["lực hấp dẫn", "lực ma sát", "lực đàn hồi", "lực cản"], "a": 0}]);
+</script>
+</body>
+</html>

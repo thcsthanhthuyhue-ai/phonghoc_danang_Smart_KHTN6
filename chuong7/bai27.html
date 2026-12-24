@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 27–28. Vi khuẩn. Thực hành làm sữa chua và quan sát vi khuẩn | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔬 Hình dạng vi khuẩn</button><button data-tab="t2">⚖️ Lợi ích – tác hại</button><button data-tab="t3">🥛 Làm sữa chua</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Vi khuẩn rất nhỏ, có nhiều hình dạng</h2><p style="margin:0">Vi khuẩn có hình que, hình cầu, hình xoắn… và chỉ quan sát được bằng kính hiển vi. Chọn mẫu và chỉnh kính để quan sát.</p></div><div class="card"><div id="hv"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Vi khuẩn có lợi và vi khuẩn gây bệnh</h2><p style="margin:0">Xếp mỗi ví dụ vào nhóm phù hợp. Một số bệnh do vi khuẩn: tiêu chảy, lao, tả, uốn ván…</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="g2"></div></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Vi khuẩn lactic biến sữa thành sữa chua</h2><p style="margin:0">Sắp xếp các bước làm sữa chua, rồi kéo thanh nhiệt độ ủ để xem vi khuẩn hoạt động thế nào.</p></div><div class="card"><div id="o1"></div></div><div class="card"><label class="lbl">Nhiệt độ ủ: <span class="pill" id="tv"></span></label><input type="range" id="t" min="0" max="80" step="5" value="40"><div class="fb" id="tFb"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 27–28. Vi khuẩn. Thực hành làm sữa chua và quan sát vi khuẩn</h2><ol><li><b>Vi khuẩn</b>: sinh vật đơn bào, nhân sơ, kích thước rất nhỏ; hình que, cầu, xoắn… Sống ở khắp nơi.</li><li>Có lợi: phân huỷ chất hữu cơ, làm sữa chua, muối dưa, cố định đạm. Có hại: gây bệnh (tiêu chảy, lao, tả, uốn ván…), làm hỏng thức ăn.</li><li>Phòng bệnh: ăn chín uống sôi, rửa tay, bảo quản thức ăn, tiêm vắc xin.</li><li>Làm sữa chua nhờ <b>vi khuẩn lactic</b>, ủ ấm khoảng <b>40 °C</b> trong 8 – 10 giờ.</li></ol><div class="key">🔑 Vi khuẩn: nhỏ – nhiều – vừa có lợi vừa có hại.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+kinhAo($('#hv'), [
+ { ten: 'Trực khuẩn (que)', moTa: 'vi khuẩn hình que (ví dụ vi khuẩn lactic, E. coli).', ve(g, R) { VE.vk(g, R, { kieu: 'que', n: 80 }); } },
+ { ten: '⚪ Cầu khuẩn', moTa: 'vi khuẩn hình cầu, thường xếp thành chuỗi hoặc chùm.', ve(g, R) { VE.vk(g, R, { kieu: 'cau', n: 40, mau: '#c2185b' }); } },
+ { ten: '〰️ Xoắn khuẩn', moTa: 'vi khuẩn hình xoắn.', ve(g, R) { VE.vk(g, R, { kieu: 'xoan', n: 40, mau: '#00796b' }); } }
+], { vatKinh: [10, 40, 100] });
+sortGame($('#g1'), [{ t: '🥛 Làm sữa chua', bin: 0 }, { t: '🥒 Muối dưa chua', bin: 0 }, { t: '🍂 Phân huỷ xác sinh vật thành mùn', bin: 0 }, { t: '🫘 Vi khuẩn nốt sần giúp cây đậu cố định đạm', bin: 0 }, { t: '🤢 Gây bệnh tiêu chảy', bin: 1 }, { t: '😷 Gây bệnh lao phổi', bin: 1 }, { t: '🍲 Làm hỏng thức ăn', bin: 1 }, { t: '🦷 Gây sâu răng', bin: 1 }], ['Có lợi', 'Có hại']);
+sortGame($('#g2'), [{ t: '🧼 Rửa tay bằng xà phòng trước khi ăn', bin: 0 }, { t: '🍳 Ăn chín, uống sôi', bin: 0 }, { t: '💉 Tiêm vắc xin phòng lao, uốn ván', bin: 0 }, { t: '❄️ Bảo quản thức ăn trong tủ lạnh', bin: 0 }, { t: '🥗 Ăn rau sống chưa rửa sạch', bin: 1 }, { t: '🍱 Để thức ăn ngoài không khí qua đêm', bin: 1 }], ['Phòng bệnh do vi khuẩn', 'Dễ mắc bệnh']);
+sapXep($('#o1'), ['Đun nóng sữa (khoảng 40 – 50 °C)', 'Cho sữa chua cái (chứa vi khuẩn lactic) vào, khuấy đều', 'Rót vào hộp/cốc sạch, đậy nắp', 'Ủ ấm khoảng 40 °C trong 8 – 10 giờ', 'Cho vào tủ lạnh để bảo quản và thưởng thức']);
+const upd = () => { const t = +$('#t').value; $('#tv').textContent = t + ' °C';
+  feedback($('#tFb'), t >= 35 && t <= 45 ? 'good' : 'bad', t < 10 ? '❄️ Quá lạnh: vi khuẩn lactic gần như ngừng hoạt động (vì vậy tủ lạnh giúp bảo quản sữa chua).' : t < 35 ? '🐢 Hơi lạnh: vi khuẩn hoạt động chậm, sữa lâu đông.' : t <= 45 ? '✔ Nhiệt độ thích hợp (khoảng 40 °C): vi khuẩn lactic phát triển tốt, sữa đông và chua sau 8 – 10 giờ.' : t < 60 ? '🔥 Quá nóng: vi khuẩn bắt đầu bị ức chế.' : '☠️ Quá nóng: vi khuẩn lactic bị chết, sữa không thành sữa chua. Vì vậy không cho men vào sữa đang sôi.'); };
+$('#t').oninput = upd; upd();
+
+buildQuiz($('#quiz'), [{"q": "Vi khuẩn là sinh vật", "o": ["đơn bào, nhân sơ, rất nhỏ", "đa bào, nhân thực", "không có cấu tạo tế bào", "có lục lạp"], "a": 0}, {"q": "Muốn quan sát vi khuẩn, cần dùng", "o": ["kính hiển vi", "mắt thường", "kính lúp", "ống nhòm"], "a": 0}, {"q": "Vi khuẩn dùng để làm sữa chua là", "o": ["vi khuẩn lactic", "vi khuẩn lao", "vi khuẩn tả", "vi khuẩn uốn ván"], "a": 0}, {"q": "Bệnh nào sau đây do vi khuẩn gây ra?", "o": ["Lao phổi", "Cúm", "Sốt rét", "Hắc lào"], "a": 0}, {"q": "Nhiệt độ ủ sữa chua thích hợp khoảng", "o": ["40 °C", "0 °C", "100 °C", "-10 °C"], "a": 0}, {"q": "Biện pháp phòng bệnh do vi khuẩn là", "o": ["ăn chín, uống sôi, rửa tay sạch", "ăn thức ăn để qua đêm", "uống nước lã", "không tiêm vắc xin"], "a": 0}, {"q": "Vi khuẩn có vai trò gì trong tự nhiên?", "o": ["Phân huỷ xác sinh vật thành chất mùn, chất khoáng", "Quang hợp tạo oxygen cho mọi sinh vật", "Làm đất bạc màu", "Không có vai trò gì"], "a": 0}]);
+</script>
+</body>
+</html>

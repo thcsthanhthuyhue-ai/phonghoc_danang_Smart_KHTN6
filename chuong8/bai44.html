@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 44. Lực ma sát | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🧱 Kéo khối gỗ</button><button data-tab="t2">🚗 Ma sát có lợi – có hại</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Lực ma sát nghỉ và lực ma sát trượt</h2><p style="margin:0">Kéo khối gỗ trên các mặt khác nhau. Khi lực kéo còn nhỏ, khối gỗ đứng yên vì <b>lực ma sát nghỉ</b> giữ lại. Khi khối gỗ trượt trên mặt sàn, xuất hiện <b>lực ma sát trượt</b> cản trở chuyển động.</p></div><div class="card"><div class="seg" id="mat"><button class="on" data-v="0">🪵 Mặt gỗ</button><button data-v="1">📜 Giấy nhám</button><button data-v="2">🧊 Mặt kính trơn</button></div><label class="lbl"> Lực kéo: <span class="pill" id="Fv"></span></label><input type="range" id="F" min="0" max="10" step="0.5" value="0"><svg id="ms" class="stage" viewBox="0 0 560 220"></svg><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Ma sát trong đời sống và an toàn giao thông</h2><p style="margin:0">Lực ma sát có thể <b>cản trở</b> chuyển động (có hại) hoặc <b>thúc đẩy</b>, giúp chuyển động (có lợi). Trời mưa, mặt đường trơn làm ma sát giảm, xe dễ trượt ngã.</p></div><div class="card"><div id="g1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 44. Lực ma sát</h2><ol><li><b>Lực ma sát</b>: lực tiếp xúc xuất hiện ở bề mặt tiếp xúc giữa hai vật.</li><li><b>Ma sát nghỉ</b>: giữ vật đứng yên khi có lực tác dụng. <b>Ma sát trượt</b>: xuất hiện khi vật trượt trên bề mặt vật khác, cản trở chuyển động.</li><li>Ma sát có thể cản trở hoặc thúc đẩy chuyển động. An toàn giao thông: đường trơn làm ma sát giảm, cần giảm tốc độ; lốp mòn cần thay.</li></ol><div class="key">🔑 Ma sát nghỉ giữ vật – ma sát trượt cản vật.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+const segOn = (id, cb) => $$('#' + id + ' button').forEach(b => b.onclick = () => { $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v); });
+
+const MAT = [['mặt gỗ', 3, 2.5], ['giấy nhám', 6, 5], ['mặt kính trơn', 1.5, 1]]; let mi = 0, x = 120, v = 0;
+function ve(F) { const sv = $('#ms'), m = MAT[mi]; sv.innerHTML = `<rect width="560" height="220" fill="#fafafa"/><rect y="150" width="560" height="30" fill="${['#bcaaa4', '#8d6e63', '#b3e5fc'][mi]}"/>`;
+  S('rect', { x, y: 100, width: 80, height: 50, rx: 4, fill: '#a1887f', stroke: '#5d4037', 'stroke-width': 2 }, sv);
+  if (F > 0) { S('line', { x1: x + 80, y1: 125, x2: x + 80 + F * 18, y2: 125, stroke: '#1565c0', 'stroke-width': 5 }, sv); S('path', { d: `M${x + 80 + F * 18} 125 l-12 -8 l0 16z`, fill: '#1565c0' }, sv); S('text', { x: x + 86 + F * 18, y: 118, 'font-size': 14, fill: '#1565c0', text: 'F kéo' }, sv); }
+  const fms = v > 0 ? m[2] : Math.min(F, m[1]); if (fms > 0) { S('line', { x1: x, y1: 150, x2: x - fms * 18, y2: 150, stroke: '#c62828', 'stroke-width': 5 }, sv); S('path', { d: `M${x - fms * 18} 150 l12 -8 l0 16z`, fill: '#c62828' }, sv); S('text', { x: x - fms * 18 - 4, y: 172, 'font-size': 14, fill: '#c62828', 'text-anchor': 'end', text: v > 0 ? 'F ma sát trượt' : 'F ma sát nghỉ' }, sv); } }
+function tick(dt) { const F = +$('#F').value, m = MAT[mi]; $('#Fv').textContent = fmt(F, 1) + ' N';
+  if (v === 0 && F > m[1]) v = 0.01; if (v > 0) { v = Math.max(0, v + (F - m[2]) * 60 * dt); x += v * dt; if (x > 460) { x = 120; } if (v === 0 && F <= m[1]) v = 0; }
+  ve(F); const fb = $('#fb');
+  fb.innerHTML = v > 0 ? `Khối gỗ <b>trượt</b> trên ${m[0]}: xuất hiện <b>lực ma sát trượt</b> (khoảng ${fmt(m[2], 1)} N) ngược chiều chuyển động.` : F > 0 ? `Lực kéo ${fmt(F, 1)} N nhưng khối gỗ <b>đứng yên</b>: <b>lực ma sát nghỉ</b> cân bằng với lực kéo. Trên ${m[0]}, phải kéo lớn hơn khoảng ${fmt(m[1], 1)} N khối gỗ mới bắt đầu trượt.` : 'Kéo thanh trượt để tăng lực kéo.'; }
+segOn('mat', v2 => { mi = +v2; v = 0; x = 120; $('#F').value = 0; }); $('#F').oninput = () => { if (+$('#F').value <= MAT[mi][2]) v = 0; };
+loop(tick);
+sortGame($('#g1'), [{ t: '👟 Đế giày có khía giúp đi không trượt ngã', bin: 0 }, { t: '✏️ Phấn bám vào bảng để viết được chữ', bin: 0 }, { t: '🚲 Phanh xe đạp giúp xe dừng lại', bin: 0 }, { t: '🛞 Rãnh lốp xe bám đường khi trời mưa', bin: 0 }, { t: '⚙️ Ổ trục xe bị mòn do cọ xát', bin: 1 }, { t: '📦 Đẩy thùng hàng nặng trên sàn rất mệt', bin: 1 }, { t: '🔥 Xích xe đạp nóng, mòn khi thiếu dầu', bin: 1 }], ['Ma sát có lợi', 'Ma sát có hại']);
+matchGame($('#m1'), [['Đường mưa trơn', 'Giảm tốc độ, giữ khoảng cách an toàn'], ['Xích xe đạp kêu, mòn', 'Tra dầu mỡ để giảm ma sát'], ['Lốp xe mòn hết rãnh', 'Thay lốp mới để tăng ma sát'], ['Đẩy tủ nặng', 'Đặt tủ lên con lăn']], ['Giảm tốc độ, giữ khoảng cách an toàn', 'Tra dầu mỡ để giảm ma sát', 'Thay lốp mới để tăng ma sát', 'Đặt tủ lên con lăn']);
+
+buildQuiz($('#quiz'), [{"q": "Lực ma sát là lực", "o": ["tiếp xúc, xuất hiện ở bề mặt tiếp xúc giữa hai vật", "không tiếp xúc", "hút của nam châm", "hút của Trái Đất"], "a": 0}, {"q": "Kéo thùng hàng nhưng thùng vẫn đứng yên. Lực giữ thùng không trượt là", "o": ["lực ma sát nghỉ", "lực ma sát trượt", "trọng lượng", "lực hấp dẫn của Mặt Trăng"], "a": 0}, {"q": "Khi vật trượt trên bề mặt vật khác, xuất hiện", "o": ["lực ma sát trượt", "lực ma sát nghỉ", "lực đẩy của nam châm", "lực đàn hồi của lò xo"], "a": 0}, {"q": "Trường hợp nào ma sát có lợi?", "o": ["Rãnh lốp xe bám đường khi phanh", "Ổ trục bị mòn", "Xích xe nóng khi thiếu dầu", "Đẩy tủ nặng trên sàn"], "a": 0}, {"q": "Trời mưa, đường trơn làm xe dễ trượt ngã vì", "o": ["lực ma sát giữa lốp và mặt đường giảm", "trọng lượng xe tăng", "lực ma sát tăng", "xe nhẹ hơn"], "a": 0}]);
+</script>
+</body>
+</html>

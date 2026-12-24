@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 48. Sự chuyển hoá năng lượng | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🛹 Ván trượt</button><button data-tab="t2">🔗 Chuỗi chuyển hoá</button><button data-tab="t3">✅ Luyện tập</button><button data-tab="t4">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Thế năng ⇄ động năng</h2><p style="margin:0">Bạn nhỏ trượt trên máng hình chữ U. Quan sát hai cột: ở trên cao thế năng lớn, ở đáy động năng lớn. Thử bật <b>ma sát</b> để thấy năng lượng bị hao hụt dần.</p></div><div class="card"><div class="seg" id="ms"><button class="on" data-v="0">Không có ma sát</button><button data-v="1">Có ma sát</button></div><svg id="u" class="stage" viewBox="0 0 560 280"></svg><div class="fb show info" id="fb"></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Sắp xếp chuỗi chuyển hoá năng lượng ở nhà máy thuỷ điện</h2><p style="margin:0">Chạm lần lượt theo đúng thứ tự.</p></div><div class="card"><div id="o1"></div></div><div class="card"><div id="m1"></div></div>
+</section>
+<section class="tab" id="t3"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t4"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 48. Sự chuyển hoá năng lượng</h2><ol><li>Năng lượng có thể <b>chuyển hoá</b> từ dạng này sang dạng khác (thế năng ⇄ động năng; điện → ánh sáng, nhiệt; hoá năng → nhiệt…).</li><li><b>Định luật bảo toàn năng lượng</b>: năng lượng không tự sinh ra hoặc tự mất đi, chỉ chuyển từ dạng này sang dạng khác hoặc truyền từ vật này sang vật khác.</li></ol><div class="key">🔑 Không sinh ra – không mất đi – chỉ chuyển hoá.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+let fr = 0, t = 0, E = 1;
+$$('#ms button').forEach(b => b.onclick = () => { $$('#ms button').forEach(x => x.classList.toggle('on', x === b)); fr = +b.dataset.v; E = 1; t = 0; });
+loop(dt => { t += dt; if (fr) E = Math.max(0.05, E - dt * 0.06); const A = E, ang = Math.sin(t * 1.6) * A, x = 280 + ang * 200, y = 230 - 160 * ang * ang;
+  const Wt = ang * ang / 1, Wd = A * A - ang * ang, sv = $('#u');
+  sv.innerHTML = '<rect width="560" height="280" fill="#e3f2fd"/>'; S('path', { d: 'M80 70 Q80 230 280 230 Q480 230 480 70', stroke: '#6d4c41', 'stroke-width': 8, fill: 'none' }, sv);
+  S('text', { x, y: y - 6, 'font-size': 30, 'text-anchor': 'middle', text: '🛹' }, sv);
+  [['Thế năng', Wt, '#7b1fa2', 20], ['Động năng', Wd, '#e65100', 60]].forEach(([n, v, c, x0]) => { S('rect', { x: x0, y: 260 - 180, width: 28, height: 180, fill: '#fff', stroke: '#999' }, sv); S('rect', { x: x0, y: 260 - 180 * v, width: 28, height: 180 * v, fill: c }, sv); S('text', { x: x0 + 14, y: 275, 'font-size': 11, 'text-anchor': 'middle', text: n }, sv); });
+  if (fr) { S('rect', { x: 500, y: 260 - 180 * (1 - A * A), width: 28, height: 180 * (1 - A * A), fill: '#c62828' }, sv); S('rect', { x: 500, y: 80, width: 28, height: 180, fill: 'none', stroke: '#999' }, sv); S('text', { x: 514, y: 275, 'font-size': 11, 'text-anchor': 'middle', text: 'Nhiệt' }, sv); }
+  $('#fb').innerHTML = fr ? 'Có ma sát: một phần năng lượng chuyển thành <b>năng lượng nhiệt</b> (cột đỏ) nên ván lên thấp dần rồi dừng. Năng lượng không mất đi mà chuyển sang dạng khác.' : 'Không ma sát: thế năng ⇄ động năng chuyển hoá qua lại; tổng năng lượng không đổi.'; });
+sapXep($('#o1'), ['Thế năng của nước trên hồ chứa', 'Động năng của dòng nước chảy xuống', 'Động năng của tua bin quay', 'Năng lượng điện từ máy phát điện']);
+matchGame($('#m1'), [['Bóng đèn đang sáng', 'Điện năng → quang năng (và nhiệt)'], ['Quạt điện đang quay', 'Điện năng → động năng'], ['Đốt cháy than', 'Hoá năng → nhiệt năng'], ['Pin Mặt Trời', 'Quang năng → điện năng']], ['Điện năng → quang năng (và nhiệt)', 'Điện năng → động năng', 'Hoá năng → nhiệt năng', 'Quang năng → điện năng']);
+
+buildQuiz($('#quiz'), [{"q": "Khi quả bóng rơi từ trên cao xuống, năng lượng chuyển hoá từ", "o": ["thế năng sang động năng", "động năng sang thế năng", "nhiệt năng sang điện năng", "điện năng sang quang năng"], "a": 0}, {"q": "Quạt điện đang hoạt động: điện năng chủ yếu chuyển hoá thành", "o": ["động năng của cánh quạt", "hoá năng", "thế năng đàn hồi", "quang năng"], "a": 0}, {"q": "Định luật bảo toàn năng lượng: năng lượng", "o": ["không tự sinh ra, không tự mất đi mà chuyển từ dạng này sang dạng khác", "tự sinh ra khi cần", "mất đi khi dùng", "chỉ tồn tại ở dạng điện"], "a": 0}, {"q": "Ở nhà máy thuỷ điện, năng lượng cuối cùng thu được là", "o": ["năng lượng điện", "thế năng của nước", "hoá năng", "năng lượng âm thanh"], "a": 0}, {"q": "Pin Mặt Trời chuyển hoá", "o": ["năng lượng ánh sáng thành năng lượng điện", "điện năng thành ánh sáng", "hoá năng thành nhiệt", "động năng thành thế năng"], "a": 0}]);
+</script>
+</body>
+</html>

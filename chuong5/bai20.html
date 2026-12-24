@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 20. Sự lớn lên và sinh sản của tế bào | Phòng học đa năng KHTN 6</title>
+<link rel="stylesheet" href="../css/ptn-chung.css">
+</head>
+<body>
+<nav class="tabs"><button class="on" data-tab="t1">🔄 Phân chia tế bào</button><button data-tab="t2">⏱ Vi khuẩn sinh sản</button><button data-tab="t3">🌱 Lớn lên – ý nghĩa</button><button data-tab="t4">✅ Luyện tập</button><button data-tab="t5">⭐ Tóm tắt trọng tâm</button></nav>
+<main>
+<section class="tab on" id="t1">
+<div class="card goal"><h2>Một tế bào lớn lên rồi phân chia thành 2</h2><p style="margin:0">Mỗi lần phân chia, số tế bào tăng gấp đôi: 1 → 2 → 4 → 8… Sau <b>n</b> lần phân chia, từ 1 tế bào tạo ra <b>2<sup>n</sup></b> tế bào. Bấm “Phân chia” để quan sát.</p></div><div class="grid2"><div class="card"><svg id="dv" class="stage" viewBox="0 0 520 360"></svg><div class="row"><button class="btn main" id="div">✂️ Phân chia</button><button class="btn ghost" id="rs">↺ Bắt đầu lại</button></div></div><div class="card"><p class="big" id="cnt"></p><table class="data" id="tb"><tr><th>Số lần phân chia</th><th>Số tế bào</th></tr></table></div></div>
+</section>
+<section class="tab" id="t2">
+<div class="card goal"><h2>Vi khuẩn sinh sản rất nhanh</h2><p style="margin:0">Một số vi khuẩn trong điều kiện thuận lợi cứ khoảng <b>20 phút</b> phân chia một lần. Kéo thanh thời gian để tính số vi khuẩn tạo ra từ 1 vi khuẩn ban đầu – từ đó hiểu vì sao thức ăn để lâu ngoài không khí nhanh bị hỏng.</p></div><div class="card"><label class="lbl">Thời gian: <span class="pill" id="tv"></span></label><input type="range" id="t" min="0" max="240" step="20" value="60"><p class="big" id="bk"></p><svg id="ch" class="stage"></svg></div>
+</section>
+<section class="tab" id="t3">
+<div class="card goal"><h2>Ý nghĩa của sự lớn lên và sinh sản của tế bào</h2><p style="margin:0">Nhờ tế bào lớn lên và sinh sản, cơ thể lớn lên; các tế bào già, chết hoặc bị tổn thương được thay thế. Xếp mỗi hiện tượng vào đúng nhóm.</p></div><div class="card"><div id="g1"></div></div>
+</section>
+<section class="tab" id="t4"><div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div></section>
+<section class="tab" id="t5"><div class="card sumbox"><h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 20. Sự lớn lên và sinh sản của tế bào</h2><ol><li>Tế bào con mới hình thành có kích thước nhỏ, nhờ <b>trao đổi chất</b> mà lớn dần thành tế bào trưởng thành.</li><li>Tế bào lớn đến kích thước nhất định thì <b>phân chia</b> thành 2 tế bào con (sinh sản của tế bào): 1 → 2 → 4 → 8… Sau n lần: <b>2<sup>n</sup></b> tế bào.</li><li>Ý nghĩa: giúp cơ thể <b>lớn lên</b>; <b>thay thế</b> các tế bào già, chết, bị tổn thương.</li></ol><div class="key">🔑 Lớn lên → phân chia → số tế bào gấp đôi sau mỗi lần.</div></div></section>
+</main>
+<script src="../js/ptn-chung.js"></script>
+<script>
+/* ===== Kịch bản riêng của bài – sửa nội dung trực tiếp ở đây ===== */
+
+(function () {
+  let n = 0; const svg = $('#dv');
+  function draw(split) {
+    const N = 2 ** n, cols = Math.ceil(Math.sqrt(N)), rows = Math.ceil(N / cols), w = 480 / cols, h = 320 / rows, r = Math.min(w, h) * 0.38;
+    let s = '<rect width="520" height="360" fill="#fdfbff"/>';
+    for (let i = 0; i < N; i++) { const x = 20 + (i % cols + .5) * w, y = 20 + (Math.floor(i / cols) + .5) * h;
+      s += `<circle cx="${x}" cy="${y}" r="${split ? r * 0.7 : r}" fill="#ffe0d6" stroke="#c48b7e" stroke-width="2"><animate attributeName="r" from="${r * 0.7}" to="${r}" dur="1s" fill="freeze"/></circle><circle cx="${x}" cy="${y}" r="${r * 0.28}" fill="#8e24aa"/>`; }
+    svg.innerHTML = s; $('#cnt').innerHTML = `Sau ${n} lần phân chia: 2<sup>${n}</sup> = <b>${N}</b> tế bào`;
+  }
+  function row() { const tr = document.createElement('tr'); tr.innerHTML = `<td>${n}</td><td>${2 ** n}</td>`; $('#tb').appendChild(tr); }
+  $('#div').onclick = () => { if (n >= 8) return toast('Đã đủ 8 lần phân chia – 256 tế bào!'); n++; draw(true); row(); beep(900 + n * 80, .05); };
+  $('#rs').onclick = () => { n = 0; $$('#tb tr').slice(1).forEach(r => r.remove()); draw(); row(); };
+  draw(); row();
+})();
+(function () {
+  const upd = () => { const t = +$('#t').value, k = t / 20, N = 2 ** k; $('#tv').textContent = t + ' phút (' + fmt(t / 60, t % 60 ? 2 : 0) + ' giờ)';
+    $('#bk').innerHTML = `${k} lần phân chia → 2<sup>${k}</sup> = <b>${N.toLocaleString('vi-VN')}</b> vi khuẩn`;
+    const pts = []; for (let i = 0; i <= 12; i++) pts.push([i * 20, 2 ** i]);
+    doThi($('#ch'), { w: 520, h: 260, xMax: 240, yMax: 4096, xLab: 'thời gian (phút)', yLab: 'số vi khuẩn', ds: [{ pts }], diem: [[t, N]] }); };
+  $('#t').oninput = upd; upd();
+})();
+sortGame($('#g1'), [{ t: '👶 Em bé lớn lên thành người trưởng thành', bin: 0 }, { t: '🌳 Cây non lớn thành cây to', bin: 0 }, { t: '🩹 Vết thương ở da lành lại', bin: 1 }, { t: '🧴 Tế bào da chết bong ra, được thay bằng tế bào mới', bin: 1 }, { t: '🦎 Thằn lằn mọc lại đuôi', bin: 1 }, { t: '💇 Tóc mọc dài ra', bin: 0 }], ['Giúp cơ thể lớn lên', 'Thay thế tế bào già, chết, tổn thương']);
+
+buildQuiz($('#quiz'), [{"q": "Một tế bào phân chia 1 lần tạo ra", "o": ["2 tế bào con", "4 tế bào con", "1 tế bào con", "8 tế bào con"], "a": 0}, {"q": "Từ 1 tế bào, sau 3 lần phân chia liên tiếp tạo ra", "o": ["8 tế bào", "6 tế bào", "3 tế bào", "9 tế bào"], "a": 0, "e": "2³ = 8."}, {"q": "Tế bào lớn lên nhờ", "o": ["quá trình trao đổi chất", "phân chia liên tục", "hấp thụ ánh sáng", "chết đi"], "a": 0}, {"q": "Khi nào tế bào phân chia?", "o": ["Khi tế bào lớn lên đến một kích thước nhất định", "Ngay khi vừa hình thành", "Khi trời mưa", "Không bao giờ"], "a": 0}, {"q": "Cơ thể chúng ta gồm hàng tỉ tế bào được hình thành nhờ", "o": ["sự lớn lên và phân chia của tế bào", "ăn thật nhiều", "tập thể dục", "ngủ nhiều"], "a": 0}, {"q": "Ý nghĩa của sự sinh sản tế bào là", "o": ["giúp cơ thể lớn lên và thay thế tế bào già, chết, tổn thương", "làm cơ thể nhỏ đi", "làm tế bào biến mất", "giúp tế bào có màu xanh"], "a": 0}, {"q": "Một vi khuẩn cứ 20 phút phân chia 1 lần. Sau 1 giờ, từ 1 vi khuẩn tạo ra", "o": ["8 vi khuẩn", "3 vi khuẩn", "6 vi khuẩn", "60 vi khuẩn"], "a": 0, "e": "1 giờ = 3 lần phân chia: 2³ = 8."}]);
+</script>
+</body>
+</html>
