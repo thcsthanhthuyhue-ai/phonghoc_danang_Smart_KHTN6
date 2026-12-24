@@ -118,3 +118,10 @@ Gói Firebase miễn phí (Spark) cho **50 000 lượt đọc / 20 000 lượt g
 
 Phần mềm đã giảm số lượt đọc: danh sách trường lưu sẵn trên máy 12 giờ (đọc 1 tài liệu `config/schools` thay vì cả bộ sưu tập), bảng xếp hạng chỉ đọc đúng bài/chế độ và lưu tạm 10 phút, máy chiếu – máy quét chỉ hỏi máy chủ khi đang mở.
 Khi hết hạn mức, học sinh **vẫn luyện tập được** (tự chuyển sang „Thí sinh tự do", dùng câu hỏi có sẵn). Dùng cho nhiều trường cùng lúc thì nên chuyển dự án Firebase sang gói **Blaze** (trả theo mức dùng, có hạn mức miễn phí như cũ).
+
+## Tài khoản demo dành cho giám khảo
+- Link vào thẳng: `https://thcsthanhthuyhue-ai.github.io/phonghoc_danang_Smart_KHTN6/?giamkhao=1`
+- Hoặc bấm 🔐 Quản trị → tên đăng nhập `giamkhao`, mật khẩu `GiamKhao2026`.
+- Đổi được 4 vai ở thanh vàng phía trên: học sinh, giáo viên, quản trị trường, quản trị tổng.
+- Bản demo dùng dữ liệu giả lập ngay trong trình duyệt, không đọc và không ghi dữ liệu thật của các trường (chỉ đọc số lượt truy cập lũy kế).
+- Đổi mật khẩu hoặc tắt chức năng: sửa `TK`, `MK`, `BAT` ở đầu file `js/giam-khao.js`.

@@ -61,6 +61,7 @@ async function cityLogin() {
     // ---- đăng nhập ----
     const go = async () => {
       const em = $('#lEm').value.trim(), pw = $('#lPw').value; if (!em || !pw) return fb('bad', 'Nhập email và mật khẩu.');
+      if (window.GK && GK.laTen(em)) return GK.laTK(em, pw) ? (done(false), GK.vao()) : fb('bad', 'Sai mật khẩu.'); // tài khoản demo của giám khảo (js/giam-khao.js)
       fb('info', '⏳ Đang đăng nhập…');
       try {
         await CITY.signIn(em, pw);
