@@ -312,8 +312,11 @@ async function loadRoster() {
   try { const r = await NET.getShared('roster'); if (Array.isArray(r) && r.length) store.set(LS_ROSTER, r); } catch (_) {}
   return store.get(LS_ROSTER, []);
 }
-async function loadSettings() {
-  try { const s = await NET.getShared('settings'); if (s && typeof s === 'object') { SET = Object.assign({}, DEF_SET, s); store.set(LS_SET, SET); } } catch (_) {}
+async function loadSettings() { // trả về true nếu đọc được cài đặt trên máy chủ
+  let s = null; try { s = await NET.getShared('settings'); } catch (_) {}
+  if (s && typeof s === 'object') { SET = Object.assign({}, DEF_SET, s); store.set(LS_SET, SET); return true; }
+  if (NET.kind() === 'firebase') SET = Object.assign({}, SET, { en: { mode: 'none', value: 0 } }); // không đọc được máy chủ: không dùng lại mức tiếng Anh cũ còn nhớ trên máy
+  return false;
 }
 
 /* ================== GIAO DIỆN CHÍNH ================== */

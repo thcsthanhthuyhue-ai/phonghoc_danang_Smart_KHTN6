@@ -355,20 +355,23 @@ async function cSch(box, ctx) {
   };
 }
 /* ---------- ⚙️ CÀI ĐẶT CHUNG (đề của phần mềm) ---------- */
-function cSet(box) {
+async function cSet(box) {
+  box.innerHTML = '<p class="note">⏳ Đang đọc cài đặt trên máy chủ…</p>'; const docDuoc = await loadSettings(); if (CADM.tab !== 'set') return;
   box.innerHTML = `<p>Áp dụng cho <b>đề có sẵn của phần mềm</b> (Bài 1 – 55, Chương mở đầu – Chương X) trên mọi máy. Đề của trường có cài đặt riêng khi đăng đề.</p><div class="form-grid">
     <label>⏳ Kiểm tra (phút)<input type="number" id="gsM" value="${SET.testMinutes}"></label><label>📝 Luyện tập (phút)<input type="number" id="gsP" value="${SET.practiceMinutes || 45}"></label>
     <label>Rời màn hình tối đa (giây)<input type="number" id="gsG" value="${SET.graceSec}"></label>
     <label>🇬🇧 Phần tiếng Anh<select id="gsEn"><option value="none">Không có</option><option value="points">Theo số điểm</option><option value="count">Theo số câu</option></select></label><label>Mức<select id="gsEv"></select></label></div>
     <label class="chk"><input type="checkbox" id="gsS" ${SET.showAnswers ? 'checked' : ''}> Cho xem đáp án sau khi nộp bài kiểm tra</label><label class="chk"><input type="checkbox" id="gsF" ${SET.fullscreen ? 'checked' : ''}> Bắt buộc toàn màn hình</label>
-    <div class="row"><button class="btn main" id="gsSave">💾 Lưu cho toàn hệ thống</button></div>`;
+    <div class="row"><button class="btn main" id="gsSave">💾 Lưu cho toàn hệ thống</button></div><div class="fb" id="gsFb"></div>`;
+  const bao = (ok, dau) => ok ? feedback($('#gsFb'), 'good', `${dau}Máy chủ đang lưu – phần tiếng Anh trong đề có sẵn: <b>${enLabel(SET.en) || 'Không có'}</b>.`) : feedback($('#gsFb'), 'bad', '✘ Không đọc được cài đặt trên máy chủ. Hãy kiểm tra mạng rồi mở lại thẻ này trước khi lưu.');
+  bao(docDuoc, '');
   const en = SET.en || { mode: 'none', value: 1 }; $('#gsEn').value = en.mode;
   const sync = () => { const m = $('#gsEn').value; $('#gsEv').disabled = m === 'none'; $('#gsEv').innerHTML = m === 'count' ? Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1} câu</option>`).join('') : EN_POINTS.map(v => `<option value="${v}">${vn1(v)} điểm</option>`).join(''); $('#gsEv').value = String(en.value); };
   $('#gsEn').onchange = sync; sync();
   $('#gsSave').onclick = async () => {
     const s = Object.assign({}, SET, { testMinutes: +$('#gsM').value || 45, practiceMinutes: +$('#gsP').value || 45, graceSec: +$('#gsG').value || 6, showAnswers: $('#gsS').checked, fullscreen: $('#gsF').checked, en: { mode: $('#gsEn').value, value: +$('#gsEv').value || 0 } });
     if (!await cityReauth('Lưu cài đặt chung cho toàn hệ thống.')) return;
-    try { await CITY.set('config/settings', { json: JSON.stringify(s) }); SET = s; store.set(LS_SET, SET); toast('✔ Đã lưu'); } catch (e) { toast('✘ ' + e.message); }
+    try { await CITY.set('config/settings', { json: JSON.stringify(s) }); const ok = await loadSettings(), dung = ok && JSON.stringify(SET.en) === JSON.stringify(s.en); if (ok && !dung) feedback($('#gsFb'), 'bad', `✘ Máy chủ chưa nhận lựa chọn mới, vẫn đang lưu: <b>${enLabel(SET.en) || 'Không có'}</b>. Hãy bấm lưu lại.`); else bao(ok, '✔ Đã lưu. '); if (dung) toast('✔ Đã lưu'); } catch (e) { feedback($('#gsFb'), 'bad', '✘ Chưa lưu được: ' + esc(e.message)); toast('✘ ' + e.message); }
   };
 }
 /* ---------- 🛠 KẾT NỐI & GITHUB ---------- */
