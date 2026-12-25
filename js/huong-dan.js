@@ -33,7 +33,7 @@ const HD = {
     '<b>Câu trả lời ngắn</b> (1 – 4 kí tự): mỗi kí tự giơ thẻ 2 lượt theo bảng mã hàng – cột (lượt 1 chọn HÀNG, lượt 2 chọn CỘT).',
     'Mọi cửa sổ có <b>◀ Quay lại</b> (góc trái), <b>– Thu nhỏ</b>, <b>☐ Phóng to</b>, <b>✕ Đóng</b> (góc phải). <b>✕ chỉ đóng đúng cửa sổ đó</b> – cửa sổ Quản trị phía sau vẫn mở. Cửa sổ hiện theo khung <b>16:9</b>, phần nội dung có thanh cuộn, hàng nút luôn nằm ở đáy cửa sổ.',
     '<b>🏁 Điểm</b>: bảng điểm từng học sinh, xuất Excel. Kết quả chấm thẻ được <b>tự lưu</b> vào thẻ <b>📊 Kết quả</b> (mục <b>🪪 Bài chấm bằng quét thẻ</b>) khi đóng màn hình quét hoặc mở bảng điểm.',
-    '<b>📝 Chấm phiếu tô A4</b> (nút thứ ba): ① tạo bài; ② tải danh sách học sinh theo mẫu; ③ tải đáp án theo mẫu, hoặc <b>🎲 Trộn đề</b> (tải đề Word lên hoặc lấy từ ngân hàng, chọn số đề và mã đề) để phần mềm nạp sẵn đáp án, rồi <b>khai báo điểm</b> từng phần; ④ in phiếu; ⑤ quét bằng camera, ảnh chụp hoặc PDF; ⑥ xem cảnh báo, sửa phiếu, xuất Excel xếp theo số báo danh, điểm hoặc lớp. Học sinh tô <b>3 chữ số cuối</b> của số báo danh.'] },
+    '<b>📝 Chấm phiếu tô Huế Smart 7991</b> (nút thứ ba): ① tạo bài; ② tải danh sách học sinh theo mẫu; ③ tải đáp án theo mẫu, hoặc <b>🎲 Trộn đề</b> (tải đề Word lên hoặc lấy từ ngân hàng, chọn số đề và mã đề) để phần mềm nạp sẵn đáp án, rồi <b>khai báo điểm</b> từng phần; ④ in phiếu; ⑤ quét bằng camera, ảnh chụp hoặc PDF; ⑥ xem cảnh báo, sửa phiếu, xuất Excel xếp theo số báo danh, điểm hoặc lớp. Học sinh tô <b>3 chữ số cuối</b> của số báo danh.'] },
   card: null, // dùng chung nội dung với "live" (chế độ máy đơn)
   pub: { t: 'Phát đề bằng link và mã QR', b: [
     'Nhập <b>địa chỉ web</b> của phần mềm (sau khi đăng GitHub Pages).',
@@ -67,3 +67,29 @@ function huongDan(key) {
   const h = HD[key]; if (!h) return '';
   return `<details class="howto hd"><summary>📘 Hướng dẫn: ${h.t}</summary><ol>${h.b.map(x => `<li>${x}</li>`).join('')}</ol></details>`;
 }
+
+/* HƯỚNG DẪN CHẤM PHIẾU TÔ HUẾ SMART 7991 (hiện ở đầu phần chấm phiếu và trong trang Hướng dẫn) */
+const HD_PHIEU = `<h3>🖥 Việc 1. Chuẩn bị trên máy tính</h3>
+<ol class="buoc"><li>Đăng nhập tài khoản giáo viên → <b>🔐 Quản trị</b> → <b>🪪 Lớp học tương tác</b> → <b>📝 Chấm phiếu tô Huế Smart 7991</b>.</li>
+<li><b>① Tạo bài</b>: gõ tên bài rồi bấm <b>💾 Tạo bài</b> (để trống thì máy tự đặt tên theo ngày giờ).</li>
+<li><b>② Danh sách học sinh</b>: bấm <b>⬇ Tải file mẫu</b>, điền họ tên, số báo danh, lớp rồi <b>⬆ Tải danh sách lên</b>.</li>
+<li><b>③ Đáp án</b>, chọn một trong hai cách:<br>– Đã có đề: <b>⬇ Tải mẫu đáp án</b>, điền vào Excel (mỗi mã đề một cột) rồi <b>⬆ Tải đáp án lên</b>.<br>– Chưa trộn đề: mở <b>🎲 Trộn đề nhiều mã</b>, tải đề Word lên hoặc lấy câu từ ngân hàng, chọn số lượng đề (1 – 100), mã đề ngẫu nhiên hoặc tự khai báo, bấm <b>🎲 Trộn đề và nạp đáp án</b>, rồi tải đề Word về in. Đáp án đã nạp sẵn.</li>
+<li><b>Khai báo điểm</b>: nhập số câu và điểm cả phần của Phần I, II, III. Phần II nhập riêng điểm cho đúng 1 ý, 2 ý, 3 ý, 4 ý. Tổng khác 10 thì phần mềm tự quy về thang 10.</li>
+<li><b>④ In phiếu</b>: chọn phiếu <b>8 câu</b> hoặc <b>6 câu</b> trả lời ngắn; ô tên trường để trống hoặc tự điền; in phiếu trống hoặc phiếu có sẵn tên và số báo danh. In giấy A4, <b>tỉ lệ 100%</b>, một mặt.</li>
+</ol><h3>✏️ Việc 2. Dặn học sinh khi tô</h3>
+<ul><li>Tô <b>3 chữ số cuối</b> của số báo danh và đủ 3 chữ số mã đề.</li>
+<li>Tô <b>kín, đậm</b> bằng bút chì, mỗi câu một ô; sửa thì tẩy thật sạch.</li>
+<li>Phần III: tô từ trái sang phải, mỗi cột một kí tự. Ví dụ –1,5 tô lần lượt: dấu trừ, 1, dấu phẩy, 5.</li>
+<li>Không tô, vẽ hay gấp vào các <b>ô vuông đen</b> (máy dùng để định vị).</li>
+</ul><h3>📱 Việc 3. Quét bằng điện thoại</h3>
+<ol class="buoc"><li>Trên máy tính, ở mục ⑤ bấm <b>📱 Mở bài này trên điện thoại</b>. Lấy điện thoại quét mã QR, đăng nhập tài khoản giáo viên, <b>cho phép dùng camera</b>. Bài, đáp án, điểm và danh sách lớp sang theo; danh sách quá dài thì tải lên ở điện thoại. <b>Mã QR có chứa đáp án, không cho học sinh xem.</b></li>
+<li>Đặt phiếu phẳng, đủ sáng, đưa máy lên sao cho thấy <b>hết các ô vuông đen</b>. Máy tự nhận, không cần bấm chụp; nghe tiếng báo thì đổi phiếu khác.</li>
+<li>Màu <b>xanh</b>: ổn. Màu <b>vàng</b>: có lưu ý. Màu <b>đỏ</b>: phải xử lí, bấm <b>👁 Xem, sửa</b> để xem ảnh phiếu và sửa.</li>
+<li>Có máy scan: scan thành ảnh hoặc PDF nhiều trang rồi bấm <b>🖼 Chọn ảnh hoặc PDF</b>.</li>
+</ol><h3>⚠️ Các cảnh báo</h3>
+<table class="kt"><tr><th>Máy báo</th><th>Cách xử lí</th></tr><tr><td>Trùng số báo danh</td><td>Xem ảnh từng phiếu, sửa lại số của em tô nhầm</td></tr><tr><td>Số báo danh không có trong danh sách</td><td>Sửa số, hoặc bổ sung em đó vào danh sách</td></tr><tr><td>Sai mã đề</td><td>Xem đề em đó làm, sửa mã đề trên phiếu</td></tr><tr><td>Bỏ trống, tô 2 đáp án</td><td>Câu đó không có điểm; mở ảnh kiểm tra khi cần</td></tr><tr><td>Tô mờ hoặc tẩy chưa sạch</td><td>Mở ảnh xem máy nhận đúng ý học sinh chưa</td></tr><tr><td>Chưa có phiếu</td><td>Em vắng hoặc phiếu chưa quét</td></tr></table><h3>📊 Việc 4. Lấy kết quả</h3>
+<ul><li>Mục ⑥: xếp theo <b>số báo danh</b>, <b>điểm</b> hoặc <b>lớp</b> → <b>⬇ Xuất Excel</b>. File có điểm từng phần, tổng, thang 10, cảnh báo và bài làm từng câu.</li>
+<li><b>📈 Tỉ lệ đúng từng câu</b> cho biết câu nào nhiều em sai để chữa bài.</li>
+<li>Phiếu đã quét <b>nằm trên máy đã quét</b>: quét máy nào thì xuất Excel ở máy đó. Xuất xong rồi mới xoá dữ liệu trình duyệt.</li>
+<li>Lần đầu dùng, nên quét thử 5 – 10 phiếu và so với chấm tay trước khi chấm cả khối.</li>
+</ul>`;

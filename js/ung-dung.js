@@ -943,7 +943,8 @@ function openHelp() {
 <h3>2. Luyện tập (tự học)</h3><ul><li>Bấm <b>📝 Luyện tập</b>, chọn chủ đề và ngôn ngữ, tìm tên của em (gõ vài chữ trong họ tên rồi chọn) hoặc chọn <b>Thí sinh tự do</b>.</li><li>Trả lời từng câu, bấm <b>✔ Kiểm tra đáp án</b> để xem đúng/sai và <b>lời giải chi tiết</b>. Được quay lại câu trước. Không có chống gian lận.</li></ul>
 <h3>3. Kiểm tra</h3><ul><li>Bấm <b>🧪 Kiểm tra</b>, nhập thông tin, đọc quy chế, <b>bật chế độ Không làm phiền</b> rồi xác nhận.</li><li>Mỗi lần một câu, phải trả lời mới sang câu tiếp, không quay lại. Phần III nhập tối đa 4 kí tự; câu chọn nhận định ghi số thứ tự tăng dần, viết liền (ví dụ 135).</li><li>Thu nhỏ, mở cửa sổ khác, tắt máy hoặc <b>nghe</b> cuộc gọi → cảnh báo đếm ngược; quá thời gian cho phép sẽ <b>tự thu bài</b>. Có cuộc gọi, tin nhắn mà em bấm <b>Cắt / Thoát</b> và ở lại bài thì làm tiếp bình thường. Hết giờ cũng tự thu bài.</li><li>Đáp án, lời giải chỉ hiện nếu giáo viên cho phép.</li></ul>
 <h3>4. Ngôn ngữ · Âm thanh · Lượt truy cập</h3><ul><li>Chọn Tiếng Việt / English / Français ở góc trên. Nút 🔊 bật/tắt tiếng "ping – pong". Nút 👁 xem số lượt truy cập.</li></ul>
-<h3>5. Giáo viên – 🔐 Quản trị</h3><ul><li>Xem, lọc, sắp xếp, kết xuất Excel kết quả; tải danh sách học sinh; cài đặt thời gian, thời gian cho phép rời màn hình, cho xem đáp án; chọn nơi lưu trữ (máy này / Google Sheets / Firebase); xoá kết quả (cần mật khẩu cấp cao).</li></ul>`,
+<h3>5. Giáo viên – 🔐 Quản trị</h3><ul><li>Xem, lọc, sắp xếp, kết xuất Excel kết quả; tải danh sách học sinh; cài đặt thời gian, thời gian cho phép rời màn hình, cho xem đáp án; chọn nơi lưu trữ (máy này / Google Sheets / Firebase); xoá kết quả (cần mật khẩu cấp cao).</li></ul>
+<h3>6. Giáo viên – 📝 Chấm phiếu tô Huế Smart 7991</h3><details class="howto hd"><summary>📘 Bấm để xem từng bước</summary>${HD_PHIEU}</details>`,
     en: `<h3>1. Virtual labs</h3><ul><li>On the <b>Home</b> page choose a lesson → <b>Open the lab</b>. Use the tabs to run experiments (drag with mouse or finger). The labs are in Vietnamese.</li></ul>
 <h3>2. Practice (self-study)</h3><ul><li>Click <b>📝 Practice</b>, choose topic and language, search your name (type part of it and pick it) or tick <b>Independent candidate</b>.</li><li>Answer each question and press <b>✔ Check answer</b> to see whether it is right and a <b>detailed explanation</b>. You may go back. No anti-cheating.</li></ul>
 <h3>3. Test</h3><ul><li>Click <b>🧪 Test</b>, fill in your details, read the rules, <b>turn on Do Not Disturb</b> and confirm.</li><li>One question at a time; answer to continue; no going back. Part III: at most 4 characters; for statement questions write the numbers in increasing order (e.g. 135).</li><li>Leaving the screen starts a countdown; if you do not return in time the test is <b>submitted automatically</b>. It is also submitted when time is up.</li><li>Answers and explanations are shown only if the teacher allows it.</li></ul>
@@ -1000,7 +1001,7 @@ async function superOK(what, failMsg) {
   return true;
 }
 const requireSuper = what => superOK(what + '<br>Thao tác này làm thay đổi cấu hình hoặc dữ liệu của phần mềm.');
-const MODE_VI = { test: 'Kiểm tra', practice: 'Luyện tập', card: 'Chấm thẻ, phiếu tô' }, LANG_VI = { vi: 'Tiếng Việt', en: 'English', fr: 'Français' };
+const MODE_VI = { test: 'Kiểm tra', practice: 'Luyện tập', card: 'Chấm thẻ, phiếu tô 7991' }, LANG_VI = { vi: 'Tiếng Việt', en: 'English', fr: 'Français' };
 function filtered() {
   let a = store.get(LS_RES, []);
   a = a.filter(r => (ADM.topic === 'ALL' || r.topic === ADM.topic) && (ADM.mode === 'ALL' || r.mode === ADM.mode) && (ADM.lop === 'ALL' || r.lop === ADM.lop) && (ADM.truong === 'ALL' || r.truong === ADM.truong) && khopBoLoc(r, ADM.f));
@@ -1310,7 +1311,7 @@ async function deepLink() {
   const go = h.match(/^go=(test|practice):(\w+)/);
   if (go) { history.replaceState(null, '', location.pathname + location.search); const t = go[2] === 'GV' && !BANKS.GV ? null : go[2]; setTimeout(() => openStart(go[1], t), 300); return; }
   const ph = h.match(/^phieu=(.+)$/); // mã QR của phần chấm phiếu tô
-  if (ph) { history.replaceState(null, '', location.pathname + location.search); if (CITY.on()) { if (!await cityLogin()) return; } else if (!await adminLogin()) return; await loadRoster(); const b = phieuTuLink(ph[1]); return b ? moPhieu(b.id) : toast('Mã bài chấm phiếu không hợp lệ'); }
+  if (ph) { history.replaceState(null, '', location.pathname + location.search); if (CITY.on()) { if (!await cityLogin()) return; } else if (!await adminLogin()) return; await loadRoster(); const b = await phieuTuLink(ph[1]); if (b) { moPhieu(b.id); return $('#ptQ').click(); } return toast('Mã bài chấm phiếu không hợp lệ'); }
   const sc = h.match(/^scan=(.+)$/);
   if (sc) { const s = sesFromLink(sc[1]); history.replaceState(null, '', location.pathname + location.search); if (!s) return toast('Mã phiên chấm không hợp lệ');
     if (CITY.on()) { if (!await cityLogin()) return; }
