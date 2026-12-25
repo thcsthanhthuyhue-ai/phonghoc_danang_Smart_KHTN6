@@ -32,7 +32,8 @@ const HD = {
     '<b>Câu đúng sai</b>: màn chiếu hiện <b>trang đọc câu hỏi</b> gồm bối cảnh và đủ 4 nhận định a), b), c), d). Khi cả lớp đọc xong, bấm <b>📷 Bắt đầu quét ý a)</b>, rồi lần lượt <b>Quét ý b)</b>, <b>c)</b>, <b>d)</b> (A = Đúng, B = Sai). Quét xong ý d) bấm <b>📊 Xem điểm câu</b>: mỗi em một ô màu ghi <b>số ý đúng</b>, <b>điểm câu</b>, <b>điểm cộng dồn</b>; phía trên đếm số em đúng 4 ý, 3 ý, 2 ý, 1 ý, sai cả 4 ý. Nút <b>📋 Dạng bảng</b> để xem dạng bảng.',
     '<b>Câu trả lời ngắn</b> (1 – 4 kí tự): mỗi kí tự giơ thẻ 2 lượt theo bảng mã hàng – cột (lượt 1 chọn HÀNG, lượt 2 chọn CỘT).',
     'Mọi cửa sổ có <b>◀ Quay lại</b> (góc trái), <b>– Thu nhỏ</b>, <b>☐ Phóng to</b>, <b>✕ Đóng</b> (góc phải). <b>✕ chỉ đóng đúng cửa sổ đó</b> – cửa sổ Quản trị phía sau vẫn mở. Cửa sổ hiện theo khung <b>16:9</b>, phần nội dung có thanh cuộn, hàng nút luôn nằm ở đáy cửa sổ.',
-    '<b>🏁 Điểm</b>: bảng điểm từng học sinh, xuất Excel. Kết quả chấm thẻ được <b>tự lưu</b> vào thẻ <b>📊 Kết quả</b> (mục <b>🪪 Bài chấm bằng quét thẻ</b>) khi đóng màn hình quét hoặc mở bảng điểm.'] },
+    '<b>🏁 Điểm</b>: bảng điểm từng học sinh, xuất Excel. Kết quả chấm thẻ được <b>tự lưu</b> vào thẻ <b>📊 Kết quả</b> (mục <b>🪪 Bài chấm bằng quét thẻ</b>) khi đóng màn hình quét hoặc mở bảng điểm.',
+    '<b>📝 Chấm phiếu tô A4</b> (nút thứ ba): ① tạo bài; ② tải danh sách học sinh theo mẫu; ③ tải đáp án theo mẫu, hoặc <b>🎲 Trộn đề</b> (tải đề Word lên hoặc lấy từ ngân hàng, chọn số đề và mã đề) để phần mềm nạp sẵn đáp án, rồi <b>khai báo điểm</b> từng phần; ④ in phiếu; ⑤ quét bằng camera, ảnh chụp hoặc PDF; ⑥ xem cảnh báo, sửa phiếu, xuất Excel xếp theo số báo danh, điểm hoặc lớp. Học sinh tô <b>3 chữ số cuối</b> của số báo danh.'] },
   card: null, // dùng chung nội dung với "live" (chế độ máy đơn)
   pub: { t: 'Phát đề bằng link và mã QR', b: [
     'Nhập <b>địa chỉ web</b> của phần mềm (sau khi đăng GitHub Pages).',
