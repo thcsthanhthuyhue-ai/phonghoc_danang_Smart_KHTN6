@@ -32,8 +32,7 @@ const HD = {
     '<b>Câu đúng sai</b>: màn chiếu hiện <b>trang đọc câu hỏi</b> gồm bối cảnh và đủ 4 nhận định a), b), c), d). Khi cả lớp đọc xong, bấm <b>📷 Bắt đầu quét ý a)</b>, rồi lần lượt <b>Quét ý b)</b>, <b>c)</b>, <b>d)</b> (A = Đúng, B = Sai). Quét xong ý d) bấm <b>📊 Xem điểm câu</b>: mỗi em một ô màu ghi <b>số ý đúng</b>, <b>điểm câu</b>, <b>điểm cộng dồn</b>; phía trên đếm số em đúng 4 ý, 3 ý, 2 ý, 1 ý, sai cả 4 ý. Nút <b>📋 Dạng bảng</b> để xem dạng bảng.',
     '<b>Câu trả lời ngắn</b> (1 – 4 kí tự): mỗi kí tự giơ thẻ 2 lượt theo bảng mã hàng – cột (lượt 1 chọn HÀNG, lượt 2 chọn CỘT).',
     'Mọi cửa sổ có <b>◀ Quay lại</b> (góc trái), <b>– Thu nhỏ</b>, <b>☐ Phóng to</b>, <b>✕ Đóng</b> (góc phải). <b>✕ chỉ đóng đúng cửa sổ đó</b> – cửa sổ Quản trị phía sau vẫn mở. Cửa sổ hiện theo khung <b>16:9</b>, phần nội dung có thanh cuộn, hàng nút luôn nằm ở đáy cửa sổ.',
-    '<b>🏁 Điểm</b>: bảng điểm từng học sinh, xuất Excel. Kết quả chấm thẻ được <b>tự lưu</b> vào thẻ <b>📊 Kết quả</b> (mục <b>🪪 Bài chấm bằng quét thẻ</b>) khi đóng màn hình quét hoặc mở bảng điểm.',
-    '<b>📝 Chấm phiếu tô Huế Smart 7991</b> (nút thứ ba): ① tạo bài; ② tải danh sách học sinh theo mẫu; ③ tải đáp án theo mẫu, hoặc <b>🎲 Trộn đề</b> (tải đề Word lên hoặc lấy từ ngân hàng, chọn số đề và mã đề) để phần mềm nạp sẵn đáp án, rồi <b>khai báo điểm</b> từng phần; ④ in phiếu; ⑤ quét bằng camera, ảnh chụp hoặc PDF; ⑥ xem cảnh báo, sửa phiếu, xuất Excel xếp theo số báo danh, điểm hoặc lớp. Học sinh tô <b>3 chữ số cuối</b> của số báo danh.'] },
+    '<b>🏁 Điểm</b>: bảng điểm từng học sinh, xuất Excel. Kết quả chấm thẻ được <b>tự lưu</b> vào thẻ <b>📊 Kết quả</b> (mục <b>🪪 Bài chấm bằng quét thẻ</b>) khi đóng màn hình quét hoặc mở bảng điểm.'] },
   card: null, // dùng chung nội dung với "live" (chế độ máy đơn)
   pub: { t: 'Phát đề bằng link và mã QR', b: [
     'Nhập <b>địa chỉ web</b> của phần mềm (sau khi đăng GitHub Pages).',
@@ -70,7 +69,7 @@ function huongDan(key) {
 
 /* HƯỚNG DẪN CHẤM PHIẾU TÔ HUẾ SMART 7991 (hiện ở đầu phần chấm phiếu và trong trang Hướng dẫn) */
 const HD_PHIEU = `<h3>🖥 Việc 1. Chuẩn bị trên máy tính</h3>
-<ol class="buoc"><li>Đăng nhập tài khoản giáo viên → <b>🔐 Quản trị</b> → <b>🪪 Lớp học tương tác</b> → <b>📝 Chấm phiếu tô Huế Smart 7991</b>.</li>
+<ol class="buoc"><li>Đăng nhập tài khoản giáo viên → <b>🔐 Quản trị</b> → <b>📝 Chấm phiếu tô Huế Smart 7991</b>.</li>
 <li>Có 4 thẻ ở đầu trang: <b>📝 Bài kiểm tra</b>, <b>🏫 Lớp</b>, <b>📘 Hướng dẫn</b>, <b>ℹ️ Giới thiệu</b>. Vào <b>🏫 Lớp</b> tạo danh sách từng lớp một lần (Excel hoặc gõ tay), dùng cho mọi bài.</li>
 <li><b>① Tạo bài</b>: gõ tên bài rồi bấm <b>💾 Tạo bài</b> (để trống thì máy tự đặt tên theo ngày giờ).</li>
 <li><b>📄 Loại giấy</b>: bấm vào hình đúng mẫu học sinh dùng: <b>Phiếu Huế Smart 7991</b> (8 câu trả lời ngắn) hoặc <b>Phiếu BÀI KIỂM TRA</b> (6 câu trả lời ngắn).</li>
@@ -80,7 +79,7 @@ const HD_PHIEU = `<h3>🖥 Việc 1. Chuẩn bị trên máy tính</h3>
 <li><b>④ In phiếu</b>: phiếu in ra theo loại giấy đã chọn; ô tên trường để trống hoặc tự điền; in phiếu trống hoặc phiếu có sẵn tên và số báo danh. In giấy A4, <b>tỉ lệ 100%</b>, một mặt.</li>
 </ol><h3>✏️ Việc 2. Dặn học sinh khi tô</h3>
 <ul><li>Tô <b>3 chữ số cuối</b> của số báo danh và đủ 3 chữ số mã đề.</li>
-<li>Tô <b>kín, đậm</b> bằng bút chì, mỗi câu một ô; sửa thì tẩy thật sạch.</li>
+<li>Tô <b>kín, đậm</b> bằng bút chì, mỗi câu một ô; sửa thì tẩy thật sạch rồi tô ô khác. Không có tẩy thì <b>gạch chéo (✕) thật rõ, nét gạch dài ra ngoài ô</b> vừa tô sai rồi tô ô khác; máy bỏ ô bị gạch.</li>
 <li>Phần III: tô từ trái sang phải, mỗi cột một kí tự. Ví dụ –1,5 tô lần lượt: dấu trừ, 1, dấu phẩy, 5.</li>
 <li>Không tô, vẽ hay gấp vào các <b>ô vuông đen</b> (máy dùng để định vị).</li>
 </ul><h3>📱 Việc 3. Quét bằng điện thoại</h3>
