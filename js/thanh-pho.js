@@ -588,7 +588,7 @@ const LIVE = {
   async create(s) { s.cloud = true; s.school = CITY.isSuper() ? (CADM.sch && CADM.sch !== 'ALL' ? CADM.sch : '') : CITY.school(); s.owner = CITY.U.uid; s.cur = 0; s._base = JSON.stringify(s.ans); if (!s.school) throw new Error('Quản trị tổng: hãy chọn một trường trước.'); await CITY.create('live', s.id, LIVE.toDoc(s)); return s; },
   async pull(id) { const d = await CITY.get('live/' + id, await CITY.token()); return d ? LIVE.fromDoc(d) : null; },
   async list() { const SUP = CITY.isSuper(), sid = SUP ? (CADM.sch && CADM.sch !== 'ALL' ? CADM.sch : null) : CITY.school(); // quản trị tổng chưa chọn trường (vd. trên app điện thoại) → xem phiên của mọi trường
-    if (!sid && !SUP) return []; return (sid ? await CITY.query('live', [['school', '==', sid]], await CITY.token()) : await CITY.list('live', await CITY.token())).filter(Boolean).map(LIVE.fromDoc).sort((a, b) => String(b.created).localeCompare(a.created)); },
+    if (!sid && !SUP) return []; return (sid ? await CITY.query('live', [['school', '==', sid]], await CITY.token()) : await CITY.list('live', await CITY.token())).filter(d => d && d.kieu !== 'phieu').map(LIVE.fromDoc).sort((a, b) => String(b.created).localeCompare(a.created)); },
   _t: {}, push(s, what) { // gửi lên (gom nhiều lần trong 0,7 giây)
     if (!s.cloud) return; clearTimeout(LIVE._t[what]); LIVE._t[what] = setTimeout(async () => { try { if (what === 'cur') await CITY.patch('live/' + s.id, { cur: s.cur, upd: Date.now() }, await CITY.token()); else await LIVE.ghiAns(s); } catch (e) { toast('⚠️ Chưa đồng bộ được: ' + e.message); } }, what === 'cur' ? 150 : 700);
   },
