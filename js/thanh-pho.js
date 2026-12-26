@@ -578,7 +578,7 @@ self.addEventListener('fetch', e => {
 }
 function manifestJSON() {
   return JSON.stringify({ name: 'Phòng học đa năng KHTN 6 – Giáo viên', short_name: 'Chấm thẻ KHTN', start_url: './index.html?app=gv', scope: './', display: 'standalone', orientation: 'any', background_color: '#ffffff', theme_color: '#8e1f8f', lang: 'vi',
-    icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] }, null, 2);
+    icons: [{ src: 'icon-quet-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' }, { src: 'icon-quet-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] }, null, 2);
 }
 async function githubZip(fbcfg) {
   const cfg = Object.assign({}, EMBED, { backend: 'firebase', fb: fbcfg, settings: Object.assign({}, EMBED.settings || {}, SET), pubUrl: store.get(LS_PUB, '') || EMBED.pubUrl || '' });
