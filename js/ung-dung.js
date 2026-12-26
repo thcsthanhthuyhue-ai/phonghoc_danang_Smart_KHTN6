@@ -12,7 +12,7 @@ async function cityStart(mode, topic) {
     <div id="zWho" hidden><div class="ac"><label class="lblb">${ui('name')}<input id="sName" autocomplete="off" placeholder="Gõ họ và tên đệm, ví dụ: Nguyễn Văn"></label><div class="sugg" id="sSugg"></div></div>
       <div class="form-grid"><label>${ui('sbd')}<input id="sSbd" autocomplete="off"></label><label>${ui('lop')}<input id="sLop" autocomplete="off"></label></div><div class="form-grid one" id="zTrL" hidden><label>${ui('truong')}<input id="sTruong" autocomplete="off"></label></div><p class="note" id="sNote"></p></div>
     <div id="zExam" hidden><h3 class="zh">📚 Chọn đề</h3><input class="inp zq" type="search" id="zQ" autocomplete="off" placeholder="🔎 Tìm đề: gõ vài chữ của tên đề, môn, lớp, giáo viên…"><div class="row zf" id="zFil"></div><div id="zList" class="zlist"></div></div>
-    ${mode === 'test' ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3><div id="zRules">${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}</div><p class="dnd">${ui('dndHow')} <button class="btn ghost sm" id="zLock">📘 Cách khoá máy khi làm bài</button></p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
+    ${mode === 'test' && !laOT(topic) ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3><div id="zRules">${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}</div><p class="dnd">${ui('dndHow')} <button class="btn ghost sm" id="zLock">📘 Cách khoá máy khi làm bài</button></p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
     <div class="fb" id="sFb"></div>`;
   modal('startBox', (mode === 'test' ? '🧪 ' + ui('test') : '📝 ' + ui('practice')), body, `<button class="btn ghost" onclick="closeModal('startBox')">${ui('cancel')}</button><button class="btn main" id="sGo">${ui('start')} ▶</button>`, true);
   $('#sLang').value = LANG; $('#sLang').onchange = e => setLang(e.target.value);
@@ -75,7 +75,7 @@ async function cityStart(mode, topic) {
     if (!info.name || !info.sbd || !info.lop || !info.truong) return feedback($('#sFb'), 'bad', ui('fillAll'));
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
     if (!pick) return feedback($('#sFb'), 'bad', 'Em hãy chọn một đề.');
-    if (mode === 'test') { const k = await MDT.kiem(free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
+    if (mode === 'test' && !laOT(topic)) { const k = await MDT.kiem(free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
     let cfg = laOT(pick) ? otCfg() : null;
     if (/^EX_/.test(pick)) {
       const e = exams.find(x => 'EX_' + x._id === pick) || preset; feedback($('#sFb'), 'info', '⏳ Đang tải đề…');
@@ -422,7 +422,7 @@ async function openStart(mode, topic) {
     <div class="form-grid"><label>${ui('sbd')}<input id="sSbd" autocomplete="off"></label><label>${ui('lop')}<input id="sLop" autocomplete="off"></label></div>
     <div class="form-grid one"><label>${ui('truong')}<input id="sTruong" autocomplete="off"></label></div>
     <p class="note" id="sNote"></p>
-    ${mode === 'test' ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3>${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}<p class="dnd">${ui('dndHow')}</p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
+    ${mode === 'test' && !laOT(topic) ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3>${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}<p class="dnd">${ui('dndHow')}</p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
     <div class="fb" id="sFb"></div>`;
   modal('startBox', (mode === 'test' ? '🧪 ' + ui('test') : '📝 ' + ui('practice')), body, `<button class="btn ghost" onclick="closeModal('startBox')">${ui('cancel')}</button><button class="btn main" id="sGo">${ui('start')} ▶</button>`, true);
   $('#sLang').value = LANG; $('#sLang').onchange = e => { setLang(e.target.value); const keep = { t: $('#sTopic').value, n: $('#sName').value, f: $('#sFree').checked }; openStart(mode, keep.t).then(() => { $('#sName').value = keep.n; $('#sFree').checked = keep.f; applyFree(); }); };
@@ -449,7 +449,7 @@ async function openStart(mode, topic) {
     if (!info.free && !chosen) return feedback($('#sFb'), 'bad', ui('pickFromList'));
     if (!info.name || !info.sbd || !info.lop || !info.truong) return feedback($('#sFb'), 'bad', ui('fillAll'));
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
-    if (mode === 'test') { const k = await MDT.kiem(info.free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
+    if (mode === 'test' && !laOT(topic)) { const k = await MDT.kiem(info.free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
     closeModal('startBox'); startExam(mode, $('#sTopic').value, info, laOT($('#sTopic').value) ? otCfg() : undefined);
   };
 }
