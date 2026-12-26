@@ -1,5 +1,5 @@
 // Service worker – cho phép cài đặt và mở app khi mạng yếu (ưu tiên mạng, dự phòng bộ nhớ đệm)
-const C = 'pdla-v2-20261226z4';
+const C = 'pdla-v2-20261226z5';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pdla-v2-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
