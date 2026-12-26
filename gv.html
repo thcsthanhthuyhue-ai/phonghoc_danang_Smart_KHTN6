@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi"><!-- Trang này chép từ index.html, chỉ khác phần đầu. Sửa index.html thì sửa cả đây. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chấm thẻ KHTN">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-quet-192.png">
+<script>/* chuyển từ Zalo sang Chrome: trả lại phần #… của đường link */(function(){var u=new URL(location.href),h=u.searchParams.get('_h');if(h){u.searchParams.delete('_h');u.hash=h;history.replaceState(null,'',u.href);}})();</script>
+<script>/* trang riêng của giáo viên: luôn mang ?app=gv */if(!/[?&]app=gv\b/.test(location.search)){var u=new URL(location.href);u.searchParams.set('app','gv');history.replaceState(null,'',u.href);}</script>
+<title>Phòng học đa năng, thông minh KHTN 6</title>
+<link rel="stylesheet" href="css/app.css?v=20261226zc">
+</head>
+<body>
+<header class="app">
+  <div class="brand"><div class="logo">KHTN<br>6</div><div class="ten"><h1 id="hdTitle">PHÒNG HỌC ĐA NĂNG KHOA HỌC TỰ NHIÊN 6</h1><p id="hdSub"></p></div></div>
+  <div class="tools">
+    <button id="btnHome">🏠</button><button id="btnPractice">📝</button><button id="btnTest">🧪</button>
+    <button id="btnHelp">❓</button><button id="btnAdmin">🔐</button><button id="hdVisits">👁 …</button><button id="btnMute">🔊</button>
+    <select id="hdLang" class="langsel" aria-label="Ngôn ngữ / Language / Langue"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select>
+  </div>
+</header>
+<main id="home"></main>
+<section id="labView" hidden=""><div class="labbar"><button id="labBack">◀ 🏠</button><h2 id="labTitle"></h2></div><iframe id="labFrame" title="Phòng thí nghiệm ảo"></iframe></section>
+<footer class="credit">
+  <b>Phòng học đa năng KHTN 6</b><br>
+  © 2026 Nhóm tác giả: <b>Nguyễn Văn Cần (THCS Thanh Thủy), Phạm Văn Giáp (THCS Phú Hồ), Trần Thị Diễm Thùy (THCS Kim Trà)</b><br>
+  <span class="cr"> Cộng tác viên: NGƯT. ThS. Lê Thanh Sơn (Vật lí), NGƯT. ThS. Nguyễn Thị Ánh Hà (Vật lí), Trương Khôi Nguyên, Hồ Đức Thắng, ThS. Huỳnh Thị Thanh Hương (Sinh học), Cử nhân Nguyễn Thịnh (Sinh học), ThS. Phan Văn Công (Hoá học), Phùng Hữu Kim Quân (Tin học), ThS. Lê Văn Quý (Sinh học), Trần Duy Chung (Tin học) </span><br>
+  <span class="cr"> Cộng tác viên ngôn ngữ: ThS. Dương Thị Thu Hằng (Tiếng Anh), ThS. Nguyễn Văn Cần (Tiếng Pháp)</span><br>
+  Trường THCS Thanh Thủy – Thành phố Huế
+</footer>
+<div id="bootMsg" style="text-align:center;padding:40px;color:#6a1070;font-weight:700">⏳ Đang tải phòng học ảo…</div>
+
+<!-- Nạp phần mềm: thư viện → cấu hình → các chương (theo js/danh-sach-chuong.js) → giao diện -->
+<script src="js/cau-hinh.js"></script>
+<script src="js/giam-khao.js?v=20261226zc"></script><!-- tài khoản demo cho giám khảo -->
+<script src="js/danh-sach-chuong.js"></script>
+<script>
+(function () {
+  var V = '?v=20261226zc'; // đổi số này khi cập nhật để máy học sinh tải bản mới
+  var core = ['js/thu-vien.js', 'js/hinh-ve.js', 'js/tim-kiem.js', 'js/huong-dan.js', 'js/tro-choi.js'];
+  var chap = (window.DS_CHUONG || []).map(function (d) { return d + '/du-lieu.js'; }).concat(['js/boi-canh.js']); // bối cảnh thực tiễn cho câu đúng sai, trả lời ngắn
+  var app = ['js/de-giao-vien.js', 'js/lop-tuong-tac.js', 'js/ma-chuyen.js', 'js/quet-qr.js', 'js/phieu-to.js', 'js/phieu-mo-rong.js', 'js/ma-du-thi.js', 'js/thanh-pho.js', 'js/ung-dung.js', 'js/cai-dat.js'];
+  var list = core.concat(chap, app), i = 0;
+  function next() {
+    if (i >= list.length) {
+      var go = function () { var m = document.getElementById('bootMsg'); if (m) m.remove(); window.khoiDong(); if (window.GK && GK.on) GK.batDau(); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+      return;
+    }
+    var src = list[i++], el = document.createElement('script');
+    el.src = src + V; el.onload = next;
+    el.onerror = function () { var m = document.getElementById('bootMsg'); if (m) m.innerHTML += '<br>⚠️ Không tải được file <code>' + src + '</code>'; next(); };
+    document.body.appendChild(el);
+  }
+  next();
+})();
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ Trường THCS Thanh Thủy – Thành phố Huế
 
 ## Đường dẫn
 - Học sinh: `https://<tên>.github.io/<kho>/`
-- App giáo viên (cài lên điện thoại): `https://<tên>.github.io/<kho>/index.html?app=gv` → Chrome: ⋮ → *Cài đặt ứng dụng*; iPhone (Safari): Chia sẻ → *Thêm vào MH chính*.
+- App giáo viên (cài lên điện thoại): `https://<tên>.github.io/<kho>/gv.html` → Chrome: ⋮ → *Cài đặt ứng dụng*; iPhone (Safari): Chia sẻ → *Thêm vào MH chính*.
 
 ## Luật bảo mật Firestore
 Nội dung file `firestore.rules` → Firebase → Firestore Database → Rules → dán → Publish.
