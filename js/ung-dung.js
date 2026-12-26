@@ -12,7 +12,7 @@ async function cityStart(mode, topic) {
     <div id="zWho" hidden><div class="ac"><label class="lblb">${ui('name')}<input id="sName" autocomplete="off" placeholder="Gõ họ và tên đệm, ví dụ: Nguyễn Văn"></label><div class="sugg" id="sSugg"></div></div>
       <div class="form-grid"><label>${ui('sbd')}<input id="sSbd" autocomplete="off"></label><label>${ui('lop')}<input id="sLop" autocomplete="off"></label></div><div class="form-grid one" id="zTrL" hidden><label>${ui('truong')}<input id="sTruong" autocomplete="off"></label></div><p class="note" id="sNote"></p></div>
     <div id="zExam" hidden><h3 class="zh">📚 Chọn đề</h3><input class="inp zq" type="search" id="zQ" autocomplete="off" placeholder="🔎 Tìm đề: gõ vài chữ của tên đề, môn, lớp, giáo viên…"><div class="row zf" id="zFil"></div><div id="zList" class="zlist"></div></div>
-    ${mode === 'test' && !laOT(topic) ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3><div id="zRules">${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}</div><p class="dnd">${ui('dndHow')} <button class="btn ghost sm" id="zLock">📘 Cách khoá máy khi làm bài</button></p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
+    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3><div id="zRules">${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}</div><p class="dnd">${ui('dndHow')} <button class="btn ghost sm" id="zLock">📘 Cách khoá máy khi làm bài</button></p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
     <div class="fb" id="sFb"></div>`;
   modal('startBox', (mode === 'test' ? '🧪 ' + ui('test') : '📝 ' + ui('practice')), body, `<button class="btn ghost" onclick="closeModal('startBox')">${ui('cancel')}</button><button class="btn main" id="sGo">${ui('start')} ▶</button>`, true);
   $('#sLang').value = LANG; $('#sLang').onchange = e => setLang(e.target.value);
@@ -75,7 +75,6 @@ async function cityStart(mode, topic) {
     if (!info.name || !info.sbd || !info.lop || !info.truong) return feedback($('#sFb'), 'bad', ui('fillAll'));
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
     if (!pick) return feedback($('#sFb'), 'bad', 'Em hãy chọn một đề.');
-    if (mode === 'test' && !laOT(topic)) { const k = await MDT.kiem(free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
     let cfg = laOT(pick) ? otCfg() : null;
     if (/^EX_/.test(pick)) {
       const e = exams.find(x => 'EX_' + x._id === pick) || preset; feedback($('#sFb'), 'info', '⏳ Đang tải đề…');
@@ -422,7 +421,7 @@ async function openStart(mode, topic) {
     <div class="form-grid"><label>${ui('sbd')}<input id="sSbd" autocomplete="off"></label><label>${ui('lop')}<input id="sLop" autocomplete="off"></label></div>
     <div class="form-grid one"><label>${ui('truong')}<input id="sTruong" autocomplete="off"></label></div>
     <p class="note" id="sNote"></p>
-    ${mode === 'test' && !laOT(topic) ? MDT.oNhap() : ''}    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3>${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}<p class="dnd">${ui('dndHow')}</p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
+    ${mode === 'test' ? `<div class="rules"><h3>📜 ${ui('rulesTitle')}</h3>${ui('rules', { g: SET.graceSec, m: SET.testMinutes })}<p class="dnd">${ui('dndHow')}</p><label class="chk strong"><input type="checkbox" id="sAgree"> ${ui('dndCheck')}</label></div>` : ''}
     <div class="fb" id="sFb"></div>`;
   modal('startBox', (mode === 'test' ? '🧪 ' + ui('test') : '📝 ' + ui('practice')), body, `<button class="btn ghost" onclick="closeModal('startBox')">${ui('cancel')}</button><button class="btn main" id="sGo">${ui('start')} ▶</button>`, true);
   $('#sLang').value = LANG; $('#sLang').onchange = e => { setLang(e.target.value); const keep = { t: $('#sTopic').value, n: $('#sName').value, f: $('#sFree').checked }; openStart(mode, keep.t).then(() => { $('#sName').value = keep.n; $('#sFree').checked = keep.f; applyFree(); }); };
@@ -449,7 +448,6 @@ async function openStart(mode, topic) {
     if (!info.free && !chosen) return feedback($('#sFb'), 'bad', ui('pickFromList'));
     if (!info.name || !info.sbd || !info.lop || !info.truong) return feedback($('#sFb'), 'bad', ui('fillAll'));
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
-    if (mode === 'test' && !laOT(topic)) { const k = await MDT.kiem(info.free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
     closeModal('startBox'); startExam(mode, $('#sTopic').value, info, laOT($('#sTopic').value) ? otCfg() : undefined);
   };
 }
@@ -549,7 +547,7 @@ function showQ0() {
     if (laCamUng()) { inp.readOnly = true; inp.setAttribute('readonly', ''); } else if (!lockAns) setTimeout(() => inp.focus({ preventScroll: true }), 80);
     if (!lockAns) ganBanPhimAo(inp, fix);
   }
-  foot();
+  foot(); vuaKhung();
 }
 const dispAns = a => String(a).replace(',', TEX_DEC);
 /* ===== LUYỆN TẬP BỔ SUNG: Ghép đôi (mt) và Điền từ (fl) – không tính vào thang điểm 7 ===== */
@@ -688,15 +686,29 @@ function ganBanPhimAo(inp, fix) {
     b.addEventListener('pointerdown', press);
   });
 }
+/* Điện thoại: thu dần câu hỏi cho vừa một màn hình, chữ không nhỏ hơn khoảng 13px; câu quá dài thì vẫn cuộn được */
+const laDienThoai = () => matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)').matches;
+let KHUNG = { k: -1, z: 1 };
+function vuaKhung() {
+  const b = $('#exBody'), q = b && b.querySelector('.qq'); if (!EX || !q) return;
+  if (KHUNG.k !== EX.pos) b.scrollTop = 0;
+  if (!laDienThoai()) { KHUNG = { k: EX.pos, z: 1 }; q.style.zoom = ''; return; }
+  if (EX.checked[EX.pos] && KHUNG.k === EX.pos) { q.style.zoom = KHUNG.z; return; } // đã hiện lời giải: giữ cỡ chữ của câu, phần lời giải cuộn xuống xem
+  const t = q.querySelector('.qt'), min = Math.min(1, 13 / (parseFloat(getComputedStyle(t || q).fontSize) || 16)); let z = 1; q.style.zoom = 1;
+  while (b.scrollHeight > b.clientHeight + 1 && z > min) { z = Math.max(min, z - 0.04); q.style.zoom = z; }
+  KHUNG = { k: EX.pos, z };
+}
+window.addEventListener('resize', () => { if (EX && $('#exBody')) vuaKhung(); });
 function foot() {
   const k = EX.pos, last = k === EX.items.length - 1, done = qDone(k), x = EX.items[k];
   const need = { mc: ui('needMC'), tf: ui('needTF'), sa: ui('needSA'), mt: ui('needMT'), fl: ui('needFL'), ms: ui('needMS'), od: ui('needOD'), cl: ui('needCL'), hs: ui('needHS'), ds: ui('needDS') }[x.p];
   if (EX.mode === 'test') {
-    $('#exFoot').innerHTML = `<span class="note grow">${done ? '' : need}</span><button class="btn main bigbtn" id="fNext" ${done ? '' : 'disabled'}>${last ? ui('submit') : ui('next')}</button>`;
+    $('#exFoot').innerHTML = `<span class="note grow">${done ? '' : need}</span><button class="btn ghost" id="fPrev" ${k ? '' : 'disabled'}>${ui('prev')}</button><button class="btn main bigbtn" id="fNext">${last ? ui('submit') : ui('nextP')}</button>`;
+    const sang = n => { EX.pos += n; saveProg(); const b = $('#exBody'); b.classList.add('swap'); $$('#exFoot button').forEach(x => x.disabled = true); setTimeout(() => { if (!EX) return; showQ(); b.classList.remove('swap'); }, 150); };
+    $('#fPrev').onclick = () => sang(-1);
     $('#fNext').onclick = async () => {
-      if (!qDone(k)) return;
-      if (last) { if (await confirmBox(ui('submit'), ui('confirmSubmit'), ui('submit'))) submitExam(''); return; }
-      EX.pos++; saveProg(); const b = $('#exBody'); b.classList.add('swap'); setTimeout(() => { showQ(); b.classList.remove('swap'); }, 150);
+      if (last) { const thieu = EX.items.filter((_, j) => !qDone(j)).length; if (await confirmBox(ui('submit'), thieu ? ui('unanswered', { n: thieu }) : ui('confirmSubmit'), ui('submit'))) submitExam(''); return; }
+      sang(1);
     };
   } else {
     const chk = EX.checked[k];
@@ -947,13 +959,13 @@ function openHelp() {
   const H = {
     vi: `<h3>1. Phòng thí nghiệm ảo</h3><ul><li>Ở <b>Trang chủ</b> chọn một bài → <b>Vào phòng thí nghiệm</b>. Dùng các thẻ trong phòng thí nghiệm để làm thí nghiệm (kéo thả bằng chuột hoặc ngón tay).</li></ul>
 <h3>2. Luyện tập (tự học)</h3><ul><li>Bấm <b>📝 Luyện tập</b>, chọn chủ đề và ngôn ngữ, tìm tên của em (gõ vài chữ trong họ tên rồi chọn) hoặc chọn <b>Thí sinh tự do</b>.</li><li>Trả lời từng câu, bấm <b>✔ Kiểm tra đáp án</b> để xem đúng/sai và <b>lời giải chi tiết</b>. Được quay lại câu trước. Không có chống gian lận.</li></ul>
-<h3>3. Kiểm tra</h3><ul><li>Bấm <b>🧪 Kiểm tra</b>, nhập thông tin, đọc quy chế, <b>bật chế độ Không làm phiền</b> rồi xác nhận.</li><li>Mỗi lần một câu, phải trả lời mới sang câu tiếp, không quay lại. Phần III nhập tối đa 4 kí tự; câu chọn nhận định ghi số thứ tự tăng dần, viết liền (ví dụ 135).</li><li>Thu nhỏ, mở cửa sổ khác, tắt máy hoặc <b>nghe</b> cuộc gọi → cảnh báo đếm ngược; quá thời gian cho phép sẽ <b>tự thu bài</b>. Có cuộc gọi, tin nhắn mà em bấm <b>Cắt / Thoát</b> và ở lại bài thì làm tiếp bình thường. Hết giờ cũng tự thu bài.</li><li>Đáp án, lời giải chỉ hiện nếu giáo viên cho phép.</li></ul>
+<h3>3. Kiểm tra</h3><ul><li>Bấm <b>🧪 Kiểm tra</b>, nhập thông tin, đọc quy chế, <b>bật chế độ Không làm phiền</b> rồi xác nhận.</li><li>Mỗi lần một câu; bấm <b>Câu trước</b>, <b>Câu sau</b> để làm lại hoặc sửa câu trước khi nộp. Phần III nhập tối đa 4 kí tự; câu chọn nhận định ghi số thứ tự tăng dần, viết liền (ví dụ 135).</li><li>Thu nhỏ, mở cửa sổ khác, tắt máy hoặc <b>nghe</b> cuộc gọi → cảnh báo đếm ngược; quá thời gian cho phép sẽ <b>tự thu bài</b>. Có cuộc gọi, tin nhắn mà em bấm <b>Cắt / Thoát</b> và ở lại bài thì làm tiếp bình thường. Hết giờ cũng tự thu bài.</li><li>Đáp án, lời giải chỉ hiện nếu giáo viên cho phép.</li></ul>
 <h3>4. Ngôn ngữ · Âm thanh · Lượt truy cập</h3><ul><li>Chọn Tiếng Việt / English / Français ở góc trên. Nút 🔊 bật/tắt tiếng "ping – pong". Nút 👁 xem số lượt truy cập.</li></ul>
 <h3>5. Giáo viên – 🔐 Quản trị</h3><ul><li>Xem, lọc, sắp xếp, kết xuất Excel kết quả; tải danh sách học sinh; cài đặt thời gian, thời gian cho phép rời màn hình, cho xem đáp án; chọn nơi lưu trữ (máy này / Google Sheets / Firebase); xoá kết quả (cần mật khẩu cấp cao).</li></ul>
 <h3>6. Giáo viên – 📝 Chấm phiếu tô Huế Smart 7991</h3><details class="howto hd"><summary>📘 Bấm để xem từng bước</summary>${HD_PHIEU}</details>`,
     en: `<h3>1. Virtual labs</h3><ul><li>On the <b>Home</b> page choose a lesson → <b>Open the lab</b>. Use the tabs to run experiments (drag with mouse or finger). The labs are in Vietnamese.</li></ul>
 <h3>2. Practice (self-study)</h3><ul><li>Click <b>📝 Practice</b>, choose topic and language, search your name (type part of it and pick it) or tick <b>Independent candidate</b>.</li><li>Answer each question and press <b>✔ Check answer</b> to see whether it is right and a <b>detailed explanation</b>. You may go back. No anti-cheating.</li></ul>
-<h3>3. Test</h3><ul><li>Click <b>🧪 Test</b>, fill in your details, read the rules, <b>turn on Do Not Disturb</b> and confirm.</li><li>One question at a time; answer to continue; no going back. Part III: at most 4 characters; for statement questions write the numbers in increasing order (e.g. 135).</li><li>Leaving the screen starts a countdown; if you do not return in time the test is <b>submitted automatically</b>. It is also submitted when time is up.</li><li>Answers and explanations are shown only if the teacher allows it.</li></ul>
+<h3>3. Test</h3><ul><li>Click <b>🧪 Test</b>, fill in your details, read the rules, <b>turn on Do Not Disturb</b> and confirm.</li><li>One question at a time; use <b>Previous</b> and <b>Next</b> to review answers before submitting. Part III: at most 4 characters; for statement questions write the numbers in increasing order (e.g. 135).</li><li>Leaving the screen starts a countdown; if you do not return in time the test is <b>submitted automatically</b>. It is also submitted when time is up.</li><li>Answers and explanations are shown only if the teacher allows it.</li></ul>
 <h3>4. Language · Sound · Visits</h3><ul><li>Choose Tiếng Việt / English / Français at the top. 🔊 toggles the "ping-pong" sound. 👁 shows the number of visits.</li></ul>`,
     fr: `<h3>1. Laboratoires virtuels</h3><ul><li>Sur la page <b>Accueil</b>, choisis une leçon → <b>Ouvrir le labo</b>. Utilise les onglets pour faire les expériences (glisser à la souris ou au doigt). Les labos sont en vietnamien.</li></ul>
 <h3>2. Entraînement</h3><ul><li>Clique <b>📝 Entraînement</b>, choisis le thème et la langue, cherche ton nom (tape une partie puis choisis-le) ou coche <b>Candidat libre</b>.</li><li>Réponds puis appuie sur <b>✔ Vérifier</b> pour voir la correction et une <b>explication détaillée</b>. Retour possible. Pas d'anti-triche.</li></ul>
@@ -1008,6 +1020,28 @@ async function superOK(what, failMsg) {
 }
 const requireSuper = what => superOK(what + '<br>Thao tác này làm thay đổi cấu hình hoặc dữ liệu của phần mềm.');
 const MODE_VI = { test: 'Kiểm tra', practice: 'Luyện tập', card: 'Chấm thẻ, phiếu tô 7991' }, LANG_VI = { vi: 'Tiếng Việt', en: 'English', fr: 'Français' };
+/* ===== SẮP XẾP KẾT QUẢ: bấm tên cột để xếp theo cột đó, bấm lần nữa để đảo chiều. Kiểu xếp ghi dạng 'cot:<trường>:<1|-1>' ===== */
+const SX_GIAM = ['score', 'score10', 'enPts', 'warns']; // các cột số: lần bấm đầu xếp cao → thấp
+function sxSo(kieu) {
+  const [, k, d] = String(kieu).split(':'), ten = n => { const p = String(n || '').trim().split(/\s+/); return p[p.length - 1] + ' ' + p.join(' '); };
+  const so = SX_GIAM.includes(k) || k === 'dur', gt = r => so ? +r[k] || 0 : k === 'name' ? ten(r.name) : k === 'mode' ? MODE_VI[r.mode] || '' : k === 'lang' ? LANG_VI[r.lang] || '' : String(r[k] == null ? '' : r[k]);
+  const cmp = (x, y) => so ? x - y : x.localeCompare(y, 'vi', { numeric: true });
+  return (x, y) => cmp(gt(x), gt(y)) * d || cmp0(ten(x.name), ten(y.name));
+  function cmp0(a, b) { return a.localeCompare(b, 'vi', { numeric: true }); }
+}
+/* cot: trường dữ liệu ứng với từng cột của bảng (null = cột không sắp xếp); o: nơi giữ kiểu xếp (o.sort); chon: ô chọn kiểu xếp có sẵn */
+function sxGan(bang, cot, o, chon, ve) {
+  const TG = { stt: ['timeDesc', 'timeAsc'], submitAt: ['timeDesc', 'timeAsc'] }, sel = $(chon);
+  $$(bang + ' thead th').forEach((th, i) => {
+    const k = cot[i]; if (!k) return; const ten = th.textContent, C = TG[k] || (SX_GIAM.includes(k) ? [`cot:${k}:-1`, `cot:${k}:1`] : [`cot:${k}:1`, `cot:${k}:-1`]), at = C.indexOf(o.sort);
+    const len = k === 'submitAt' ? at === 1 : k === 'stt' ? at === 0 : /:1$/.test(o.sort);
+    th.classList.add('sx'); th.tabIndex = 0; th.title = 'Bấm để sắp xếp theo ' + ten + '; bấm lần nữa để đảo chiều';
+    if (at >= 0) { th.insertAdjacentHTML('beforeend', `<i>${len ? '▲' : '▼'}</i>`); th.setAttribute('aria-sort', len ? 'ascending' : 'descending'); }
+    if (at >= 0 && !TG[k] && sel) { let op = sel.querySelector('[data-cot]'); if (!op) { op = document.createElement('option'); op.dataset.cot = '1'; sel.appendChild(op); } op.value = o.sort; op.textContent = `Theo cột ${ten} ${len ? '▲' : '▼'}`; }
+    th.onclick = () => { o.sort = C[at === 0 ? 1 : 0]; ve(); }; th.onkeydown = e => { if (e.key === 'Enter') th.onclick(); };
+  });
+  if (sel) { sel.value = o.sort; const op = sel.querySelector('[data-cot]'); if (op && !op.selected) op.remove(); }
+}
 function filtered() {
   let a = store.get(LS_RES, []);
   a = a.filter(r => (ADM.topic === 'ALL' || r.topic === ADM.topic) && (ADM.mode === 'ALL' || r.mode === ADM.mode) && (ADM.lop === 'ALL' || r.lop === ADM.lop) && (ADM.truong === 'ALL' || r.truong === ADM.truong) && khopBoLoc(r, ADM.f));
@@ -1019,7 +1053,7 @@ function filtered() {
     lop: (x, y) => cmp(x.lop, y.lop) || cmp(ln(x.name), ln(y.name)), truong: (x, y) => cmp(x.truong, y.truong) || cmp(x.lop, y.lop) || cmp(ln(x.name), ln(y.name)),
     topic: (x, y) => cmp(x.topic, y.topic) || y.score - x.score, name: (x, y) => cmp(ln(x.name), ln(y.name))
   };
-  return a.slice().sort(by[ADM.sort]);
+  return a.slice().sort(by[ADM.sort] || sxSo(ADM.sort));
 }
 function renderAdmin(tab) {
   const all = store.get(LS_RES, []), roster = store.get(LS_ROSTER, []), bk = BK();
@@ -1088,6 +1122,7 @@ function renderAdmin(tab) {
     $('#aTbl').innerHTML = `<thead><tr><th><input type="checkbox" id="aAll"></th><th>STT</th><th>Họ và tên</th><th>SBD</th><th>Lớp</th><th>Trường</th><th>Chủ đề</th><th>Chế độ</th><th>Ngôn ngữ</th><th>Điểm /7</th><th>Thang 10</th><th>Thời gian làm</th><th>Thời điểm nộp</th><th>Cảnh báo</th><th>Ghi chú</th><th>Xem</th></tr></thead><tbody>` +
       a.map((r, i) => `<tr><td><input type="checkbox" data-id="${r.id}" ${ADM.sel.has(r.id) ? 'checked' : ''}></td><td>${i + 1}</td><td class="l">${esc(r.name)}</td><td>${esc(r.sbd)}</td><td>${esc(r.lop)}</td><td>${esc(r.truong)}</td><td>${esc(r.topicName)}</td><td>${MODE_VI[r.mode] || ''}</td><td>${LANG_VI[r.lang] || ''}</td><td><b>${r.mode === 'card' ? vnDiem(r.score) + '/' + vnDiem(r.max) + ' đ' : vn2(r.score)}</b></td><td><b>${vn1(r.score10)}</b></td><td>${fmtDur(r.dur)}</td><td>${fmtStamp(r.submitAt)}</td><td>${r.warns || 0}</td><td>${r.khongTinh ? '<b class="rv-no">' + MDT.NHAN + '</b> ' : ''}${r.auto === 'away' ? '<b class="rv-no">Tự thu bài (rời màn hình)</b>' : r.auto === 'time' ? 'Hết giờ' : ''}</td><td><button class="btn ghost sm" data-v="${r.id}">👁</button></td></tr>`).join('') + '</tbody>';
     $$('#aTbl tbody input').forEach(c => c.onchange = () => c.checked ? ADM.sel.add(c.dataset.id) : ADM.sel.delete(c.dataset.id));
+    sxGan('#aTbl', [null, 'stt', 'name', 'sbd', 'lop', 'truong', 'topicName', 'mode', 'lang', 'score', 'score10', 'dur', 'submitAt', 'warns'], ADM, '#aSort', draw);
     $('#aAll').onchange = e => { a.forEach(r => e.target.checked ? ADM.sel.add(r.id) : ADM.sel.delete(r.id)); draw(); };
     $$('#aTbl [data-v]').forEach(b => b.onclick = () => { const r = all.find(x => x.id === b.dataset.v) || store.get(LS_RES, []).find(x => x.id === b.dataset.v); if (r.mode === 'card') return xemBaiThe(r);
       modal('rvBox', '👁 ' + esc(r.name) + ' – ' + vn2(r.score) + '/7', reviewHTML(r, 'vi'), `<button class="btn main" onclick="closeModal('rvBox')">Đóng</button>`); });

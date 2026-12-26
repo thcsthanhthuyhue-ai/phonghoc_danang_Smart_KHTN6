@@ -254,7 +254,7 @@
     modal('gkBox', '🧑‍⚖️ Tài khoản demo dành cho giám khảo', `<p>Chọn vai để vào thử. Có thể đổi vai bất cứ lúc nào ở <b>thanh vàng phía trên</b>.</p>
       <div class="gkv">${Object.keys(VAI).map(k => `<button type="button" data-gk="${k}"><b>${VAI[k].i} ${VAI[k].ten}</b><small>${VAI[k].mo}</small></button>`).join('')}</div>
       <ul class="tight"><li>Khi phần mềm hỏi mật khẩu để xác nhận (đăng đề, xoá, duyệt tài khoản…), nhập: <b class="mono">${MK}</b></li>
-      <li><b>Vai học sinh:</b> chọn trường <b>THCS Demo A</b>, gõ <b>Trần</b> hoặc <b>Nguyễn</b> rồi chọn tên trong danh sách. Lớp 6/2 có mã làm bài <b class="mono">DEMO26</b>; lớp 6/1 không cần mã.</li>
+      <li><b>Vai học sinh:</b> chọn trường <b>THCS Demo A</b>, gõ <b>Trần</b> hoặc <b>Nguyễn</b> rồi chọn tên trong danh sách.</li>
       <li><b>Chấm bằng thẻ:</b> vào vai giáo viên → 🪪 Lớp học tương tác. Đã có sẵn một phiên chấm xong và một phiên chưa quét. Hãy bấm 📷 Quét ngay trên máy có camera; điện thoại và máy tính trong bản demo không tự chuyển kết quả cho nhau.</li>
       <li>Trường, giáo viên, học sinh và điểm ở đây đều là <b>dữ liệu giả lập</b>. Mọi thay đổi chỉ nằm trong thẻ trình duyệt này và mất khi đóng thẻ.</li></ul>`, `<button class="btn main" onclick="closeModal('gkBox')">Đóng</button>`);
     document.querySelectorAll('#gkBox [data-gk]').forEach(b => b.onclick = () => doiVai(b.dataset.gk));

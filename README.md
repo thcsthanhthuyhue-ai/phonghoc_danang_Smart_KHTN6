@@ -94,6 +94,8 @@ Nháy đúp `index.html` là chạy (không cần mạng, trừ chế độ thà
 
 ## Mã làm bài theo lớp – chống thi hộ
 
+> Từ 26/12/2026 học sinh **không phải nhập mã** khi vào bài Kiểm tra, mọi bài đều tính điểm. Phần dưới mô tả cách dùng trước đó.
+
 1. 🔐 Quản trị → **Danh sách HS** → **🔑 Mã làm bài theo lớp** (chế độ thành phố: thẻ danh sách học sinh của trường → 🔑 Mã làm bài theo lớp).
 2. Tích chọn lớp → **Tạo mã**: **mỗi lớp một mã** 6 kí tự → **tải Excel** hoặc **in phiếu** ngay (phần mềm chỉ lưu dạng mã hoá SHA-256, không xem lại được mã gốc).
 3. Thông báo mã cho cả lớp ngay trước giờ kiểm tra. Khi vào bài **Kiểm tra**:
