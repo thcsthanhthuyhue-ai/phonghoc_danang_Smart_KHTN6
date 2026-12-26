@@ -806,17 +806,19 @@ async function computeRank(rec) {
   const { rows, server } = await boardRows(rec.topic, rec.mode);
   const best = {}; // mỗi học sinh tính bài tốt nhất
   rows.forEach(r => { const b = best[r.key]; if (!b || r.score > b.score || (r.score === b.score && r.dur < b.dur)) best[r.key] = r; });
-  best[rec.key] = { key: rec.key, score: rec.score, dur: rec.dur, lop: rec.lop, truong: rec.truong };
-  const list = Object.values(best), better = r => r.score > rec.score || (r.score === rec.score && r.dur < rec.dur);
+  const nay = { key: rec.key, score: rec.score, dur: rec.dur, lop: rec.lop, truong: rec.truong }, ot = laOT(rec.topic);
+  /* đề cương làm nhiều lần: xếp hạng theo lần tốt nhất của em */
+  if (!ot || !best[rec.key] || nay.score > best[rec.key].score || (nay.score === best[rec.key].score && nay.dur < best[rec.key].dur)) best[rec.key] = nay; const em = best[rec.key];
+  const list = Object.values(best), better = r => r.score > em.score || (r.score === em.score && r.dur < em.dur);
   const rank = arr => ({ pos: 1 + arr.filter(r => r.key !== rec.key && better(r)).length, of: arr.length });
   const sch = list.filter(r => norm(r.truong) === norm(rec.truong)), cls = sch.filter(r => norm(r.lop) === norm(rec.lop));
-  return { all: rank(list), sch: rank(sch), cls: rank(cls), server };
+  return { all: rank(list), sch: rank(sch), cls: rank(cls), server, bang: ot ? otBangHang(cls, rec, em) : '' };
 }
 function showResult(rec, g, sent) {
   const canReview = rec.mode === 'practice' || (rec.show !== undefined ? rec.show : SET.showAnswers), ch = cheer(rec);
   let h = `<div class="pb">${rec.khongTinh ? `<div class="fb show bad">🔑 Bài làm <b>tự do</b> (không nhập mã làm bài của lớp): <b>KHÔNG được tính điểm</b>. Điểm dưới đây chỉ để em tự đánh giá.</div>` : ''}${rec.auto === 'away' ? `<div class="fb show bad">⛔ ${ui('autoSubmitted', { g: SET.graceSec })}</div>` : rec.auto === 'time' ? `<div class="fb show info">⏰ ${ui('timeUp')}</div>` : ''}
     ${ch.html}
-    <div class="scorebox"><div>${ui('scale10')}<b class="big10">${num1(g.score10)}</b>/ 10</div><div>${ui('total')}<b>${num2(g.score)}</b>/ ${num2(g.max).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>I<b>${num2(g.p1)}</b>/ ${num2(g.m1).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>II<b>${num2(g.p2)}</b>/ ${num2(g.m2).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>III<b>${num2(g.p3)}</b>/ ${num2(g.m3).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div></div>
+    <div class="scorebox">${laOT(rec.topic) ? '' : `<div>${ui('scale10')}<b class="big10">${num1(g.score10)}</b>/ 10</div>`}<div>${ui('total')}<b${laOT(rec.topic) ? ' class="big10"' : ''}>${num2(g.score)}</b>/ ${num2(g.max).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>I<b>${num2(g.p1)}</b>/ ${num2(g.m1).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>II<b>${num2(g.p2)}</b>/ ${num2(g.m2).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div><div>III<b>${num2(g.p3)}</b>/ ${num2(g.m3).replace(/([,.]\d*?)0+$/, '$1').replace(/[,.]$/, '')}</div></div>
     ${g.bn ? `<div class="fb show info">🧩 ${ui('extraRes', { k: g.bo, n: g.bn })}</div>` : ''}
     <div class="rankbox" id="rankBox"><b>🏅 ${ui('rankTitle')}</b><div class="rk"><span>⏳ ${ui('rankLoading')}</span></div></div>
     <p>👤 <b>${esc(rec.name)}</b> · ${esc(rec.sbd)} · ${esc(rec.lop)} · ${esc(rec.truong)}<br>⏱ ${ui('duration')}: <b>${fmtDurL(rec.dur)}</b> · 📤 ${ui('submittedAt')}: <b>${fmtStampL(rec.submitAt)}</b>${rec.warns ? ` · ⚠️ ${ui('warnings')}: <b>${rec.warns}</b>` : ''}
@@ -830,7 +832,7 @@ function showResult(rec, g, sent) {
   computeRank(rec).then(r => {
     const box = $('#rankBox'); if (!box) return;
     box.querySelector('.rk').innerHTML = `<span>🌐 ${ui('rankAll')}: <b>${r.all.pos}/${r.all.of}</b></span><span>🏫 ${ui('rankSch')}: <b>${r.sch.pos}/${r.sch.of}</b></span><span>👥 ${ui('rankCls')}: <b>${r.cls.pos}/${r.cls.of}</b></span>`
-      + `<small>${ui('rankNote', { m: rec.mode === 'test' ? ui('test') : ui('practice') })}${r.server ? '' : ' ' + ui('rankLocal')}</small>`;
+      + `<small>${ui('rankNote', { m: rec.mode === 'test' ? ui('test') : ui('practice') })}${r.server ? '' : ' ' + ui('rankLocal')}</small>` + r.bang;
   });
 }
 

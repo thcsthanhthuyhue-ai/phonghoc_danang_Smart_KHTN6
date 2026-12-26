@@ -459,26 +459,6 @@ d-H Trong quang hợp, cây lấy oxygen và thải carbon dioxide. ! Đó là h
 - Ngừng lại hoàn toàn khi sinh vật ngủ. ! Khi ngủ vẫn diễn ra.
 - Tạo ra năng lượng từ hư không. ! Năng lượng chỉ chuyển từ dạng này sang dạng khác.
 - Vi khuẩn không có trao đổi chất vì quá nhỏ. ! Vi khuẩn cũng trao đổi chất.
-@TL 0,5|Tính tốc độ
-? Tàu cao tốc rời ga A lúc 7 h 15 min, đến ga B lúc 8 h, quãng đường dài 60 km.<br>a) Viết công thức tính tốc độ, nêu đơn vị từng đại lượng.<br>b) Tính tốc độ của tàu theo km/h.
-= a) v = s : t; s là quãng đường (km hoặc m), t là thời gian (h hoặc s), v là tốc độ (km/h hoặc m/s).<br>b) t = 45 min = 0,75 h; v = 60 : 0,75 = 80 km/h.
-? Bạn Yến đi bộ 1,2 km từ nhà đến thư viện hết 20 min.<br>a) Viết công thức tính tốc độ.<br>b) Tính tốc độ của Yến theo km/h và m/s.
-= a) v = s : t.<br>b) t = 20 min = 1/3 h nên v = 1,2 × 3 = 3,6 km/h; s = 1 200 m, t = 1 200 s nên v = 1 m/s.
-@TL 0,5|Đồ thị quãng đường – thời gian, dự báo bão
-? Một xe đạp đi đều: sau 0, 1, 2, 3 giờ đi được 0, 12, 24, 36 km.<br>a) Vẽ đồ thị quãng đường – thời gian.<br>b) Tâm bão cách bờ 270 km, di chuyển thẳng vào bờ với tốc độ 18 km/h. Sau bao lâu bão vào bờ? Nêu hai việc cần làm.
-= a) Đồ thị là đoạn thẳng đi qua gốc toạ độ và các điểm (1; 12), (2; 24), (3; 36).<br>b) t = 270 : 18 = 15 h. Gọi tàu thuyền vào bờ; chằng chống nhà cửa, sơ tán người ở vùng trũng, dự trữ nước, lương thực.
-? Một ca nô chạy đều: sau 0, 1, 2, 3 giờ đi được 0, 30, 60, 90 km.<br>a) Vẽ đồ thị và cho biết sau 1,5 h ca nô đi được bao xa.<br>b) Vì sao cần dự báo tốc độ di chuyển của bão?
-= a) Đồ thị là đoạn thẳng qua gốc toạ độ; tại t = 1,5 h, s = 45 km.<br>b) Biết tốc độ và khoảng cách sẽ tính được thời gian bão đổ bộ, từ đó kịp sơ tán dân, neo đậu tàu thuyền, bảo vệ công trình.
-@TL 1,0|Tần số, độ to của âm
-? a) Tần số là gì? Đơn vị của tần số?<br>b) Vì sao gõ trống mạnh thì tiếng trống to hơn gõ nhẹ?
-= a) Tần số là số dao động trong một giây, đơn vị héc (hertz), kí hiệu Hz.<br>b) Gõ mạnh làm mặt trống dao động với biên độ lớn hơn nên âm to hơn; gõ nhẹ thì biên độ nhỏ, âm nhỏ.
-? Dây đàn thứ nhất thực hiện 880 dao động trong 2 s, dây thứ hai thực hiện 330 dao động trong 1 s.<br>a) Tính tần số của mỗi dây.<br>b) Muốn dây đàn phát ra âm to hơn thì phải làm gì? Vì sao?
-= a) Dây 1: 440 Hz; dây 2: 330 Hz.<br>b) Gảy mạnh hơn để dây dao động với biên độ lớn hơn; biên độ càng lớn âm càng to.
-@TL 1,0|Sự truyền âm, đồ thị âm
-? a) Giải thích vì sao ta nghe được tiếng loa phát thanh từ xa.<br>b) Trên màn hình dao động kí, một âm có độ lệch lớn nhất 2 ô và thực hiện 8 dao động trong 0,02 s. Xác định biên độ (theo ô) và tần số.
-= a) Màng loa dao động làm lớp không khí sát nó dao động (nén, dãn), lớp này làm lớp kế tiếp dao động, dao động lan truyền thành sóng âm đến tai.<br>b) Biên độ 2 ô; f = 8 : 0,02 = 400 Hz.
-? a) Vì sao trên Mặt Trăng các nhà du hành không thể nghe trực tiếp tiếng nói của nhau?<br>b) Một âm có mỗi dao động kéo dài 4 ms. Tính tần số của âm.
-= a) Mặt Trăng gần như không có không khí; âm không truyền được trong chân không vì không có các hạt để lan truyền dao động.<br>b) f = 1 : 0,004 = 250 Hz.
 `, {
   'Cấu tạo bảng tuần hoàn': [
     r => { const [t, o, ck, n, e] = r.chon([['sodium', 11, 3, 'IA', 1], ['aluminium', 13, 3, 'IIIA', 3], ['silicon', 14, 3, 'IVA', 4], ['phosphorus', 15, 3, 'VA', 5], ['sulfur', 16, 3, 'VIA', 6], ['chlorine', 17, 3, 'VIIA', 7], ['calcium', 20, 4, 'IIA', 2], ['nitrogen', 7, 2, 'VA', 5]]); return { q: `Trong bảng tuần hoàn, nguyên tố ${t} nằm ở ô số ${o}, chu kì ${ck}, nhóm ${n}. Nguyên tử ${t} có bao nhiêu electron ở lớp ngoài cùng?`, a: String(e), e: `Nguyên tố thuộc nhóm A thì số electron lớp ngoài cùng bằng số thứ tự nhóm: nhóm ${n} có ${e} electron.` }; },

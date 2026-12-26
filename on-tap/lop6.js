@@ -485,21 +485,6 @@ d-B Khí oxygen có màu nâu và mùi hắc. ! Oxygen không màu, không mùi,
 - Hệ rễ của cây gồm rễ, lá và hoa. ! Hệ rễ gồm các loại rễ.
 - Thứ tự từ nhỏ đến lớn là: mô, tế bào, cơ quan, cơ thể, hệ cơ quan. ! Tế bào, mô, cơ quan, hệ cơ quan, cơ thể.
 - Não là một hệ cơ quan. ! Não là cơ quan thuộc hệ thần kinh.
-@TL 1,0|Chức năng, hình dạng, kích thước của tế bào
-? a) Vì sao nói tế bào là "đơn vị cơ bản của sự sống"?<br>b) Kể tên hai loại tế bào ở người và cho biết hình dạng của chúng.
-= a) Mọi cơ thể sống đều cấu tạo từ tế bào; tế bào thực hiện các quá trình sống: trao đổi chất, chuyển hoá năng lượng, sinh trưởng, phân chia, cảm ứng.<br>b) Tế bào hồng cầu hình đĩa lõm hai mặt; tế bào thần kinh hình sao có nhánh dài.
-? a) Nêu ba quá trình sống mà tế bào thực hiện.<br>b) Trong các tế bào: trứng gà (lòng đỏ), vi khuẩn, tế bào biểu bì lá, tế bào nào thấy được bằng mắt thường, tế bào nào cần kính hiển vi?
-= a) Ví dụ: trao đổi chất, lớn lên, phân chia (sinh sản), cảm ứng.<br>b) Trứng gà thấy bằng mắt thường; vi khuẩn, tế bào biểu bì lá cần kính hiển vi.
-@TL 1,0|Quan hệ giữa các cấp độ tổ chức
-? Cho dãy: tế bào cơ tim → mô cơ tim → tim → hệ tuần hoàn → cơ thể người.<br>a) Gọi tên cấp độ tổ chức của mỗi thành phần.<br>b) Nêu mối quan hệ giữa mô, cơ quan, hệ cơ quan.
-= a) Tế bào, mô, cơ quan, hệ cơ quan, cơ thể.<br>b) Nhiều mô cùng thực hiện một hoạt động sống tạo thành cơ quan; nhiều cơ quan phối hợp thực hiện một chức năng tạo thành hệ cơ quan.
-? a) Mô là gì? Lấy một ví dụ ở thực vật.<br>b) Hệ tiêu hoá gồm những cơ quan nào? Nếu dạ dày bị đau thì ảnh hưởng gì đến cơ thể?
-= a) Mô là tập hợp các tế bào giống nhau cùng thực hiện một chức năng, ví dụ mô biểu bì lá.<br>b) Miệng, thực quản, dạ dày, gan, ruột non, ruột già…; tiêu hoá kém, cơ thể thiếu chất dinh dưỡng, mệt mỏi vì các cơ quan, hệ cơ quan phối hợp với nhau.
-@TL 1,0|Năm giới sinh vật, khoá lưỡng phân
-? Cho bốn sinh vật: chim bồ câu, cây bưởi, nấm mộc nhĩ, ếch đồng.<br>a) Mỗi sinh vật thuộc giới nào?<br>b) Lấy một ví dụ sinh vật thuộc giới Nguyên sinh.<br>c) Xây dựng khoá lưỡng phân để phân loại bốn sinh vật trên.
-= a) Bồ câu, ếch: Động vật; bưởi: Thực vật; mộc nhĩ: Nấm.<br>b) Trùng roi, trùng giày, tảo lục đơn bào…<br>c) 1a. Di chuyển được → 2; 1b. Không di chuyển được → 3. 2a. Có lông vũ, biết bay → bồ câu; 2b. Da trần, ẩm → ếch. 3a. Có lá xanh → bưởi; 3b. Không có lá xanh → mộc nhĩ.
-? Cho bốn sinh vật: con bướm, cây dương xỉ, con cá vàng, cây hoa cúc.<br>a) Mỗi sinh vật thuộc giới nào?<br>b) Lấy một ví dụ sinh vật thuộc giới Khởi sinh.<br>c) Xây dựng khoá lưỡng phân để phân loại bốn sinh vật.
-= a) Bướm, cá vàng: Động vật; dương xỉ, hoa cúc: Thực vật.<br>b) Vi khuẩn lam, vi khuẩn E. coli…<br>c) 1a. Có khả năng quang hợp → 2; 1b. Không quang hợp → 3. 2a. Có hoa → cây hoa cúc; 2b. Không có hoa → dương xỉ. 3a. Có cánh → bướm; 3b. Có vây → cá vàng.
 `, {
   'Trọng lượng và khối lượng': [
     r => { const [t, m] = r.chon([['Một bao xi măng', 50], ['Một bạn học sinh', 38], ['Một bình nước lớn', 19], ['Một thùng sơn', 18], ['Một xe đạp', 14], ['Một chiếc tủ', 65], ['Một con dê', 42]]); return { q: `${t} có khối lượng ${m} kg. Trọng lượng của vật này khoảng bao nhiêu niutơn (N)?`, a: String(m * 10), e: `Vật 1 kg có trọng lượng gần bằng 10 N nên P = 10 × ${m} = ${m * 10} N.` }; },

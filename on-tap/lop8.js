@@ -485,23 +485,6 @@ d-H Khi sứ bị ướt nước mưa bẩn, khả năng cách điện của s�
 - H2SO4 được dùng thay muối ăn để ướp cá. ! Không dùng H2SO4 trong thực phẩm.
 - Giấm ăn được dùng làm dung dịch trong acquy ô tô. ! Acquy chì dùng H2SO4.
 - HCl được dùng làm nhiên liệu cho bếp gas. ! HCl không cháy.
-@TL 0,5|Hệ vận động
-? a) Bộ xương người gồm những phần chính nào? Kể một xương của mỗi phần.<br>b) Khi gập khuỷu tay, cơ hai đầu (ở mặt trước cánh tay) hoạt động thế nào?
-= a) Xương đầu (ví dụ xương sọ), xương thân (xương sống, xương sườn), xương chi (xương đùi, xương cánh tay).<br>b) Cơ hai đầu co ngắn lại, kéo xương cẳng tay lên; cơ ba đầu ở mặt sau dãn ra.
-? Vì sao nói xương và cơ phối hợp với nhau để cơ thể vận động? Lấy một ví dụ trong thể thao.
-= Cơ bám vào xương; khi cơ co hay dãn sẽ kéo xương chuyển động quanh khớp. Ví dụ: khi sút bóng, cơ đùi co kéo cẳng chân duỗi ra. Bộ xương còn tạo khung, nâng đỡ và bảo vệ cơ thể.
-? Nêu hai chức năng của bộ xương và cho biết xương nào bảo vệ não, xương nào bảo vệ tim, phổi.
-= Bộ xương tạo khung cho cơ thể có hình dạng nhất định và bảo vệ các cơ quan; cùng cơ giúp vận động. Hộp sọ bảo vệ não; lồng ngực (xương sườn, xương ức, cột sống) bảo vệ tim, phổi.
-@TL 1,5|Máu và hệ tuần hoàn
-? Trong ngày hội hiến máu, anh Dũng có nhóm máu O, chị Hà có nhóm máu AB.<br>a) Nêu các thành phần của máu và chức năng.<br>b) Kể tên các cơ quan của hệ tuần hoàn.<br>c) Theo hệ ABO, anh Dũng nhận được máu nhóm nào, chị Hà nhận được máu của những nhóm nào? Vì sao?
-= a) Huyết tương: vận chuyển chất dinh dưỡng, chất thải, duy trì máu ở thể lỏng; hồng cầu: vận chuyển O2 và CO2; bạch cầu: bảo vệ cơ thể; tiểu cầu: tham gia đông máu.<br>b) Tim và hệ mạch (động mạch, mao mạch, tĩnh mạch).<br>c) Anh Dũng (O) chỉ nhận được máu nhóm O vì huyết tương có cả kháng thể α và β. Chị Hà (AB) nhận được máu nhóm A, B, AB, O vì huyết tương không có kháng thể α, β.
-? Một người có nhóm máu A cần truyền máu gấp.<br>a) Người đó nhận được máu nhóm nào? Vì sao không nhận được máu nhóm B?<br>b) Thành phần nào của máu giúp vết thương nhỏ tự cầm máu, thành phần nào chống vi khuẩn xâm nhập?<br>c) Vì sao nên tham gia hiến máu nhân đạo?
-= a) Nhận nhóm A và O. Huyết tương người nhóm A có kháng thể β, gặp kháng nguyên B trên hồng cầu nhóm B sẽ gây kết dính hồng cầu, tắc mạch.<br>b) Tiểu cầu giúp đông máu; bạch cầu chống vi khuẩn.<br>c) Máu chưa thể sản xuất nhân tạo thay thế hoàn toàn; hiến máu cứu được người bệnh, người khoẻ mạnh hiến đúng quy định thì cơ thể tái tạo lại máu.
-@TL 1,0|Dinh dưỡng, an toàn thực phẩm
-? Bạn Tú hay bỏ bữa sáng, buổi tối ăn nhiều đồ chiên rán, uống nước ngọt và ít ăn rau nên thường bị táo bón, đầy bụng.<br>a) Giải thích vì sao thói quen trên gây hại cho hệ tiêu hoá.<br>b) Đề xuất bốn việc Tú nên làm.
-= a) Ít rau nên thiếu chất xơ, phân khó di chuyển gây táo bón; đồ chiên rán nhiều chất béo khó tiêu; bỏ bữa làm dạ dày tiết dịch vị khi rỗng, dễ viêm loét.<br>b) Ăn đủ bữa, đúng giờ; ăn nhiều rau, trái cây, uống đủ nước; hạn chế đồ chiên rán, nước ngọt; ăn chậm nhai kĩ, vận động nhẹ.
-? Gia đình em chuẩn bị đi dã ngoại cả ngày vào mùa hè.<br>a) Nêu hai nguy cơ gây ngộ độc thực phẩm trong chuyến đi.<br>b) Đề xuất cách lựa chọn, chế biến, bảo quản và ăn uống an toàn.
-= a) Thức ăn để lâu trời nóng bị vi khuẩn làm hỏng; dùng nước, rau sống không sạch.<br>b) Chọn thực phẩm tươi, rõ nguồn gốc; nấu chín kĩ, để riêng đồ sống và chín; đựng hộp kín, giữ lạnh; rửa tay trước khi ăn, ăn trong thời gian ngắn, bỏ món có mùi lạ.
 `, {
   'Thể tích mol của chất khí': [
     r => { const n = r.chon([2, 3, 4, 5, 6, 8]), k = r.chon(['khí oxygen', 'khí nitrogen', 'khí hydrogen', 'khí methane']), v = r.tron(n * 24.79, 1); return { q: `Một bình chứa ${n} mol ${k} ở điều kiện chuẩn (25 °C, 1 bar). Thể tích của lượng khí này là bao nhiêu lít (làm tròn đến hàng phần mười)?`, a: v, e: `Ở điều kiện chuẩn, 1 mol khí bất kì chiếm 24,79 L. V = ${n} × 24,79 ≈ ${v} L.`, neu: v.length <= 4 }; },

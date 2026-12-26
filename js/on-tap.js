@@ -4,7 +4,6 @@
      @TF tên yêu cầu           một ô "đúng / sai"; mỗi tình huống:  # tình huống   rồi các ý  a+B … ! giải thích  (a, b, c, d; + đúng, - sai; B, H, V: mức độ)
      @SET B|H|V tên|lời dẫn    ô "trả lời ngắn" chọn nhận định:  + nhận định đúng   - nhận định sai ! vì sao sai   (máy rút 6 nhận định)
      @NUM B|H|V tên            ô "trả lời ngắn" tính toán: hàm sinh số liệu ở cuối file
-     @TL điểm|tên              ô tự luận:  ? câu hỏi   = gợi ý trả lời
    Thêm câu mới thì viết NỐI VÀO CUỐI ô để bài cũ của học sinh xem lại vẫn đúng. */
 const OT = {}, OT_TEN = 'Ôn tập cuối học kì 1';
 /* công thức hoá học: H2SO4 → H₂SO₄ */
@@ -13,15 +12,14 @@ function onTap(lop, txt, so) {
   const O = []; let o = null, c = null; const tach = s => { const i = s.indexOf(' ! '); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 3)]; };
   for (const d of txt.split('\n').map(x => x.trim()).filter(Boolean)) {
     let m; const r = otHoa(d.slice(1).trim());
-    if ((m = d.match(/^@(MC|TF|SET|NUM|TL)\s+(.*)$/))) {
-      const k = m[1]; let lv = 'H', t = m[2]; const x = /^([BHV]) (.*)$/.exec(t); if (x && k !== 'TL') { lv = x[1]; t = x[2]; } c = null; o = { k, lv, t, C: [] };
-      if (k === 'SET') { const i = t.indexOf('|'); o.t = t.slice(0, i); o.d = otHoa(t.slice(i + 1)); o.D = []; o.S = []; } if (k === 'TL') { const i = t.indexOf('|'); o.diem = t.slice(0, i); o.t = t.slice(i + 1); } if (k === 'NUM') o.C = (so || {})[t] || []; O.push(o);
+    if ((m = d.match(/^@(MC|TF|SET|NUM)\s+(.*)$/))) {
+      const k = m[1]; let lv = 'H', t = m[2]; const x = /^([BHV]) (.*)$/.exec(t); if (x) { lv = x[1]; t = x[2]; } c = null; o = { k, lv, t, C: [] };
+      if (k === 'SET') { const i = t.indexOf('|'); o.t = t.slice(0, i); o.d = otHoa(t.slice(i + 1)); o.D = []; o.S = []; } if (k === 'NUM') o.C = (so || {})[t] || []; O.push(o);
     } else if (o.k === 'MC') { if (d[0] === '?') { c = { q: r, o: [], e: '' }; o.C.push(c); } else if (d[0] === '+') c.o.unshift(r); else if (d[0] === '-') c.o.push(r); else if (d[0] === '!') c.e = r; }
     else if (o.k === 'TF') { if (d[0] === '#') { c = { c: r, y: { a: [], b: [], c: [], d: [] } }; o.C.push(c); } else if ((m = d.match(/^([abcd])([+-])([BHV]) (.*)$/))) { const [s, e] = tach(otHoa(m[4])); c.y[m[1]].push([s, m[2] === '+', m[3], e]); } }
     else if (o.k === 'SET') { const [s, e] = tach(r); (d[0] === '+' ? o.D : o.S).push([s, e]); }
-    else if (o.k === 'TL') { if (d[0] === '?') { c = { q: r, a: '' }; o.C.push(c); } else if (d[0] === '=') c.a = r; }
   }
-  OT[lop] = { tn: O.filter(x => x.k !== 'TL'), tl: O.filter(x => x.k === 'TL') };
+  OT[lop] = { tn: O };
 }
 /* số ngẫu nhiên lặp lại được: cùng một mã đề luôn sinh ra đúng một đề, nhờ vậy xem lại bài cũ vẫn đúng câu */
 function otNgau(hat) {
@@ -55,15 +53,30 @@ const otThe = () => `<h2 class="chhead" id="onTap">📚 Đề cương ôn tập 
 function otMo(l) {
   const G = OT[l], nh = { MC: 'Nhiều lựa chọn', TF: 'Đúng / sai', SET: 'Trả lời ngắn', NUM: 'Trả lời ngắn' }, dem = k => G.tn.filter(o => k.includes(o.k)).length, mc = G.tn.filter(o => o.k === 'MC').reduce((s, o) => s + o.C.length, 0), tf = G.tn.filter(o => o.k === 'TF').reduce((s, o) => s + o.C.length, 0);
   modal('onTapBox', '📘 Đề cương ôn tập KHTN ' + l, `<div class="adm-tabs">${[6, 7, 8, 9].filter(x => OT[x]).map(x => `<button data-l="${x}" class="${x === +l ? 'on' : ''}">Lớp ${x}</button>`).join('')}</div>
-   <h3>📝 ${OT_TEN}</h3><p>Mỗi đề: <b>${dem(['MC'])}</b> câu nhiều lựa chọn (3 điểm), <b>${dem(['TF'])}</b> câu đúng sai (2,5 điểm), <b>${dem(['SET', 'NUM'])}</b> câu trả lời ngắn (1,5 điểm) và phần tự luận (3 điểm) để tự làm rồi so với gợi ý. Làm lại sẽ ra câu khác.</p>
-   <div class="row"><button class="btn main bigbtn" id="otP">📝 Làm bài ôn tập</button><button class="btn warm" id="otX">🧪 Làm thử như thi</button><button class="btn" id="otT">✍️ Tự luận</button></div>
+   <h3>📝 ${OT_TEN}</h3><p>Mỗi đề: <b>${dem(['MC'])}</b> câu nhiều lựa chọn (3 điểm), <b>${dem(['TF'])}</b> câu đúng sai (2,5 điểm), <b>${dem(['SET', 'NUM'])}</b> câu trả lời ngắn (1,5 điểm). <b>Thang điểm 7.</b> Làm lại sẽ ra câu khác.</p>
+   <div class="row"><button class="btn main bigbtn" id="otP">📝 Làm bài ôn tập</button><button class="btn warm" id="otX">🧪 Làm thử như thi</button></div>
    <p class="note"><b>Làm bài ôn tập:</b> xem đúng sai và giải thích sau từng câu, xem lại được câu trước. <b>Làm thử như thi:</b> tính giờ, nộp bài mới biết điểm. Em chọn tên trong danh sách lớp như khi làm bài kiểm tra.</p>
-   <details class="howto"><summary>📋 Nội dung ôn tập (${G.tn.length} yêu cầu trắc nghiệm, ${G.tl.length} yêu cầu tự luận)</summary><ol>${G.tn.concat(G.tl).map(o => `<li>${esc(o.t)} <small>(${o.k === 'TL' ? 'Tự luận ' + o.diem + ' điểm' : nh[o.k]})</small></li>`).join('')}</ol><p class="note">Ngân hàng: ${mc} câu nhiều lựa chọn, ${tf} tình huống đúng sai; câu tính toán đổi số liệu mỗi lần.</p></details>`, `<button class="btn ghost" onclick="closeModal('onTapBox')">Đóng</button>`);
+   <details class="howto"><summary>📋 Nội dung ôn tập (${G.tn.length} yêu cầu)</summary><ol>${G.tn.map(o => `<li>${esc(o.t)} <small>(${nh[o.k]})</small></li>`).join('')}</ol><p class="note">Ngân hàng: ${mc} câu nhiều lựa chọn, ${tf} tình huống đúng sai; câu tính toán đổi số liệu mỗi lần.</p></details>`, `<button class="btn ghost" onclick="closeModal('onTapBox')">Đóng</button>`);
   $$('#onTapBox [data-l]').forEach(b => b.onclick = () => otMo(b.dataset.l));
-  $('#otP').onclick = () => { closeModal('onTapBox'); openStart('practice', 'OT' + l); }; $('#otX').onclick = () => { closeModal('onTapBox'); openStart('test', 'OT' + l); }; $('#otT').onclick = () => otTuLuan(l);
+  $('#otP').onclick = () => { closeModal('onTapBox'); openStart('practice', 'OT' + l); }; $('#otX').onclick = () => { closeModal('onTapBox'); openStart('test', 'OT' + l); };
 }
-function otTuLuan(l) {
-  const K = 'PDLA_onTap_tuLuan', D = store.get(K, {}), G = OT[l], V = G.tl.map((o, j) => { const k = l + '.' + j, i = ((D[k] === undefined ? -1 : D[k]) + 1) % o.C.length; D[k] = i; return o.C[i]; }); store.set(K, D);
-  modal('otTL', '✍️ Tự luận KHTN ' + l + ' – ' + OT_TEN, `<p class="note">Em làm ra giấy trước, xong mới bấm xem gợi ý. Phần này không chấm điểm tự động.</p>${V.map((c, i) => `<div class="qq"><p class="qt"><b class="n">Câu ${i + 1} (${G.tl[i].diem} điểm).</b> ${c.q}</p><details class="howto"><summary>💡 Xem gợi ý trả lời</summary><p>${c.a}</p></details></div>`).join('')}`, `<button class="btn" id="otTd">🔄 Đề tự luận khác</button><button class="btn ghost" onclick="closeModal('otTL')">Đóng</button>`);
-  $('#otTd').onclick = () => otTuLuan(l);
+/* ---------- xếp hạng: điểm cao hơn đứng trước; bằng điểm thì ai làm nhanh hơn đứng trước; mỗi em tính lần tốt nhất ---------- */
+const otGio = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const otSo = (a, b) => b.score - a.score || a.dur - b.dur;
+const otHang = L => { L.sort(otSo); L.forEach((x, i) => x.hang = i && !otSo(L[i - 1], x) ? L[i - 1].hang : i + 1); return L; };
+/* học sinh xem: 10 bạn đầu lớp, không hiện tên bạn khác (máy chủ chỉ cho học sinh xem điểm, không cho xem tên) */
+function otBangHang(lop, rec, em) {
+  const L = otHang(lop.map(x => Object.assign({}, x))), toi = L.find(x => x.key === rec.key), H = L.slice(0, 10); if (toi && !H.includes(toi)) H.push(toi); const huy = ['🥇', '🥈', '🥉'], tot = em.score !== rec.score || em.dur !== rec.dur;
+  return `<h4 style="margin:12px 0 6px">🏆 Bảng xếp hạng lớp ${esc(rec.lop)} – ${rec.mode === 'test' ? 'làm thử như thi' : 'làm bài ôn tập'}</h4><div class="adm-wrap"><table class="adm-table ot-hang"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Điểm /7</th><th>Thời gian</th></tr></thead><tbody>${H.map(x => `<tr${x === toi ? ' style="background:#fff3c4;font-weight:800"' : ''}><td>${huy[x.hang - 1] || ''} ${x.hang}</td><td class="l">${x === toi ? '👉 ' + esc(rec.name) : 'Bạn cùng lớp'}</td><td>${num2(x.score)}</td><td>${otGio(x.dur)}</td></tr>`).join('')}</tbody></table></div><small>Thời gian ghi phút:giây. Xếp theo điểm trước; bằng điểm thì ai làm nhanh hơn đứng trên. Mỗi bạn tính lần làm tốt nhất.${tot ? ` Lần tốt nhất của em: <b>${num2(em.score)}</b> điểm, ${fmtDurL(em.dur)}.` : ''}</small>`;
+}
+/* giáo viên xem: mỗi em một dòng, có tên */
+function otTongHop(a) {
+  const M = new Map(); a.filter(r => !r.khongTinh && r.mode !== 'card').forEach(r => { const k = r.key || norm(r.name) + '|' + norm(r.sbd) + '|' + norm(r.truong), x = M.get(k); if (!x) M.set(k, { r, n: 1, moi: r }); else { x.n++; if (otSo(r, x.r) < 0) x.r = r; if (r.submitAt > x.moi.submitAt) x.moi = r; } });
+  const L = otHang([...M.values()].map(x => ({ score: +x.r.score, dur: +x.r.dur, r: x.r, n: x.n, moi: x.moi }))), C = {}; L.forEach(x => (C[norm(x.r.truong) + '|' + norm(x.r.lop)] = C[norm(x.r.truong) + '|' + norm(x.r.lop)] || []).push(x)); L.forEach(x => x.chung = x.hang); Object.values(C).forEach(c => { otHang(c); c.forEach(x => x.trongLop = x.hang); }); L.forEach(x => x.hang = x.chung); return L;
+}
+function otXepHang(a, bo) {
+  const de = [...new Set(a.map(r => r.topic))]; if (!a.length) return toast('Chưa có kết quả'); if (de.length > 1) return toast('Hãy chọn một đề ở ô "Tất cả đề" rồi bấm lại để xếp hạng');
+  const L = otTongHop(a); if (!L.length) return toast('Chưa có bài nào được tính điểm'); const ten = a[0].topicName, D = ['Hạng', 'Hạng trong lớp', 'Họ và tên', 'Số báo danh', 'Lớp', 'Điểm cao nhất', 'Thời gian làm', 'Số lần làm', 'Điểm lần gần nhất', 'Nộp lần gần nhất'], dong = x => [x.hang, x.trongLop, x.r.name, x.r.sbd, x.r.lop, r2(x.score), fmtDur(x.dur), x.n, r2(x.moi.score), fmtStamp(x.moi.submitAt)], huy = ['🥇', '🥈', '🥉'];
+  modal('otHangBox', '🏆 Xếp hạng', `<h3 style="margin-top:0">${esc(ten)}</h3><p class="note">${bo ? esc(bo) + ' · ' : ''}<b>${L.length}</b> học sinh. Xếp theo điểm trước; bằng điểm thì ai làm nhanh hơn đứng trên. Em làm nhiều lần thì tính lần tốt nhất.${laOT(a[0].topic) ? ' <b>Thang điểm 7.</b>' : ''}</p><div class="adm-wrap"><table class="adm-table"><thead><tr>${D.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${L.map(x => `<tr>${dong(x).map((v, i) => `<td${i === 2 ? ' class="l"' : ''}>${i ? esc(typeof v === 'number' ? String(v).replace('.', ',') : v) : (huy[v - 1] || '') + ' <b>' + v + '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, `<button class="btn main" id="otHx">⬇ Excel</button><button class="btn ghost" onclick="closeModal('otHangBox')">Đóng</button>`);
+  $('#otHx').onclick = () => { const n = new Date(); download(buildXlsx({ name: 'XepHang', title: 'BẢNG XẾP HẠNG – ' + ten.toUpperCase(), sub: [(laOT(a[0].topic) ? 'Thang điểm 7 · ' : '') + (bo ? bo + ' · ' : '') + 'Kết xuất lúc ' + fmtStamp(n.toISOString())], head: D, widths: [8, 10, 26, 12, 8, 11, 16, 9, 11, 22], rows: L.map(dong) }), `XepHang_${ten.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w]+/g, '_')}.xlsx`); };
 }

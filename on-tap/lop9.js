@@ -458,21 +458,6 @@ d-V Chiết suất của môi trường càng lớn, ánh sáng truyền trong �
 @NUM V Góc tới hạn và chiết suất
 @NUM B Bộ nhiễm sắc thể lưỡng bội, đơn bội
 @NUM V Cơ chế xác định giới tính ở người
-@TL 0,75|Hợp kim, sản xuất gang thép
-? a) Gang và thép khác nhau thế nào về hàm lượng carbon và tính chất?<br>b) Vì sao dao, kéo làm bằng thép mà không làm bằng sắt nguyên chất?<br>c) Vì sao nhà máy luyện thép phải xử lí khí thải trước khi thải ra môi trường?
-= a) Gang chứa 2% – 5% carbon, cứng nhưng giòn; thép chứa dưới 2% carbon, cứng, đàn hồi, ít giòn hơn.<br>b) Sắt nguyên chất mềm, dễ bị cong, gỉ; thép cứng và bền hơn, thêm chromium thì chống gỉ tốt.<br>c) Khí thải có CO độc, SO2 gây mưa acid, CO2 gây hiệu ứng nhà kính và bụi gây bệnh hô hấp.
-? a) Kể tên hai hợp kim của nhôm hoặc sắt và ứng dụng.<br>b) Vì sao dây điện cao thế thường có lõi thép bọc nhôm?<br>c) Mưa acid gây hại gì cho công trình bằng đá vôi, kim loại?
-= a) Đuy-ra làm vỏ máy bay; inox làm đồ bếp, dụng cụ y tế.<br>b) Nhôm nhẹ, dẫn điện tốt; lõi thép bền chắc chịu lực kéo.<br>c) Acid phản ứng với CaCO3 và kim loại làm công trình bị ăn mòn, hư hỏng.
-@TL 0,5|Phi kim, sự khác nhau giữa kim loại và phi kim
-? a) Nêu một ứng dụng của kim cương, một ứng dụng của lưu huỳnh.<br>b) So sánh kim loại và phi kim về tính dẻo và phản ứng với oxygen.
-= a) Kim cương làm mũi khoan, dao cắt kính, trang sức; lưu huỳnh dùng sản xuất sulfuric acid, lưu hoá cao su.<br>b) Kim loại thường dẻo, phi kim rắn thường giòn; kim loại + oxygen thường tạo oxide base, phi kim + oxygen thường tạo oxide acid.
-? a) Vì sao than hoạt tính được dùng trong máy lọc nước?<br>b) Đốt calcium và carbon trong oxygen dư thu được những oxide nào, thuộc loại nào?
-= a) Than hoạt tính xốp, có khả năng hấp phụ chất màu, chất mùi, chất độc.<br>b) CaO là oxide base; CO2 là oxide acid.
-@TL 1,75|Hợp chất hữu cơ, alkane, nhiên liệu
-? Một bình gas chứa 88 g propane (C3H8).<br>a) Phân biệt hydrocarbon và alkane, mỗi loại lấy một ví dụ.<br>b) Viết công thức cấu tạo thu gọn của propane.<br>c) Viết phương trình đốt cháy propane và tính thể tích CO2 (25 °C, 1 bar) sinh ra khi đốt hết bình. Biết C = 12; H = 1; 1 mol khí chiếm 24,79 L.<br>d) Đề xuất hai cách giảm phát thải khí nhà kính khi đun nấu.
-= a) Hydrocarbon chỉ gồm C và H (ví dụ C2H4); alkane là hydrocarbon mạch hở chỉ có liên kết đơn (ví dụ CH4).<br>b) CH3 − CH2 − CH3.<br>c) C3H8 + 5O2 → 3CO2 + 4H2O; n(C3H8) = 88 : 44 = 2 mol; n(CO2) = 6 mol; V = 6 × 24,79 ≈ 148,7 L.<br>d) Đậy nắp nồi, chỉnh lửa vừa đáy nồi, tắt bếp ngay khi xong; dùng năng lượng mặt trời, biogas.
-? Khí thiên nhiên có thành phần chính là methane (CH4).<br>a) Thế nào là hợp chất hữu cơ? CO2 và CaCO3 có phải hợp chất hữu cơ không?<br>b) Viết công thức cấu tạo của methane và ethane.<br>c) Đốt cháy hoàn toàn 32 g methane. Tính thể tích CO2 thu được ở điều kiện chuẩn.<br>d) Vì sao rò rỉ methane gây hại cho khí hậu?
-= a) Hợp chất hữu cơ là hợp chất của carbon (trừ CO, CO2, muối carbonate…). CO2, CaCO3 không phải.<br>b) CH4; CH3 − CH3.<br>c) CH4 + 2O2 → CO2 + 2H2O; n(CH4) = 32 : 16 = 2 mol; V(CO2) = 2 × 24,79 ≈ 49,6 L.<br>d) Methane giữ nhiệt mạnh hơn CO2 nhiều lần nên làm Trái Đất nóng lên.
 `, {
   'Bài toán về thấu kính hội tụ': [
     r => { const [f, d] = r.chon([[10, 15], [10, 30], [12, 18], [12, 36], [15, 20], [15, 60], [20, 30], [20, 60], [8, 24], [6, 18]]), x = d * f / (d - f); return { q: `Một ngọn nến đặt vuông góc với trục chính của thấu kính hội tụ có tiêu cự f = ${f} cm, cách thấu kính d = ${d} cm. Biết d' = d·f/(d − f). Phải đặt màn cách thấu kính bao nhiêu xentimét để thu được ảnh rõ nét?`, a: r.so(x), e: `d' = ${d} × ${f} : (${d} − ${f}) = ${r.so(x)} cm.` }; },
