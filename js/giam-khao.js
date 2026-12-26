@@ -245,7 +245,7 @@
     Object.assign(CADM, { tab: 'res', sch: null, res: [], hist: [] }); CADM.sel.clear();
     if (r !== 'hs') { const v = VAI[r]; CITY.save(cap(v.uid, v.email)); await CITY.profile(); sessionStorage.setItem('PDLA_city_ok', v.uid); }
     veThanh();
-    if (new URLSearchParams(location.search).get('app') === 'gv') return teacherApp();
+    if (['gv', 'cham'].includes(new URLSearchParams(location.search).get('app'))) return teacherApp();
     if (!mo) return; if (r === 'hs') { goHome(); toast('👨‍🎓 Vai học sinh: bấm 📝 Luyện tập hoặc 🧪 Kiểm tra'); } else openCityAdmin('res');
   }
   function bangVai() {
@@ -286,6 +286,6 @@
     QR.svg = (l, ...a) => link0.call(QR, them(l), ...a); window.showQR = (l, ...a) => qr0(them(l), ...a);
     const xn0 = window.cityReauth; window.cityReauth = w => xn0(`${w}<br><small>🧑‍⚖️ Bản demo – mật khẩu: <b class="mono">${MK}</b></small>`);
     document.title = 'DEMO giám khảo – ' + document.title; veThanh();
-    await nap(); const r = doc(VT); if (!r) { ghi(VT, 'hs'); if (!location.hash && !q.get('app')) bangVai(); else if (q.get('app') === 'gv') await doiVai('gv'); }
+    await nap(); const r = doc(VT); if (!r) { ghi(VT, 'hs'); if (!location.hash && !q.get('app')) bangVai(); else if (['gv', 'cham'].includes(q.get('app'))) await doiVai('gv'); }
   };
 })();
