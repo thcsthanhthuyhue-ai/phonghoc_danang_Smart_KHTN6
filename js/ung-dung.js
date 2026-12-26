@@ -19,7 +19,7 @@ async function cityStart(mode, topic) {
   if ($('#zLock')) $('#zLock').onclick = () => lockGuide();
   let S = [], loiDs = null; try { S = await CITY.schools(); } catch (e) { loiDs = e; feedback($('#sFb'), 'bad', '✘ Không tải được danh sách trường. ' + esc(CITY.loiDe(e)) + (mode === 'practice' ? '<br>👉 Em vẫn luyện tập được ngay: đã tự chọn <b>🙋 Thí sinh tự do</b> (bài luyện tập dùng câu hỏi có sẵn trong phần mềm).' : '<br>👉 Em có thể chọn <b>🙋 Thí sinh tự do</b>, hoặc báo thầy cô.')); }
   $('#zSch').innerHTML = `<option value="">– Chọn trường (${S.length}) –</option>` + S.map(s => `<option value="${esc(s._id)}">${esc(s.name)}</option>`).join('') + `<option value="${TSTD}">🙋 Thí sinh tự do</option>`;
-  let roster = [], chosen = null, exams = [], pick = null;
+  let roster = [], chosen = null, exams = [], pick = laOT(topic) ? topic : null;
   const fill = s => { chosen = s; $('#sName').value = s.name; $('#sSbd').value = s.sbd; $('#sLop').value = s.lop; $('#sSugg').innerHTML = ''; renderExams(); };
   const lock = on => ['#sSbd', '#sLop'].forEach(id => { $(id).readOnly = on; $(id).classList.toggle('ro', on); });
   async function onSchool() {
@@ -44,6 +44,7 @@ async function cityStart(mode, topic) {
   };
   const F = { sch: 'ALL', grade: 'ALL', subj: 'ALL', date: 'ALL', gv: 'ALL', mine: true };
   function renderExams() {
+    if (laOT(topic)) { $('#zExam').innerHTML = `<h3 class="zh">📘 ${esc(topicName(topic))}</h3><p class="note">Mỗi lần làm là một đề khác.</p>`; if ($('#zRules')) $('#zRules').innerHTML = ui('rules', { g: SET.graceSec, m: 60 }); return; }
     const sid = $('#zSch').value, free = sid === TSTD, lop = $('#sLop').value.trim(), grade = (lop.match(/\d/) || [''])[0];
     const uniq = (k, a) => [...new Set(a.map(e => e[k]).filter(Boolean))].sort((x, y) => String(x).localeCompare(y, 'vi', { numeric: true }));
     const sel = (k, label, vals, name = v => v) => `<select class="sel" data-f="${k}"><option value="ALL">${label}</option>${vals.map(v => `<option value="${esc(v)}" ${F[k] === v ? 'selected' : ''}>${esc(name(v))}</option>`).join('')}</select>`;
@@ -75,7 +76,7 @@ async function cityStart(mode, topic) {
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
     if (!pick) return feedback($('#sFb'), 'bad', 'Em hãy chọn một đề.');
     if (mode === 'test') { const k = await MDT.kiem(free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
-    let cfg = null;
+    let cfg = laOT(pick) ? otCfg() : null;
     if (/^EX_/.test(pick)) {
       const e = exams.find(x => 'EX_' + x._id === pick) || preset; feedback($('#sFb'), 'info', '⏳ Đang tải đề…');
       try { installExam(e, await CITY.examBank(e._id)); } catch (er) { return feedback($('#sFb'), 'bad', '✘ ' + esc(er.message)); }
@@ -339,7 +340,8 @@ function renderHome() {
     <div class="row">${TOPICS.some(x => x.id === t.id) ? `<button class="btn main" data-open="${t.id}">🔬 ${ui('openLab')}</button>` : ''}${(t.id === 'GV' || appOK) ? `<button class="btn" data-p="${t.id}">📝 ${ui('practice')}</button><button class="btn warm" data-x="${t.id}">🧪 ${ui('test')}</button>` : ''}</div></div>`)[0];
   const cards = CHAPS.map(c => `<h2 class="chhead" id="ch${c.n}">${tr(CH_TITLE[c.n])}</h2><div class="tgrid">${[...TOPICS.filter(t => t.ch === c.n), c].map(card).join('')}${oChuCard(c.n)}</div>`).join('') + (gvCard.length ? `<div class="tgrid" style="margin-top:14px">${gvCard.map(card).join('')}</div>` : '');
   const city = CITY.on() ? `<div class="tcard citycard"><div class="ti">🏫</div><h3>Đề kiểm tra của các trường THCS – Thành phố Huế</h3><p>Chọn trường của em, tìm tên mình, rồi chọn đề theo lớp, môn, ngày, giáo viên. Thí sinh tự do làm được đề của mọi trường.</p><div class="row"><button class="btn" data-p="">📝 ${ui('practice')}</button><button class="btn warm" data-x="">🧪 ${ui('test')}</button></div></div>` : '';
-  $('#home').innerHTML = `<p class="note center">${ui('labNote')}</p><nav class="chnav">${CHAPS.map(c => `<a href="#ch${c.n}">${tr(CH_TITLE[c.n]).split('.')[0]}</a>`).join('')}</nav>${city ? `<div class="tgrid">${city}</div>` : ''}${cards}`;
+  $('#home').innerHTML = `<p class="note center">${ui('labNote')}</p><nav class="chnav"><a href="#onTap">📚 Đề cương ôn tập</a>${CHAPS.map(c => `<a href="#ch${c.n}">${tr(CH_TITLE[c.n]).split('.')[0]}</a>`).join('')}</nav>${city ? `<div class="tgrid">${city}</div>` : ''}${otThe()}${cards}`;
+  $$('#home [data-ot]').forEach(b => b.onclick = () => otMo(b.dataset.ot));
   $$('#home [data-open]').forEach(b => b.onclick = () => openLab(b.dataset.open));
   $$('#home [data-oc]').forEach(b => b.onclick = () => moOChu(+b.dataset.oc));
   $$('#home [data-p]').forEach(b => b.onclick = () => openStart('practice', b.dataset.p));
@@ -366,6 +368,7 @@ function buildPaper(topic, cfg) {
 }
 let EN_PTS = 0;
 function buildPaper0(topic, cfg) {
+  if (laOT(topic)) return otRaDe(topic);
   const parts = { mc: [], tf: [], sa: [] };
   if (topic === 'GV' || /^EX_/.test(topic)) {
     const nd = cfg && cfg.need || [12, 5, 6], need = { mc: nd[0], tf: nd[1], sa: nd[2] }, enCfg = cfg ? cfg.en : SET.en, wantEn = enCfg && enCfg.mode && enCfg.mode !== 'none';
@@ -406,6 +409,7 @@ async function openStart(mode, topic) {
   if (prog && prog.mode === mode) localStorage.removeItem(LS_PROG);
   const tlist = (SET.source !== 'gv' ? ALLT().map(t => ({ id: t.id, name: tr(t.name) })) : []).concat(SET.source !== 'app' && BANKS.GV ? [{ id: 'GV', name: '📄 ' + gvTitle() }] : []);
   if (!tlist.length) tlist.push(...ALLT().map(t => ({ id: t.id, name: tr(t.name) })));
+  if (laOT(topic)) tlist.splice(0, tlist.length, { id: topic, name: topicName(topic) });
   const want = tlist.some(t => t.id === topic) ? topic : tlist.some(t => t.id === CUR_TOPIC) ? CUR_TOPIC : tlist[0].id;
   const topics = tlist.map(t => `<option value="${t.id}" ${t.id === want ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
   const langs = `<option value="vi">Tiếng Việt</option><option value="en">English</option><option value="fr">Français</option>`;
@@ -446,7 +450,7 @@ async function openStart(mode, topic) {
     if (!info.name || !info.sbd || !info.lop || !info.truong) return feedback($('#sFb'), 'bad', ui('fillAll'));
     if (mode === 'test' && !$('#sAgree').checked) return feedback($('#sFb'), 'bad', ui('mustAgree'));
     if (mode === 'test') { const k = await MDT.kiem(info.free ? null : chosen, $('#sMa').value, roster, info.lop); if (k.loi) return feedback($('#sFb'), 'bad', k.loi); info.khongTinh = !k.chinhThuc; }
-    closeModal('startBox'); startExam(mode, $('#sTopic').value, info);
+    closeModal('startBox'); startExam(mode, $('#sTopic').value, info, laOT($('#sTopic').value) ? otCfg() : undefined);
   };
 }
 

@@ -535,7 +535,8 @@ const FL = (q, a, bank) => ({ q: LL(q), a: [LL(a)], ...(bank ? { bank: bank.map(
 const MS = (q, o, a) => ({ q: LL(q), o: o.map(LL), a });
 const OD = (q, o) => ({ q: LL(q), o: o.map(LL) });
 const CL = (q, g, o) => ({ q: LL(q), g: g.map(LL), o: o.map(([t, k]) => [LL(t), k]) });
-const BANKS = {};
+/* mã đề ôn tập (OT8_…): chưa có thì sinh lại đúng bộ câu của mã đó */
+const BANKS = new Proxy({}, { get(t, k) { if (!(k in t) && typeof k === 'string' && /^OT\d_/.test(k) && typeof otDe === 'function') { const b = otDe(k); if (b) t[k] = b; } return t[k]; } });
 let LANG = 'vi';
 const tr = o => (o && typeof o === 'object' && 'vi' in o) ? (o[LANG] || o.vi) : o;
 const UI = {
@@ -626,7 +627,7 @@ function themChuong(c) {
 const isCH = id => /^CH\d+$/.test(id);
 const chTopics = id => TOPICS.filter(t => t.ch === +String(id).slice(2));
 const ALLT = () => CHAPS.flatMap(c => [...TOPICS.filter(t => t.ch === c.n), c]);
-const topicName = (id, lang) => { if (/^EX_/.test(id)) return (BANKS[id] && BANKS[id].title) || 'Đề của trường'; if (id === 'GV') return (BANKS.GV && BANKS.GV.title) || 'Đề của giáo viên'; const t = CHAPS.find(c => c.id === id) || TOPICS.find(x => x.id === id); if (!t) return id; const o = t.name; return lang ? o[lang] : tr(o); };
+const topicName = (id, lang) => { if (/^OT\d/.test(id) && typeof otTen === 'function') return otTen(id[2]); if (/^EX_/.test(id)) return (BANKS[id] && BANKS[id].title) || 'Đề của trường'; if (id === 'GV') return (BANKS.GV && BANKS.GV.title) || 'Đề của giáo viên'; const t = CHAPS.find(c => c.id === id) || TOPICS.find(x => x.id === id); if (!t) return id; const o = t.name; return lang ? o[lang] : tr(o); };
 
 /* ===== Hình minh hoạ cho câu hỏi (vẽ bằng SVG, không cần mạng, không phụ thuộc ngôn ngữ) ===== */
 const IMGK = {};
