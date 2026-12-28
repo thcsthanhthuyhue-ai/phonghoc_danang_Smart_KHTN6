@@ -25,6 +25,8 @@
       doiLui(() => location.reload()); }
   };
   if (!BAT) return;
+  /* Đang ở vai Học sinh mà bấm 🔐 Quản trị: vào thẳng vai Quản trị tổng, không bắt đăng nhập lại */
+  GK.quanTri = () => { if (!GK.on || (doc(VT) || 'hs') !== 'hs') return false; doiVai('tong'); return true; };
   if (q.get('giamkhao') === '1') {
     ghi(CO, '1'); q.delete('giamkhao'); const s = q.toString();
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (_) {}
@@ -256,6 +258,7 @@
     modal('gkBox', '🧑‍⚖️ Tài khoản demo dành cho giám khảo', `<p>Chọn vai để vào thử. Có thể đổi vai bất cứ lúc nào ở <b>thanh vàng phía trên</b>.</p>
       <div class="gkv">${Object.keys(VAI).map(k => `<button type="button" data-gk="${k}"><b>${VAI[k].i} ${VAI[k].ten}</b><small>${VAI[k].mo}</small></button>`).join('')}</div>
       <ul class="tight"><li>Khi phần mềm hỏi mật khẩu để xác nhận (đăng đề, xoá, duyệt tài khoản…), nhập: <b class="mono">${MK}</b></li>
+      <li><b>Xem danh sách học sinh và các em đã làm bài:</b> chọn vai <b>Giáo viên</b> hoặc <b>Quản trị</b> → thẻ 👥 Học sinh, 📊 Kết quả. Vai Học sinh không xem được hai mục này.</li>
       <li><b>Vai học sinh:</b> chọn trường <b>THCS Demo A</b>, gõ <b>Trần</b> hoặc <b>Nguyễn</b> rồi chọn tên trong danh sách.</li>
       <li><b>Chấm bằng thẻ:</b> vào vai giáo viên → 🪪 Lớp học tương tác. Đã có sẵn một phiên chấm xong và một phiên chưa quét. Hãy bấm 📷 Quét ngay trên máy có camera; điện thoại và máy tính trong bản demo không tự chuyển kết quả cho nhau.</li>
       <li>Trường, giáo viên, học sinh và điểm ở đây đều là <b>dữ liệu giả lập</b>. Mọi thay đổi chỉ nằm trong thẻ trình duyệt này và mất khi đóng thẻ.</li></ul>`, `<button class="btn main" onclick="closeModal('gkBox')">Đóng</button>`);

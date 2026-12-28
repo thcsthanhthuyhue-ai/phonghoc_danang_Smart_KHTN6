@@ -988,6 +988,7 @@ function openHelp() {
 /* ================== QUẢN TRỊ (giao diện tiếng Việt dành cho giáo viên) ================== */
 let ADM = { sort: 'timeDesc', topic: 'ALL', mode: 'ALL', lop: 'ALL', truong: 'ALL', sel: new Set(), f: { q: '', d1: '', d2: '', s1: null, s2: null } };
 async function openAdmin() {
+  if (window.GK && GK.quanTri && GK.quanTri()) return; // bản demo giám khảo
   if (CITY.on()) { if (await vongNgoai()) return openCityAdmin(); return; }
   if (!await adminLogin()) return;
   renderAdmin('res');
