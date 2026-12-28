@@ -3,6 +3,31 @@
    Sửa nội dung trực tiếp trên GitHub: mỗi mục là một danh sách bước.
    ===================================================================== */
 const HD = {
+  dn: { t: 'Đăng nhập', b: [
+    'Bấm <b>🔐 Quản trị</b>, nhập <b>mật khẩu vòng ngoài</b> (dùng chung cho giáo viên, do quản trị cung cấp).',
+    'Gõ <b>email</b> và <b>mật khẩu riêng</b> của thầy cô, bấm <b>Đăng nhập</b>.',
+    'Lần đầu dùng <b>mật khẩu tạm</b>, máy sẽ yêu cầu đổi sang mật khẩu riêng (ít nhất 8 kí tự, có cả chữ và số).',
+    'Quên mật khẩu: gõ email, bấm <b>Quên mật khẩu?</b>, rồi đặt lại theo thư gửi về.',
+    'Chưa có tài khoản thì bấm <b>Đăng ký tài khoản</b> ở trên.'] },
+  dk: { t: 'Đăng ký tài khoản giáo viên (làm một lần)', b: [
+    'Gõ <b>email</b> đang dùng, chọn <b>trường</b>, rồi chọn đúng <b>họ tên của mình</b>. Không thấy tên thì báo quản trị tổng bổ sung.',
+    'Bấm <b>Đăng ký</b>. Màn hình hiện <b>mật khẩu tạm</b>, thầy cô ghi lại ngay.',
+    'Mở hộp thư, bấm liên kết xác nhận. Không thấy thư thì tìm trong mục <b>Thư rác</b>.',
+    'Tên khớp danh sách thì tài khoản được <b>duyệt tự động</b>. Máy báo "chờ quản trị duyệt" thì liên hệ quản trị trường.',
+    'Quay lại thẻ <b>Đăng nhập</b>, vào bằng email và mật khẩu tạm, rồi đổi sang mật khẩu riêng.'] },
+  phieu: { t: 'Chấm phiếu tô Huế Smart 7991', b: [
+    '<b>Tạo bài</b>: gõ tên bài, bấm <b>💾 Tạo bài</b>, chọn đúng loại giấy học sinh dùng, chọn lớp.',
+    '<b>Đáp án</b>: gõ tay, tải file Excel theo mẫu, hoặc trộn đề ở mục <b>🎲 Trộn đề</b> thì đáp án tự nạp. Sau đó khai báo số câu và điểm từng phần.',
+    '<b>In phiếu</b>: giấy A4, tỉ lệ 100%, một mặt. Dặn học sinh tô kín, đậm bằng bút chì 2B.',
+    '<b>Chấm</b>: bấm <b>📱 Quét bằng điện thoại</b>, đưa máy lên sao cho thấy hết các ô vuông đen. Máy tự nhận; nghe "ping pong" thì đổi phiếu khác.',
+    '<b>Lấy điểm</b>: bấm <b>✕ Xong</b>, sửa các phiếu máy báo đỏ, rồi bấm <b>⬇ Xuất Excel</b> hoặc <b>📋 PDF bảng điểm</b>.',
+    'Cần xem kĩ từng bước và cách xử lí cảnh báo thì bấm thẻ <b>📘 Hướng dẫn</b> bên dưới.'] },
+  tron: { t: 'Trộn đề', b: [
+    '<b>① Tên đề</b>: để <b>➕ Tạo bài chấm mới</b> rồi gõ tên bài, hoặc chọn bài chấm đã có để nạp đáp án vào. Chọn bài đã có thì đáp án cũ bị thay.',
+    '<b>② Câu hỏi</b>: bấm <b>⬆ Tải đề lên</b> (Word hoặc PDF; cần mẫu thì bấm <b>⬇ Tải mẫu đề Word</b>), hoặc chọn một chủ đề có sẵn rồi đặt số câu từng phần.',
+    '<b>③ Mã đề</b>: chọn số lượng đề (1 đến 100), mã đề ngẫu nhiên hoặc tự khai báo, ví dụ 101-106.',
+    'Chọn cách trộn: đảo câu, đảo phương án A, B, C, D, đảo ý a, b, c, d. Muốn giữ một đề gốc thì tích <b>Mã đầu tiên giữ nguyên đề gốc</b>.',
+    'Bấm <b>🎲 Trộn đề và nạp đáp án</b>, rồi tải đề Word về in. Đáp án các mã đã có sẵn ở mục <b>📝 Chấm phiếu tô Huế Smart 7991</b>.'] },
   res: { t: 'Kết quả – lọc, tìm kiếm, xuất Excel', b: [
     '<b>Lọc theo đề / chế độ / lớp / trường</b>: chọn ở các ô phía trên. Ô có nhiều lựa chọn (ví dụ trường) cho phép <b>gõ vài chữ để tìm</b>, không cần dấu: gõ <i>thcs thanh</i> sẽ hiện THCS Thanh Thủy, THCS Thủy Thanh…',
     '<b>Số học sinh đã làm bài</b>: xem dòng 👥 ngay trên bảng (mỗi em tính một lần dù làm nhiều bài). Chọn đề, lớp rồi đọc số ở dòng này.',
@@ -61,12 +86,12 @@ const HD = {
     'Kiểm tra bảng kết quả: ô đỏ là câu chưa có đáp án – chọn đáp án trực tiếp trong bảng.',
     'Bấm <b>Dùng đề này</b> để học sinh làm, hoặc <b>⬇ Tải đề đã chuẩn hoá (Word)</b> để lưu trữ.',
     '<b>Lưu ý với PDF</b>: PDF không lưu được thông tin gạch chân, nên đề PDF cần có bảng đáp án hoặc dòng "Đáp án:".'] },
-  sec: { t: 'Bảo mật', b: ['<b>Chế độ một máy</b>: phần mềm không có mật khẩu mặc định. Lần đầu mở 🔐 Quản trị, thầy/cô tự đặt <b>mật khẩu quản trị</b> (xem kết quả, chấm thẻ) và <b>mật khẩu cấp cao</b> (đổi cài đặt, xoá dữ liệu) cho máy đó – hãy đặt ngay sau khi cài.', 'Mật khẩu lưu trên máy dạng mã băm PBKDF2 có muối ngẫu nhiên, không nằm trong mã nguồn; tải lại trang phải đăng nhập lại.', '<b>Chế độ thành phố</b>: quyền do tài khoản giáo viên và <b>luật bảo mật Firebase</b> quyết định. Sau mỗi bản cập nhật, quản trị tổng bấm <b>📋 Sao chép luật bảo mật</b> và dán lại vào Firestore → Rules → Publish.'] }
+  sec: { t: 'Bảo mật', b: ['<b>Chế độ một máy</b>: vào 🔐 Quản trị bằng <b>mật khẩu vòng ngoài</b> dùng chung cho giáo viên (do quản trị cung cấp). Đổi cài đặt, xoá dữ liệu cần thêm <b>mật khẩu cấp cao</b> do thầy/cô tự đặt cho máy đó.', 'Mật khẩu lưu trên máy dạng mã băm PBKDF2 có muối ngẫu nhiên, không nằm trong mã nguồn; tải lại trang phải đăng nhập lại.', '<b>Chế độ thành phố</b>: quyền do tài khoản giáo viên và <b>luật bảo mật Firebase</b> quyết định. Sau mỗi bản cập nhật, quản trị tổng bấm <b>📋 Sao chép luật bảo mật</b> và dán lại vào Firestore → Rules → Publish.'] }
 };
 HD.card = HD.live;
 function huongDan(key) {
   const h = HD[key]; if (!h) return '';
-  return `<details class="howto hd"><summary>📘 Hướng dẫn: ${h.t}</summary><ol>${h.b.map(x => `<li>${x}</li>`).join('')}</ol></details>`;
+  return `<details class="howto hd"><summary><i class="ii" aria-hidden="true">i</i><span>Hướng dẫn: ${h.t}</span></summary><ol>${h.b.map(x => `<li>${x}</li>`).join('')}</ol></details>`;
 }
 
 /* HƯỚNG DẪN CHẤM PHIẾU TÔ HUẾ SMART 7991 (hiện ở đầu phần chấm phiếu và trong trang Hướng dẫn) */

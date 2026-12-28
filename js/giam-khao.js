@@ -16,11 +16,13 @@
   const G0 = { get: P.getItem, set: P.setItem, del: P.removeItem };
   const doc = k => { try { return G0.get.call(ss, k); } catch (_) { return null; } }, ghi = (k, v) => { try { G0.set.call(ss, k, v); return true; } catch (_) { return false; } };
   const q = new URLSearchParams(location.search);
+  const doiLui = f => { const h = Date.now() + 2000, tai = () => { if (typeof NAV !== 'undefined' && (NAV.hen || NAV.cho || NAV.sau) && Date.now() < h) return setTimeout(tai, 40); f(); }; setTimeout(tai, 40); };
   const GK = window.GK = {
     on: false, TK,
     laTen: em => BAT && String(em || '').trim().toLowerCase() === TK,
     laTK: (em, pw) => GK.laTen(em) && pw === MK,
-    vao() { if (GK.on) return bangVai(); ghi(CO, '1'); location.reload(); }
+    vao() { if (GK.on) return bangVai(); ghi(CO, '1'); // cửa sổ đăng nhập vừa đóng: đợi trình duyệt lùi lịch sử xong rồi mới tải lại, nếu không lệnh tải lại bị huỷ
+      doiLui(() => location.reload()); }
   };
   if (!BAT) return;
   if (q.get('giamkhao') === '1') {
@@ -264,7 +266,7 @@
     t = document.createElement('div'); t.id = 'gkBar'; document.body.appendChild(t);
     t.innerHTML = `<b class="gkt">🧑‍⚖️ DEMO <span>GIÁM KHẢO – dữ liệu giả lập</span></b><select aria-label="Chọn vai">${Object.keys(VAI).map(k => `<option value="${k}" ${k === r ? 'selected' : ''}>${VAI[k].i} ${VAI[k].ten}</option>`).join('')}</select><button data-v="hd" title="Hướng dẫn giám khảo">❔<span> Hướng dẫn</span></button><button data-v="lai" title="Đặt lại dữ liệu mẫu">↺<span> Đặt lại</span></button><button data-v="ra" title="Thoát bản demo">🚪<span> Thoát</span></button>`;
     t.querySelector('select').onchange = e => doiVai(e.target.value);
-    const veLai = tatCa => { GK._bo = true; clearTimeout(hen); xoaDemo(tatCa); location.href = location.pathname + (tatCa ? '' : location.search); };
+    const veLai = tatCa => { GK._bo = true; clearTimeout(hen); dongHet(); doiLui(() => { xoaDemo(tatCa); location.href = location.pathname + (tatCa ? '' : location.search); }); };
     t.querySelector('[data-v=hd]').onclick = bangVai;
     t.querySelector('[data-v=lai]').onclick = async () => { if (await confirmBox('Đặt lại bản demo?', 'Đưa toàn bộ dữ liệu mẫu về như ban đầu.', 'Đặt lại')) veLai(false); };
     t.querySelector('[data-v=ra]').onclick = async () => { if (await confirmBox('Thoát bản demo?', 'Trở về phần mềm thật. Dữ liệu thử sẽ bị xoá.', 'Thoát')) veLai(true); };

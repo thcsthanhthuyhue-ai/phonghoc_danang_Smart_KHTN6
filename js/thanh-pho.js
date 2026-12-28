@@ -8,9 +8,9 @@ async function cityLogin() {
   return new Promise(res => {
     const done = v => { closeModal('cLogin'); res(v); };
     const ov = modal('cLogin', '🔐 Giáo viên đăng nhập', `<div class="adm-tabs"><button data-t="in" class="on">Đăng nhập</button><button data-t="reg">Đăng ký tài khoản</button></div>
-      <div class="adm-sec on" id="cl-in"><div class="form-grid"><label>Email<input id="lEm" type="email" autocomplete="username" value="${esc((CITY.U && CITY.U.email) || '')}"></label><label>Mật khẩu<input id="lPw" type="password" autocomplete="current-password"></label></div>
+      <div class="adm-sec on" id="cl-in">${huongDan('dn')}<div class="form-grid"><label>Email<input id="lEm" type="email" autocomplete="username" value="${esc((CITY.U && CITY.U.email) || '')}"></label><label>Mật khẩu<input id="lPw" type="password" autocomplete="current-password"></label></div>
         <div class="row"><button class="btn main" id="lGo">Đăng nhập</button><button class="btn ghost" id="lFor">Quên mật khẩu?</button></div></div>
-      <div class="adm-sec" id="cl-reg"><p class="note">Chọn đúng <b>trường</b> và <b>họ tên của thầy/cô</b> trong danh sách giáo viên toàn thành phố. Hệ thống cấp <b>mật khẩu tạm</b>, gửi <b>email xác nhận</b>; sau khi xác nhận email, thầy/cô đăng nhập và <b>đổi sang mật khẩu riêng</b>. Tài khoản khớp danh sách được <b>duyệt tự động</b>; trường hợp khác chờ quản trị duyệt.</p>
+      <div class="adm-sec" id="cl-reg">${huongDan('dk')}<p class="note">Chọn đúng <b>trường</b> và <b>họ tên của thầy/cô</b> trong danh sách giáo viên toàn thành phố. Hệ thống cấp <b>mật khẩu tạm</b>, gửi <b>email xác nhận</b>; sau khi xác nhận email, thầy/cô đăng nhập và <b>đổi sang mật khẩu riêng</b>. Tài khoản khớp danh sách được <b>duyệt tự động</b>; trường hợp khác chờ quản trị duyệt.</p>
         <div class="form-grid"><label>Email (tự gõ)<input id="rEm" type="email" autocomplete="email" placeholder="ten@gmail.com"></label><label>Trường<select id="rSch"><option value="">⏳ Đang tải danh sách trường…</option></select></label>
         <label>Họ và tên<select id="rName" disabled><option value="">– Chọn trường trước –</option></select></label></div>
         <label class="chk"><input type="checkbox" id="rSuper"> Tôi là <b>quản trị tổng</b> (email đã khai báo khi cài đặt hệ thống)</label>

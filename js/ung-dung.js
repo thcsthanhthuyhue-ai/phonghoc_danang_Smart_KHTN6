@@ -988,34 +988,32 @@ function openHelp() {
 /* ================== QUẢN TRỊ (giao diện tiếng Việt dành cho giáo viên) ================== */
 let ADM = { sort: 'timeDesc', topic: 'ALL', mode: 'ALL', lop: 'ALL', truong: 'ALL', sel: new Set(), f: { q: '', d1: '', d2: '', s1: null, s2: null } };
 async function openAdmin() {
-  if (CITY.on()) return openCityAdmin();
+  if (CITY.on()) { if (await vongNgoai()) return openCityAdmin(); return; }
   if (!await adminLogin()) return;
   renderAdmin('res');
 }
 /* trạng thái đăng nhập quản trị (chế độ một máy) – chỉ trong bộ nhớ trang */
 let ADMIN_OK = false;
-async function datMatKhauLanDau() {
+async function datMatKhauLanDau() { // lần đầu cần quyền cấp cao trên máy này
   return new Promise(res => {
-    const ov = modal('pwSetup', '🔐 Đặt mật khẩu cho máy này', `<p>Máy này chưa có mật khẩu. Phần mềm <b>không có mật khẩu mặc định</b> – thầy/cô tự đặt 2 mật khẩu (mỗi mật khẩu ít nhất 8 kí tự, có cả chữ và số, hai mật khẩu khác nhau):</p>
-      <div class="form-grid"><label>Mật khẩu quản trị (xem kết quả, chấm thẻ)<input type="password" id="ps1" autocomplete="new-password"></label><label>Nhập lại<input type="password" id="ps2" autocomplete="new-password"></label>
-      <label>Mật khẩu cấp cao (đổi cài đặt, xoá dữ liệu)<input type="password" id="ps3" autocomplete="new-password"></label><label>Nhập lại<input type="password" id="ps4" autocomplete="new-password"></label></div>
-      <p class="note">⚠️ Hãy đặt ngay sau khi cài phần mềm, đừng để học sinh mở trước. Mật khẩu chỉ lưu trên máy này dạng mã băm có muối ngẫu nhiên; quên mật khẩu thì xoá dữ liệu trình duyệt của trang để đặt lại (mất kết quả lưu trên máy).</p><div class="fb" id="psFb"></div>`,
+    const ov = modal('pwSetup', '🛡 Đặt mật khẩu cấp cao cho máy này', `<p>Máy này chưa có <b>mật khẩu cấp cao</b> (dùng khi đổi cài đặt, xoá dữ liệu). Thầy/cô tự đặt, ít nhất 8 kí tự, có cả chữ và số:</p>
+      <div class="form-grid"><label>Mật khẩu cấp cao<input type="password" id="ps3" autocomplete="new-password"></label><label>Nhập lại<input type="password" id="ps4" autocomplete="new-password"></label></div>
+      <p class="note">⚠️ Mật khẩu chỉ lưu trên máy này dạng mã băm; quên mật khẩu thì xoá dữ liệu trình duyệt của trang để đặt lại (mất kết quả lưu trên máy).</p><div class="fb" id="psFb"></div>`,
       `<button class="btn ghost" id="psNo">Huỷ</button><button class="btn main" id="psOk">Lưu mật khẩu</button>`, true);
     const done = v => { closeModal('pwSetup'); res(v); };
     ov.querySelector('.x').onclick = () => done(false); $('#psNo').onclick = () => done(false);
     $('#psOk').onclick = async () => {
-      const a = $('#ps1').value, b = $('#ps2').value, c = $('#ps3').value, d = $('#ps4').value, fb = m => feedback($('#psFb'), 'bad', m);
-      if (!PW_MANH(a) || !PW_MANH(c)) return fb('Mỗi mật khẩu cần ít nhất 8 kí tự, có cả chữ và số.');
-      if (a !== b || c !== d) return fb('Nhập lại chưa khớp.'); if (a === c) return fb('Mật khẩu cấp cao phải khác mật khẩu quản trị.');
+      const c = $('#ps3').value, d = $('#ps4').value, fb = m => feedback($('#psFb'), 'bad', m);
+      if (!PW_MANH(c)) return fb('Mật khẩu cần ít nhất 8 kí tự, có cả chữ và số.'); if (c !== d) return fb('Nhập lại chưa khớp.');
+      if (await pwOK('admin', c)) return fb('Mật khẩu cấp cao phải khác mật khẩu quản trị.');
       $('#psOk').disabled = true; $('#psOk').textContent = 'Đang lưu…';
-      await pwSet('admin', a); await pwSet('super', c); toast('✔ Đã đặt mật khẩu cho máy này'); done(true);
+      await pwSet('super', c); toast('✔ Đã đặt mật khẩu cấp cao cho máy này'); done(true);
     };
   });
 }
 async function adminLogin() {
   if (ADMIN_OK) return true;
-  if (!pwHas('admin') || !pwHas('super')) { if (!await datMatKhauLanDau()) return false; ADMIN_OK = true; return true; }
-  const pw = await askPassword('🔐 Đăng nhập quản trị', 'Nhập <b>mật khẩu quản trị</b> (dành cho giáo viên).');
+  const pw = await askPassword('🔐 Đăng nhập quản trị', 'Nhập <b>mật khẩu vòng ngoài</b> (dành cho giáo viên). Máy đã đổi mật khẩu quản trị thì nhập mật khẩu đã đổi.');
   if (pw === null) return false;
   if (!await pwOK('admin', pw)) { toast('✘ Sai mật khẩu quản trị'); return false; }
   ADMIN_OK = true; return true;
@@ -1115,7 +1113,7 @@ function renderAdmin(tab) {
       <li>Chọn Firebase → Lưu → Kiểm tra kết nối → Đăng nhập Firebase → bấm <b>Tải bản HTML đã gắn cấu hình</b> và gửi file đó (hoặc đưa lên web) cho học sinh.</li></ol>
       <p class="note">apiKey của Firebase không phải mật khẩu; dữ liệu được bảo vệ bằng quy tắc bảo mật: học sinh chỉ được <b>nộp</b> bài, chỉ tài khoản giáo viên mới được <b>xem, xoá</b> kết quả.</p></details>
     <details class="howto"><summary>📘 Hướng dẫn cài đặt Google Sheets</summary><ol><li>Tạo Google Sheets mới → Tiện ích mở rộng → Apps Script → dán mã tải ở nút trên → đổi <code>SECRET</code> → Lưu.</li><li>Triển khai → Tùy chọn triển khai mới → Ứng dụng web → Thực thi: Tôi; Quyền truy cập: Bất kỳ ai → sao chép URL <code>/exec</code>.</li><li>Dán URL và SECRET vào ô trên → Lưu → Kiểm tra kết nối → Tải bản HTML đã gắn cấu hình.</li></ol></details></div>
-  <div class="adm-sec" id="adm-sec"><p>Mật khẩu do thầy/cô tự đặt cho <b>từng máy</b> (phần mềm không có mật khẩu mặc định), lưu dạng <b>mã băm PBKDF2-SHA256, 310 000 vòng, muối ngẫu nhiên riêng của máy</b> – không nằm trong mã nguồn. Đổi mật khẩu cần <b>mật khẩu cấp cao</b>. Chế độ thành phố (Firebase) không dùng các mật khẩu này mà dùng tài khoản giáo viên.</p>
+  <div class="adm-sec" id="adm-sec"><p>Vào quản trị bằng <b>mật khẩu vòng ngoài</b> dùng chung cho giáo viên; đổi ở đây thì <b>chỉ đổi trên máy này</b>. Mọi mật khẩu chỉ lưu dạng <b>mã băm PBKDF2-SHA256 có muối</b>. Đổi mật khẩu cần <b>mật khẩu cấp cao</b>. Chế độ thành phố (Firebase) còn phải đăng nhập tài khoản giáo viên.</p>
     <div class="form-grid"><label>Mật khẩu quản trị mới<input type="password" id="pA1" autocomplete="new-password"></label><label>Nhập lại<input type="password" id="pA2" autocomplete="new-password"></label></div><div class="row"><button class="btn main" id="pA">Đổi mật khẩu quản trị</button></div>
     <div class="form-grid"><label>Mật khẩu cấp cao mới<input type="password" id="pS1" autocomplete="new-password"></label><label>Nhập lại<input type="password" id="pS2" autocomplete="new-password"></label></div><div class="row"><button class="btn warm" id="pS">Đổi mật khẩu cấp cao</button><button class="btn ghost" id="pOut">Đăng xuất</button></div><div class="fb" id="pFb"></div></div>`;
   modal('admin', '🔐 Quản trị – Phòng học đa năng KHTN 6', body, `<button class="btn ghost" onclick="closeModal('admin')">Đóng</button>`);
@@ -1260,6 +1258,7 @@ function renderAdmin(tab) {
   /* --- bảo mật --- */
   const change = async (lvl, a, b) => {
     const p1 = $(a).value, p2 = $(b).value; if (!PW_MANH(p1)) return feedback($('#pFb'), 'bad', 'Mật khẩu mới cần ít nhất 8 kí tự, có cả chữ và số.'); if (p1 !== p2) return feedback($('#pFb'), 'bad', 'Hai lần nhập không khớp.');
+    if (!pwHas('super')) { await datMatKhauLanDau(); return; }
     const pw = await askPassword('🛡 Bảo mật cấp cao', 'Nhập <b>mật khẩu cấp cao hiện tại</b>.'); if (pw === null) return;
     if (!await pwOK('super', pw)) return feedback($('#pFb'), 'bad', '✘ Sai mật khẩu cấp cao.');
     if (await pwOK(lvl === 'admin' ? 'super' : 'admin', p1)) return feedback($('#pFb'), 'bad', 'Mật khẩu quản trị và mật khẩu cấp cao phải khác nhau.');

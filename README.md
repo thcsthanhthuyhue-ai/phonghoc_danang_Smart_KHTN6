@@ -73,7 +73,7 @@ Nháy đúp `index.html` là chạy (không cần mạng, trừ chế độ thà
 ## Bảo mật
 
 - Mã nguồn công khai trên GitHub nên **không chứa mật khẩu hay mã băm mặc định**.
-- Chế độ một máy: lần đầu mở 🔐 Quản trị, giáo viên tự đặt mật khẩu quản trị và mật khẩu cấp cao cho máy đó (PBKDF2-SHA256, 310 000 vòng, muối ngẫu nhiên). Mật khẩu chỉ bảo vệ dữ liệu trên chính máy đó.
+- Chế độ một máy: vào 🔐 Quản trị bằng mật khẩu vòng ngoài dùng chung (mã nguồn chỉ có mã băm PBKDF2-SHA256 có muối); mật khẩu cấp cao do giáo viên tự đặt cho máy đó. Mật khẩu chỉ bảo vệ dữ liệu trên chính máy đó.
 - Chế độ thành phố: quyền do tài khoản giáo viên Firebase và **luật bảo mật Firestore** quyết định. Sau khi cập nhật phần mềm, quản trị tổng sao chép lại luật bảo mật (🔐 Quản trị → Kết nối Firebase → 📋 Sao chép luật) và dán vào Firebase Console → Firestore → Rules → Publish.
 - `apiKey` của Firebase trong `js/cau-hinh.js` là mã định danh công khai, không phải mật khẩu.
 

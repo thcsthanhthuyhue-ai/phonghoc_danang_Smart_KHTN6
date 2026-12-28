@@ -243,11 +243,11 @@ function sha256hex(str) {
   return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
 }
 /* ===== MẬT KHẨU QUẢN TRỊ / CẤP CAO (chế độ một máy) =====
-   - KHÔNG có mật khẩu hay mã băm mặc định nào trong mã nguồn (mã nguồn công khai trên GitHub).
-   - Lần đầu mở 🔐 Quản trị trên một máy, giáo viên tự đặt 2 mật khẩu cho máy đó.
+   - Vòng ngoài: một mật khẩu dùng chung cho giáo viên để mở 🔐 Quản trị. Mã nguồn chỉ có MÃ BĂM có muối, không có mật khẩu.
+   - Cấp cao: giáo viên tự đặt cho từng máy khi cần đổi cài đặt, xoá dữ liệu.
    - Lưu dạng PBKDF2-SHA256 (310 000 vòng) với "muối" ngẫu nhiên riêng của từng máy.
    - Trạng thái đăng nhập chỉ giữ trong bộ nhớ trang (tải lại trang phải nhập lại).
-   Chế độ thành phố (Firebase) KHÔNG dùng các mật khẩu này: quyền do tài khoản giáo viên
+   Chế độ thành phố (Firebase): qua vòng ngoài vẫn phải đăng nhập tài khoản riêng; quyền do tài khoản giáo viên
    và luật bảo mật trên máy chủ Firebase quyết định. */
 const LS_PW2 = 'PDLA_KHTN6_pw2', LS_PW_OLD = 'PDLA_KHTN6_pw', PW_IT = 310000;
 const hexOf = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -268,14 +268,25 @@ async function pwSet(lvl, pw) {
   const all = store.get(LS_PW2, {}); all[lvl] = rec; store.set(LS_PW2, all);
   const old = store.get(LS_PW_OLD, {}); if (old[lvl]) { delete old[lvl]; store.set(LS_PW_OLD, old); }
 }
+const OUTER = { s: 'f94c5fa484be0d0fce1e4e4102714607', i: 600000, h: '795f36540d46eead964791878457a15f773125f97cd5658c8dfa480eb9b7a860' };
+async function outerOK(pw) { try { return !!pw && coSubtle() && sameStr(await pbkdf2Hex(pw, OUTER.s, OUTER.i), OUTER.h); } catch (_) { return false; } }
+/* cửa vòng ngoài: hỏi một lần cho mỗi thẻ trình duyệt; bản demo giám khảo không hỏi */
+async function vongNgoai() {
+  if ((window.GK && GK.on) || sessionStorage.getItem('PDLA_vongngoai') === OUTER.h.slice(0, 12)) return true;
+  const pw = await askPassword('🔐 Quản trị – vòng ngoài', 'Nhập <b>mật khẩu vòng ngoài</b> (dành cho giáo viên). Sau đó thầy/cô đăng nhập bằng <b>tài khoản riêng</b>.<br><small>Giám khảo: nhập mật khẩu tài khoản demo.</small>');
+  if (pw === null) return false;
+  if (window.GK && GK.laTK('giamkhao', pw)) { GK.vao(); return false; } // giám khảo nhập mật khẩu demo: vào thẳng bản demo
+  if (!await outerOK(pw)) { toast('✘ Sai mật khẩu vòng ngoài'); return false; }
+  sessionStorage.setItem('PDLA_vongngoai', OUTER.h.slice(0, 12)); return true;
+}
 async function pwOK(lvl, pw) {
   if (!pw) return false;
   const rec = store.get(LS_PW2, {})[lvl];
   if (rec && rec.h) return sameStr(await pwDerive(pw, rec), rec.h);
   /* mật khẩu riêng đặt bằng bản cũ trên máy này → kiểm tra theo cách cũ rồi nâng cấp */
   const old = store.get(LS_PW_OLD, {})[lvl];
-  if (old && sameStr(legacyHash(pw), old)) { await pwSet(lvl, pw); return true; }
-  return false;
+  if (old) { if (!sameStr(legacyHash(pw), old)) return false; await pwSet(lvl, pw); return true; }
+  return lvl === 'admin' && outerOK(pw); // chưa đổi mật khẩu trên máy này: dùng mật khẩu vòng ngoài
 }
 function legacyHash(pw) { const S = 'PDLA-KHTN6|ThanhThuy|v1'; let h = sha256hex(S + '|' + pw); for (let k = 0; k < 20000; k++) h = sha256hex(h + S); return h; }
 const PW_MANH = p => p.length >= 8 && /[a-zA-Z]/.test(p) && /\d/.test(p);
