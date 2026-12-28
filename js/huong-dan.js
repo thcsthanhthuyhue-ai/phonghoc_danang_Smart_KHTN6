@@ -5,6 +5,8 @@
 const HD = {
   res: { t: 'Kết quả – lọc, tìm kiếm, xuất Excel', b: [
     '<b>Lọc theo đề / chế độ / lớp / trường</b>: chọn ở các ô phía trên. Ô có nhiều lựa chọn (ví dụ trường) cho phép <b>gõ vài chữ để tìm</b>, không cần dấu: gõ <i>thcs thanh</i> sẽ hiện THCS Thanh Thủy, THCS Thủy Thanh…',
+    '<b>Số học sinh đã làm bài</b>: xem dòng 👥 ngay trên bảng (mỗi em tính một lần dù làm nhiều bài). Chọn đề, lớp rồi đọc số ở dòng này.',
+    '<b>Thí sinh tự do</b>: em chưa có tên trong danh sách tự gõ họ tên để vào làm. Chọn <b>🙋 Thí sinh tự do</b> ở ô lọc để xem riêng; file Excel ghi rõ ở cột Ghi chú. Em chọn trường nào thì giáo viên trường đó thấy kết quả.',
     '<b>Tìm học sinh</b>: gõ họ tên, số báo danh, lớp hoặc tên đề vào ô 🔎 – bảng lọc ngay khi gõ.',
     '<b>Lọc theo thời gian nộp</b>: chọn <b>Từ ngày</b> và/hoặc <b>Đến ngày</b>. Để trống là không giới hạn.',
     '<b>Lọc theo điểm</b> (thang 10): nhập <b>Điểm từ</b> … <b>đến</b> … Ví dụ 0 đến 4,9 để tìm học sinh chưa đạt.',
@@ -23,7 +25,7 @@ const HD = {
   ros: { t: 'Danh sách học sinh', b: [
     'Bấm <b>⬇ File mẫu</b> → điền các cột STT, Họ và tên, Số báo danh, Lớp, Trường, Số thẻ (mỗi học sinh một dòng).',
     'Bấm <b>⬆ Tải danh sách lên</b> (Excel .xlsx hoặc .csv). Danh sách mới <b>thay toàn bộ</b> danh sách cũ của trường. Chỉ cần sửa vài em thì không phải tải lại: tìm tên rồi bấm <b>✏️ Sửa</b> hoặc <b>🗑 Xoá</b>, thêm em mới bằng <b>➕ Thêm học sinh</b>.',
-    'Khi làm bài, học sinh chọn trường rồi gõ vài chữ của họ tên, chọn đúng tên mình – số báo danh, lớp tự điền.',
+    'Khi làm bài, học sinh chọn trường rồi gõ vài chữ của họ tên, chọn đúng tên mình – số báo danh, lớp tự điền. Em chưa có tên bấm <b>🙋 Thí sinh tự do</b>, tự gõ họ tên và lớp.',
     'Cột <b>Số thẻ</b> (không bắt buộc): số thẻ A–B–C–D của học sinh, đánh riêng cho từng khối. Để trống thì phần mềm tự cấp; khi tải danh sách mới, em nào đã có số (cùng họ tên, số báo danh) giữ nguyên số cũ, em mới nhận số kế tiếp – không phải in lại thẻ cũ. Bấm ⬇ Tải danh sách hiện có để xem / lưu số thẻ đã cấp.'] },
   live: { t: 'Lớp học tương tác – chấm bằng thẻ A–B–C–D', b: [
     'Bấm <b>🪪 Lớp học tương tác</b> → chọn <b>Thẻ tương tác theo lớp</b> (khuyên dùng) hoặc <b>Thẻ tương tác nhiều lớp</b>. Nút <b>◀</b> ở góc trái trở về màn hình chọn này.',

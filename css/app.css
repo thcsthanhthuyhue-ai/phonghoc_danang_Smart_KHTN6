@@ -631,3 +631,12 @@ table.bangma.to th,table.bangma.to td{font-size:30px;padding:8px 22px}
 }
 /* bảng kết quả: bấm tên cột để sắp xếp */
 .adm-table th.sx{cursor:pointer;user-select:none;-webkit-user-select:none}.adm-table th.sx:hover,.adm-table th.sx:focus-visible{filter:brightness(1.35)}.adm-table th.sx i{font-style:normal;font-size:.8em;margin-left:3px}
+
+/* chọn vai khi vào làm bài: có trong danh sách / thí sinh tự do */
+.zvai{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.zvai button{font:inherit;text-align:left;padding:10px 12px;border:2px solid #d9c2dc;border-radius:12px;background:#fff;color:#3b1240;cursor:pointer;min-height:44px}
+.zvai button b,.zvai button small{display:block}
+.zvai button.on{border-color:#8e1f8f;background:#f8e9f9;box-shadow:inset 0 0 0 1px #8e1f8f}
+@media(max-width:480px){.zvai{gap:6px}.zvai button{padding:8px}}
+.sugg .dem{margin:0;padding:8px 12px;background:#f6eef7;color:#4a2150;font-size:.9em;position:sticky;top:0}
+.sugg .btn{margin:8px 12px}

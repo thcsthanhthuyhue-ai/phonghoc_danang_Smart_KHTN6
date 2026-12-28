@@ -17,6 +17,7 @@ Sau 1–2 phút, trang GitHub Pages tự cập nhật.
 | `js/cau-hinh.js` | **Cấu hình**: Firebase, thời gian làm bài, số giây được rời màn hình, địa chỉ web | ✅ Quản trị sửa |
 | `js/danh-sach-chuong.js` | **Danh sách chương** hiển thị trên trang chủ | ✅ Khi thêm chương |
 | `js/tro-choi.js` | Trò chơi ô chữ (dữ liệu ô chữ nằm cuối mỗi `chuongN/du-lieu.js`, mục `OCHU[N]`) | Người lập trình |
+| `huong-dan-giao-vien.html`, `huong-dan/` | **Bản hướng dẫn cho giáo viên** (đăng ký, đăng nhập, danh sách, xem điểm, Excel, thẻ, phiếu tô) và ảnh minh hoạ | ✅ |
 | `js/huong-dan.js` | Nội dung **hướng dẫn** hiện ở đầu mỗi thẻ trong 🔐 Quản trị | ✅ |
 | `js/boi-canh.js` | **Bối cảnh thực tiễn** ghép trước câu đúng sai / trả lời ngắn (khoá `B5:tf:0` = Bài 5, câu đúng sai đầu tiên) | ✅ Giáo viên sửa |
 | `chuong1/du-lieu.js` … | Tên bài, hình minh hoạ, **ngân hàng câu hỏi** (kiểm tra + luyện tập) của từng chương | ✅ Giáo viên sửa |
