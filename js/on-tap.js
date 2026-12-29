@@ -56,9 +56,46 @@ function otMo(l) {
    <h3>📝 ${OT_TEN}</h3><p>Mỗi đề: <b>${dem(['MC'])}</b> câu nhiều lựa chọn (3 điểm), <b>${dem(['TF'])}</b> câu đúng sai (2,5 điểm), <b>${dem(['SET', 'NUM'])}</b> câu trả lời ngắn (1,5 điểm). <b>Thang điểm 7.</b> Làm lại sẽ ra câu khác.</p>
    <div class="row"><button class="btn main bigbtn" id="otP">📝 Làm bài ôn tập</button><button class="btn warm" id="otX">🧪 Làm thử như thi</button></div>
    <p class="note"><b>Làm bài ôn tập:</b> xem đúng sai và giải thích sau từng câu, xem lại được câu trước. <b>Làm thử như thi:</b> tính giờ, nộp bài mới biết điểm. Em chọn tên trong danh sách lớp như khi làm bài kiểm tra.</p>
+   <fieldset class="fs"><legend>👩‍🏫 Dành cho giáo viên</legend><div class="row"><button class="btn" id="otW">⬇ Tải đề cương KHTN ${l} (Word)</button></div><p class="note">Cần đăng nhập tài khoản giáo viên. File gồm nội dung ôn tập, một đề đúng ma trận, đáp án và lời giải ở trang riêng cuối file. Mỗi lần tải là một đề khác.</p></fieldset>
    <details class="howto"><summary>📋 Nội dung ôn tập (${G.tn.length} yêu cầu)</summary><ol>${G.tn.map(o => `<li>${esc(o.t)} <small>(${nh[o.k]})</small></li>`).join('')}</ol><p class="note">Ngân hàng: ${mc} câu nhiều lựa chọn, ${tf} tình huống đúng sai; câu tính toán đổi số liệu mỗi lần.</p></details>`, `<button class="btn ghost" onclick="closeModal('onTapBox')">Đóng</button>`);
   $$('#onTapBox [data-l]').forEach(b => b.onclick = () => otMo(b.dataset.l));
+  $('#otW').onclick = e => otTai(l, e.currentTarget);
   $('#otP').onclick = () => { closeModal('onTapBox'); openStart('practice', 'OT' + l); }; $('#otX').onclick = () => { closeModal('onTapBox'); openStart('test', 'OT' + l); };
+}
+/* ---------- giáo viên tải đề cương ra Word (.docx) ---------- */
+async function otLaGV() { // chỉ tài khoản giáo viên đã duyệt (hoặc quản trị) mới tải được
+  if (window.GK && GK.quanTri && GK.quanTri()) return false; // bản demo giám khảo đang ở vai Học sinh: chuyển sang vai Quản trị tổng
+  return CITY.on() ? await ptNhoDN() || await cityLogin() : adminLogin();
+}
+async function otTai(l, nut) {
+  if (!await otLaGV()) return;
+  const cu = nut.textContent; nut.disabled = true; nut.textContent = '⏳ Đang tạo file…';
+  try { download(await otDocx(l), `De_cuong_on_tap_KHTN_${l}_${new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16).replace(/\D/g, '')}.docx`); toast('✔ Đã tải đề cương KHTN ' + l); }
+  catch (e) { toast('✘ ' + e.message); }
+  nut.disabled = false; nut.textContent = cu;
+}
+async function otDocx(l) {
+  const cuL = LANG, cuT = TEX_DEC; LANG = 'vi'; TEX_DEC = ',';
+  try {
+    const G = OT[l].tn, X = otRaDe('OT' + l), B = BANKS[X[0].t], lay = p => X.filter(x => x.p === p).map(x => B[p][x.i]), DO = 'C00000', XANH = '1F4E79';
+    const doi = (t, bang) => t.replace(/[0-9+-]/g, c => bang['0123456789+-'.indexOf(c)]);
+    const T = o => texChu(String(tr(o) == null ? '' : tr(o)).replace(/<sub>(.*?)<\/sub>/g, (m, t) => doi(t, '₀₁₂₃₄₅₆₇₈₉₊₋')).replace(/<sup>(.*?)<\/sup>/g, (m, t) => doi(t, '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')));
+    const muc = { B: 'Biết', H: 'Hiểu', V: 'Vận dụng' }, mc = lay('mc').map(q => ({ q, o: xaoTron(q.o.map((_, j) => j)) })), tf = lay('tf'), sa = lay('sa');
+    const them = async ({ P, PL, pic }) => {
+      const hinh = async q => { const src = await hinhPNG(q.img); return src ? pic(src) : ''; }, dau = (t, o) => P(t, Object.assign({ b: true, c: DO }, o)), LG = e => e && T(e) ? PL('Lời giải: ', T(e), { i: true, c: XANH }) : '', sang = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+      let b = dau('A. NỘI DUNG ÔN TẬP', { sz: 28 }) + G.map((o, i) => P(`${i + 1}. ${T(o.t)} (${{ MC: 'nhiều lựa chọn', TF: 'đúng / sai' }[o.k] || 'trả lời ngắn'})`)).join('');
+      b += sang + dau('B. ĐỀ ÔN TẬP', { sz: 28 }) + P('Thang điểm 7. Họ và tên: ………………………………………  Lớp: …………');
+      b += dau(`PHẦN I. Trắc nghiệm nhiều lựa chọn (${mc.length} câu, 3 điểm)`); for (const [i, { q, o }] of mc.entries()) b += PL(`Câu ${i + 1}. `, T(q.q)) + await hinh(q) + o.map((k, j) => P(`${'ABCD'[j]}. ${T(q.o[k])}`)).join('');
+      b += dau(`PHẦN II. Trắc nghiệm đúng sai (${tf.length} câu, 2,5 điểm)`); for (const [i, q] of tf.entries()) b += PL(`Câu ${i + 1}. `, T(q.ctx)) + await hinh(q) + q.s.map((x, j) => P(`${'abcd'[j]}) ${T(x[0])}`)).join('');
+      b += dau(`PHẦN III. Trắc nghiệm trả lời ngắn (${sa.length} câu, 1,5 điểm)`); for (const [i, q] of sa.entries()) b += PL(`Câu ${i + 1}. `, T(q.q)) + await hinh(q) + P('Trả lời: ………………………');
+      b += sang + dau('C. ĐÁP ÁN VÀ LỜI GIẢI (dành cho giáo viên)', { sz: 28 }) + dau('PHẦN I');
+      mc.forEach(({ q, o }, i) => { b += PL(`Câu ${i + 1}: `, `${'ABCD'[o.indexOf(q.a || 0)]}  [${muc[q.lv] || ''}]`, { c: DO }) + LG(q.e); });
+      b += dau('PHẦN II'); tf.forEach((q, i) => { b += PL(`Câu ${i + 1}: `, q.s.map((x, j) => `${'abcd'[j]}) ${x[1] ? 'Đúng' : 'Sai'}`).join('   '), { c: DO }) + q.s.map((x, j) => x[3] && T(x[3]) ? PL(`${'abcd'[j]}) `, T(x[3]), { i: true, c: XANH }) : '').join(''); });
+      b += dau('PHẦN III'); sa.forEach((q, i) => { b += PL(`Câu ${i + 1}: `, `${String(q.a).replace('.', ',')}  [${muc[q.lv] || ''}]`, { c: DO }) + LG(q.e); });
+      return b;
+    };
+    return await bankToDocx({ title: `ĐỀ CƯƠNG ÔN TẬP KHOA HỌC TỰ NHIÊN ${l}`, _phu: OT_TEN, mc: [], tf: [], sa: [], _them: them });
+  } finally { LANG = cuL; TEX_DEC = cuT; }
 }
 /* ---------- xếp hạng: điểm cao hơn đứng trước; bằng điểm thì ai làm nhanh hơn đứng trước; mỗi em tính lần tốt nhất ---------- */
 const otGio = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
