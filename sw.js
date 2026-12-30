@@ -1,5 +1,5 @@
 // Service worker – cho phép cài đặt, mở nhanh và mở được khi mạng yếu
-const C = 'pdla-v2-20261230a';
+const C = 'pdla-v2-20261230b';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pdla-v2-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 const cat = (q, r) => { if (r && r.ok) { const c = r.clone(); return caches.open(C).then(x => x.put(q, c)).catch(() => {}); } };
