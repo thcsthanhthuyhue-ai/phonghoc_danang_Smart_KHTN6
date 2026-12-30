@@ -18,7 +18,7 @@ async function quetQR(ctx, truoc) {
   document.body.appendChild(el); document.body.style.overflow = 'hidden'; const v = document.getElementById('qcV'), M = document.getElementById('qcM'); let st = null, dung = false;
   const dong = () => { if (dung) return; dung = true; if (st) st.getTracks().forEach(t => t.stop()); el.remove(); if (!document.querySelector('.ov.show')) document.body.style.overflow = ''; navDrop('qrCam'); }; navPush('qrCam', dong); document.getElementById('qcX').onclick = dong;
   /* xử lí một mã đã đọc; trả về true nếu xong */
-  const xuLi = t => { const p = maTach(t);
+  const xuLi = t => { t = String(t).replace(/gv\.html&bai=/, 'gv.html?app=gv&bai='); /* mã của bản cũ thiếu dấu ? */ const p = maTach(t);
     if (p) { if (ctx && p.loai !== ctx.loai) { M.innerHTML = `⚠️ Đây là mã <b>${MA_TEN[p.loai]}</b>, không phải ${MA_TEN[ctx.loai]}.`; return false; } const r = gom.them(p); if (!r.xong) { M.innerHTML = `✔ Đã nhận <b>${r.co}/${r.n}</b> mã. Còn thiếu mã số ${r.thieu.slice(0, 8).join(', ')}. Giữ nguyên máy, chờ mã tiếp theo.`; return false; } dong(); setTimeout(async () => { if (!ctx) return maNhanChung(p.loai, r.xong); try { await ctx.nhan(await maLoi(p.loai, r.xong)); } catch (e) { toast('✘ ' + e.message); } }, 60); return true; }
     const chu = (!ctx || ctx.loai === 'da') && maChuDapAn(t); if (chu) { dong(); setTimeout(async () => { try { ctx ? await ctx.nhan({ de: chu }) : await maNhanChung('', { de: chu }); } catch (e) { toast('✘ ' + e.message); } }, 60); return true; }
     if (ctx) { M.innerHTML = `⚠️ Đây không phải mã QR ${MA_TEN[ctx.loai]} của phần mềm này.`; return false; }

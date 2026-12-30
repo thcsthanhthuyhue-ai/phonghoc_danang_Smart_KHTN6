@@ -107,11 +107,11 @@ const CARD = (() => {
     for (let p0 = 0; p0 < W * H; p0++) {
       if (!bin[p0] || lab[p0]) continue;
       nl++; let sp = 0, n = 0, sx = 0, sy = 0, mnx = W, mxx = 0, mny = H, mxy = 0; st[sp++] = p0; lab[p0] = nl; const pix = [];
-      while (sp) { const p = st[--sp], x = p % W, y = (p - x) / W; n++; sx += x; sy += y; if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y; if (n <= 60000) pix.push(p);
+      while (sp) { const p = st[--sp], x = p % W, y = (p - x) / W; n++; sx += x; sy += y; if (x < mnx) mnx = x; if (x > mxx) mxx = x; if (y < mny) mny = y; if (y > mxy) mxy = y; if (n <= 400000) pix.push(p);
         if (x > 0 && bin[p - 1] && !lab[p - 1]) { lab[p - 1] = nl; st[sp++] = p - 1; } if (x < W - 1 && bin[p + 1] && !lab[p + 1]) { lab[p + 1] = nl; st[sp++] = p + 1; }
         if (y > 0 && bin[p - W] && !lab[p - W]) { lab[p - W] = nl; st[sp++] = p - W; } if (y < H - 1 && bin[p + W] && !lab[p + W]) { lab[p + W] = nl; st[sp++] = p + W; } }
       const bw = mxx - mnx + 1, bh = mxy - mny + 1;
-      if (n < 80 || n > 60000 || bw < 14 || bh < 14 || bw > W * .7 || bh > H * .7 || bw / bh > 3 || bh / bw > 3) continue;
+      if (n < 80 || n > 400000 || bw < 14 || bh < 14 || bw > W * .7 || bh > H * .7 || bw / bh > 3 || bh / bw > 3) continue;
       const fill = n / (bw * bh); if (fill < .22 || fill > .92) continue;
       const q = quad(pix, W, sx / n, sy / n); if (!q) { CARD_DBG.noquad++; continue; } CARD_DBG.cand++;
       const d = decode(g, W, H, q); if (d) out.push(d); else CARD_DBG.fail++;
