@@ -12,18 +12,18 @@
 <script>/* chuyển từ Zalo sang Chrome: trả lại phần #… của đường link */(function(){var u=new URL(location.href),h=u.searchParams.get('_h');if(h){u.searchParams.delete('_h');u.hash=h;history.replaceState(null,'',u.href);}})();</script>
 <script>/* trang riêng của giáo viên: luôn mang ?app=cham */if(!/[?&]app=cham\b/.test(location.search)){var u=new URL(location.href);u.searchParams.set('app','cham');history.replaceState(null,'',u.href);}</script>
 <title>Phòng học đa năng, thông minh KHTN 6</title>
-<link rel="stylesheet" href="css/app.css?v=20261229b">
+<link rel="stylesheet" href="css/app.css?v=20261230a">
 </head>
-<body>
+<body class="gvapp">
 <header class="app">
-  <div class="brand"><div class="logo">KHTN<br>6</div><div class="ten"><h1 id="hdTitle">PHÒNG HỌC ĐA NĂNG KHOA HỌC TỰ NHIÊN 6</h1><p id="hdSub"></p></div></div>
+  <div class="brand"><div class="logo">KHTN<br>6</div><div class="ten"><h1 id="hdTitle">PHÒNG HỌC ĐA NĂNG KHOA HỌC TỰ NHIÊN 6</h1><p id="hdSub">Khoa học tự nhiên 6 · Thí nghiệm ảo – Luyện tập – Kiểm tra</p></div></div>
   <div class="tools">
-    <button id="btnHome">🏠</button><button id="btnPractice">📝</button><button id="btnTest">🧪</button>
-    <button id="btnHelp">❓</button><button id="btnAdmin">🔐</button><button id="hdVisits">👁 …</button><button id="btnMute">🔊</button>
+    <button id="btnHome">🏠 <span class="hide-sm">Trang chủ</span></button><button id="btnPractice">📝 Luyện tập</button><button id="btnTest">🧪 Kiểm tra</button>
+    <button id="btnHelp">❓ <span class="hide-sm">Hướng dẫn</span></button><button id="btnAdmin">🔐 <span class="hide-sm">Quản trị</span></button><button id="hdVisits">👁 …</button><button id="btnMute" title="Âm thanh">🔊</button>
     <select id="hdLang" class="langsel" aria-label="Ngôn ngữ / Language / Langue"><option value="vi">🇻🇳 Tiếng Việt</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select>
   </div>
 </header>
-<main id="home"></main>
+<main id="home"><div class="gvhome"><div class="card instbox"><b>📲 Cài "Chấm phiếu" lên điện thoại</b><p>Bấm nút bên dưới, hoặc menu <b>⋮</b> của Chrome → <b>Cài đặt ứng dụng</b> / <b>Thêm vào màn hình chính</b>.</p><button class="btn main" id="gvInst" hidden="">📲 Cài đặt ngay</button></div><div class="card"><h2>📝 Chấm phiếu tô Huế Smart 7991</h2><button class="btn warm gvTo" id="caQR" style="width:100%;font-size:20px;padding:14px">📷 Quét mã QR trên máy tính</button><div id="caB"><p>Đăng nhập tài khoản giáo viên một lần để thấy các bài kiểm tra của mình.</p><button class="btn main gvTo" id="caIn">🔐 Đăng nhập</button></div></div></div></main>
 <section id="labView" hidden=""><div class="labbar"><button id="labBack">◀ 🏠</button><h2 id="labTitle"></h2></div><iframe id="labFrame" title="Phòng thí nghiệm ảo"></iframe></section>
 <footer class="credit">
   <b>Phòng học đa năng KHTN 6</b><br>
@@ -32,22 +32,33 @@
   <span class="cr"> Cộng tác viên ngôn ngữ: ThS. Dương Thị Thu Hằng (Tiếng Anh), ThS. Nguyễn Văn Cần (Tiếng Pháp)</span><br>
   Trường THCS Thanh Thủy – Thành phố Huế
 </footer>
-<div id="bootMsg" style="text-align:center;padding:40px;color:#6a1070;font-weight:700">⏳ Đang tải phòng học ảo…</div>
+<style>#bootMsg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:#fff;border:1px solid #ccc;border-radius:20px;padding:8px 18px;color:#6a1070;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.18);white-space:nowrap}#bootMsg.cho{background:#6a1070;color:#fff}</style><div id="bootMsg">⏳ Đang tải phòng học ảo…</div>
 
 <!-- Nạp phần mềm: thư viện → cấu hình → các chương (theo js/danh-sach-chuong.js) → giao diện -->
 <script src="js/cau-hinh.js"></script>
-<script src="js/giam-khao.js?v=20261229b"></script><!-- tài khoản demo cho giám khảo -->
+<script src="js/giam-khao.js?v=20261230a"></script><!-- tài khoản demo cho giám khảo -->
 <script src="js/danh-sach-chuong.js"></script>
 <script>
 (function () {
-  var V = '?v=20261229b'; // đổi số này khi cập nhật để máy học sinh tải bản mới
+  /* TRANG CHỜ: trang chủ hiện ngay từ file này. Bấm nút khi chưa nạp xong thì nhớ lại, nạp xong tự mở đúng nút đó */
+  var bam = '', cho = function (e) {
+    var n = e.target.closest && e.target.closest('button,[data-ot],[data-p],[data-x],[data-open]'), q = ''; if (!n) return; e.preventDefault(); e.stopPropagation();
+    if (n.id) q = '#' + n.id;
+    else { for (var j = 0; j < n.attributes.length; j++) { var a = n.attributes[j]; if (/^data-/.test(a.name)) q += '[' + a.name + '=' + JSON.stringify(a.value) + ']'; } if (q) q = '#home ' + q; }
+    bam = q; var m = document.getElementById('bootMsg'); if (m) { m.className = 'cho'; m.textContent = '⏳ Đang mở, chờ một chút…'; }
+  };
+  document.addEventListener('click', cho, true);
+  var V = '?v=20261230a'; // đổi số này khi cập nhật để máy học sinh tải bản mới
   var core = ['js/thu-vien.js', 'js/hinh-ve.js', 'js/tim-kiem.js', 'js/huong-dan.js', 'js/tro-choi.js'];
   var chap = (window.DS_CHUONG || []).map(function (d) { return d + '/du-lieu.js'; }).concat(['js/boi-canh.js', 'js/on-tap.js', 'on-tap/lop6.js', 'on-tap/lop7.js', 'on-tap/lop8.js', 'on-tap/lop9.js']); // bối cảnh thực tiễn cho câu đúng sai, trả lời ngắn
-  var app = ['js/de-giao-vien.js', 'js/lop-tuong-tac.js', 'js/ma-chuyen.js', 'js/quet-qr.js', 'js/phieu-to.js', 'js/phieu-mo-rong.js', 'js/ma-du-thi.js', 'js/thanh-pho.js', 'js/ung-dung.js', 'js/cai-dat.js'];
+  var app = ['js/de-giao-vien.js', 'js/lop-tuong-tac.js', 'js/ma-chuyen.js', 'js/quet-qr.js', 'js/chu-so.js', 'js/phieu-to.js', 'js/phieu-mo-rong.js', 'js/ma-du-thi.js', 'js/thanh-pho.js', 'js/ung-dung.js', 'js/cai-dat.js'];
   var list = core.concat(chap, app), i = 0;
+  /* tải TẤT CẢ các file cùng một lúc (vẫn chạy đúng thứ tự); trước đây file này xong mới tải file kia nên chờ rất lâu */
+  var truoc = list.slice();
+  truoc.forEach(function (u) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = u + V; document.head.appendChild(l); });
   function next() {
     if (i >= list.length) {
-      var go = function () { var m = document.getElementById('bootMsg'); if (m) m.remove(); window.khoiDong(); if (window.GK && GK.on) GK.batDau(); };
+      var go = function () { var m = document.getElementById('bootMsg'); if (m) m.remove(); document.removeEventListener('click', cho, true); var y = window.scrollY; document.getElementById('home').innerHTML = ''; setTimeout(function () { if (y && !location.hash) window.scrollTo(0, y); }, 0); setTimeout(function () { if (!bam) return; try { var n = document.querySelector(bam); if (n) n.click(); } catch (_) {} }, 0); window.khoiDong(); if (window.GK && GK.on) GK.batDau(); };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
       return;
     }
