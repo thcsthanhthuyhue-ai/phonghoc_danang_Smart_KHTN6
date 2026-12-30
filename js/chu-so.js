@@ -56,7 +56,7 @@ function ptDoiChieu(k, src, F) {
     const A = n.k === 'S' ? S : n.k === 'D' ? D : T[n.c], cu = A[n.i], w = (n.k === 'III' ? V.III[n.c] : V[n.k])[n.i], ma = n.k + (n.c == null ? '' : n.c + 1), f = v => { const i = n.o.findIndex(o => o[0] === v); return i < 0 ? 0 : k.f[z0 + i]; }, max = Math.max(...n.o.map((_, i) => k.f[z0 + i]));
     const nhan = v => { A[n.i] = v; r.viet.push([ma, v]); };
     if (cu === '*') { const h = r.hai.findIndex(t => t[0] === ptMaO(n)); if (w && w.p >= .85 && h >= 0 && r.hai[h][1].includes(w.v)) { nhan(w.v); r.hai.splice(h, 1); } }
-    else if (cu === '_') { if (w && w.p >= .85 && f(w.v) >= .07 && f(w.v) >= max * .85) nhan(w.v); }
+    else if (cu === '_') { if (w && w.p >= (f(w.v) >= .15 ? .7 : .85) && f(w.v) >= .07 && f(w.v) >= max * .85) nhan(w.v); }
     else if (f(cu) >= .07) {
       const mo = f(cu) < .4; if (mo) xet.add(ma);
       if (w && w.v === cu && w.p >= .7) { if (mo) r.viet.push([ma, cu]); }

@@ -254,7 +254,7 @@ const PHIEU = (() => {
   /* Từ độ đậm từng ô → câu trả lời. Chì bóng, lóa làm ô nhạt đi nhưng vẫn nổi hơn hẳn các ô trống cùng cột: nhận và ghi vào "mo" để nhắc xem lại.
      Ô sáng hơn cả giấy (chì phản quang) trong một cột chưa có ô nào: ghi vào "loa". */
   function ketLuan(f, l, loai, gx) {
-    const TO = .4, MO = .2, NHE = .11, r = { loai, S: ['', '', ''], D: ['', '', ''], I: Array(40).fill(''), II: Array.from({ length: 8 }, () => ['', '', '', '']), III: Array.from({ length: loai }, () => ['', '', '', '']), mo: [], nhat: [], loa: [], tay: [], hai: [], gach: [] }; let z = 0;
+    const TO = .4, MO = .2, NHE = .11, r = { loai, S: ['', '', ''], D: ['', '', ''], I: Array(40).fill(''), II: Array.from({ length: 8 }, () => ['', '', '', '']), III: Array.from({ length: loai }, () => ['', '', '', '']), mo: [], nhat: [], loa: [], tay: [], hai: [], gach: [], bo3: [] }, D3 = {}; let z = 0;
     /* CH: độ đậm thường gặp của nét tô trên chính tờ này. Tẩy rồi tô lại: ô cũ mờ hơn hẳn ô mới → lấy ô đậm, ghi vào "tay" [câu, ô lấy, ô bỏ] */
     const D = []; for (const n of NG[loai]) { let m = 0; n.o.forEach(() => m = Math.max(m, f[z++])); if (m >= TO) D.push(m); } z = 0; D.sort((a, b) => a - b); const CH = D.length > 4 ? D[D.length >> 1] : .8;
     for (const n of NG[loai]) {
@@ -266,8 +266,11 @@ const PHIEU = (() => {
       else if (a[1] >= NHE && b[1] < a[1] * .4) { kq = a[0]; ghi(r.mo); }
       else if (n.o.filter((_, i) => l[z0 + i] > .1).length === 1) ghi(r.loa);
       if (boX.length) r.gach.push([ma, kq === '*' ? '2 ô' : kq, boX.map(t => t[0]).join('')]);
+      if (n.k === 'III') (D3[n.c] = D3[n.c] || [])[n.i] = kq && kq !== '*' ? a[1] : kq ? 1 : 0;
       if (n.k === 'S' || n.k === 'D') r[n.k][n.i] = kq; else if (n.k === 'I') r.I[n.c] = kq; else r[n.k][n.c][n.i] = kq;
     }
+    /* PHẦN III: câu đã có cột tô đậm mà một cột khác chỉ còn vết mờ (tẩy chưa sạch, lem) thì bỏ vết mờ. Cả câu đều tô nhạt thì vẫn nhận */
+    for (const c in D3) { const M = Math.max(...D3[c]), ma = 'III' + (+c + 1); if (M < TO) continue; D3[c].forEach((v, i) => { if (v > 0 && v < TO && v < M * .5) { r.bo3.push([ma, r.III[c][i]]); r.III[c][i] = ''; } }); if (D3[c].every(v => !v || v >= TO || v < M * .5)) { r.mo = r.mo.filter(m => m !== ma); r.nhat = r.nhat.filter(m => m !== ma); } }
     return r;
   }
   /* Gộp các khung hình liên tiếp của cùng một phiếu: chỗ lóa đổi theo góc máy nên khung này mất thì khung khác thấy.
@@ -455,6 +458,7 @@ function chamPhieu(b) {
     if (x.mo && x.mo.length && !x.sua) { const m = x.mo.map(t => t === 'S' ? 'số báo danh' : t === 'D' ? 'mã đề' : t.replace(/^(I+)(\d)/, '$1.$2')); nhe.push('Tô mờ, bị lóa hoặc tẩy chưa sạch: ' + m.join(', ')); }
     if (x.tay && x.tay.length && !x.sua && K) { const m = x.tay.filter(t => { const q = t[0].match(/^(I+)(\d+)/); return !q || +q[2] <= K[q[1]].length; }).map(t => `${t[0] === 'S' ? 'số báo danh' : t[0] === 'D' ? 'mã đề' : t[0].replace(/^(I+)(\d)/, '$1.$2')} lấy ${t[1]}, bỏ ${t[2]}`); if (m.length) r.tin.push('Có ô mờ, máy lấy ô đậm: ' + m.join('; ')); const g = x.tay.filter(t => t[3]).map(t => ptTenCau(t[0])); if (g.length) nhe.push('Hai ô đậm gần bằng nhau, máy lấy ô đậm hơn, thầy cô xem lại: ' + [...new Set(g)].join(', ')); }
     if (x.nhat && x.nhat.length && !x.sua) r.tin.push('Tô nhạt, vẫn nhận: ' + x.nhat.map(ptTenCau).join(', '));
+    if (x.bo3 && x.bo3.length && !x.sua) r.tin.push('Vết mờ ở câu đã tô đậm, máy bỏ qua: ' + x.bo3.map(t => `${ptTenCau(t[0])} bỏ ${t[1]}`).join('; '));
     if (x.viet && x.viet.length && !x.sua) r.tin.push('Ô tô mờ hoặc tô 2 ô, nhận theo chữ số viết ở trên: ' + [...new Set(x.viet.map(t => ptTenCau(t[0])))].join(', '));
     if (x.lech && x.lech.length && !x.sua) { const m = x.lech.filter(t => t[0] === 'S' ? b.hs.length && !h : t[0] === 'D' ? !K : K && r.ct.some(c => c[0] === t[0].replace(/^III/, 'III.') && !c[3])).map(t => `${ptTenCau(t[0])}: viết ${t[2]}, tô ${t[3]}`); if (m.length) nhe.push('Chữ số viết khác ô tô (chấm theo ô tô): ' + m.join('; ')); }
     if (x.gach && x.gach.length && !x.sua) { const m = x.gach.filter(t => { const q = t[0].match(/^(I+)(\d+)/); return !q || K && +q[2] <= K[q[1]].length; }).map(t => `${t[0] === 'S' ? 'số báo danh' : t[0] === 'D' ? 'mã đề' : t[0].replace(/^(I+)(\d)/, '$1.$2')} bỏ ${t[2]}${t[1] ? ', lấy ' + t[1] : ', chưa thấy ô tô lại'}`); if (m.length) nhe.push('Gạch chéo: ' + m.join('; ')); }
@@ -787,12 +791,12 @@ let PT_XEP = 'sbd', PT_LOC = 'all', PT_TIM = '';
 /* CHẤM LẠI TỪ ẢNH ĐÃ LƯU: đọc lại ảnh phiếu trên máy này bằng cách chấm mới (lấy ô đậm, đối chiếu chữ số viết).
    CHỈ bổ sung chỗ trước đây tính "tô 2 ô" hoặc "bỏ trống"; câu đã đọc rõ, phiếu thầy cô đã sửa tay thì giữ nguyên. Xem trước rồi mới thay điểm. */
 function ptGhepLai(x, k) {
-  const tr = v => !v || v === '_' || v === '*', y = JSON.parse(JSON.stringify(x)), doi = [], ch = (a, c, ten) => [...a].map((v, i) => { const n = c[i]; if (tr(v) && !tr(n)) { doi.push([ten(i), v === '*' ? '2 ô' : 'trống', n]); return n; } return v; });
-  y.sbd = ch(x.sbd, k.sbd, () => 'số báo danh').join(''); y.de = ch(x.de, k.de, () => 'mã đề').join('');
-  y.I = ch(x.I.map(v => v || '_'), k.I, i => 'I.' + (i + 1)).map(v => v === '_' ? '' : v);
-  y.II = x.II.map((a, c) => ch(a.padEnd(4, '_'), k.II[c], i => 'II.' + (c + 1) + 'abcd'[i]).join(''));
-  y.III = x.III.map((a, c) => ch(a.padEnd(4, '_'), k.III[c].padEnd(4, '_'), () => 'III.' + (c + 1)).join('').replace(/_+$/, ''));
-  if (doi.length) { ['mo', 'nhat', 'loa', 'tay', 'gach', 'viet', 'lech'].forEach(q => y[q] = k[q] || []);
+  const tr = v => !v || v === '_' || v === '*', y = JSON.parse(JSON.stringify(x)), doi = [], ch = (a, c, ten, vt) => [...a].map((v, i) => { const n = c[i]; if (tr(v) && !tr(n)) { doi.push([ten(i), v === '*' ? '2 ô' : 'trống', n, vt(i)]); return n; } return v; });
+  y.sbd = ch(x.sbd, k.sbd, () => 'số báo danh', i => ['S', null, i]).join(''); y.de = ch(x.de, k.de, () => 'mã đề', i => ['D', null, i]).join('');
+  y.I = ch(x.I.map(v => v || '_'), k.I, i => 'I.' + (i + 1), i => ['I', i, 0]).map(v => v === '_' ? '' : v);
+  y.II = x.II.map((a, c) => ch(a.padEnd(4, '_'), k.II[c], i => 'II.' + (c + 1) + 'abcd'[i], i => ['II', c, i]).join(''));
+  y.III = x.III.map((a, c) => ch(a.padEnd(4, '_'), [...k.III[c].padEnd(4, '_')].map((v, i) => /[^_*]/.test(a) && (a[i] || '_') === '_' ? '_' : v) /* câu đã có trả lời: cột để trống giữ là trống */, () => 'III.' + (c + 1), i => ['III', c, i]).join('').replace(/_+$/, ''));
+  if (doi.length) { ['mo', 'nhat', 'bo3', 'loa', 'tay', 'gach', 'viet', 'lech'].forEach(q => y[q] = k[q] || []);
     const O = n => n.k === 'S' ? y.sbd[n.i] : n.k === 'D' ? y.de[n.i] : n.k === 'I' ? y.I[n.c] : (y[n.k][n.c] || '')[n.i], H = new Map([...(x.hai || []), ...(k.hai || [])]); y.hai = PHIEU.NG[x.loai || 8].filter(n => O(n) === '*' && H.has(ptMaO(n))).map(n => [ptMaO(n), H.get(ptMaO(n))]); }
   return { y, doi };
 }
@@ -806,22 +810,32 @@ async function ptDocLai(x) {
 }
 async function ptChamLai(bid, ids, xong) {
   if (!await canMK('Chấm lại các phiếu đã quét từ ảnh đã lưu.')) return; const S = new Set(ids), b = PT.get(bid), L = b.bai.filter(x => S.has(x.id)); let dung = false; const M = new Map(); let sua = 0, anh = 0, hong = 0;
-  const dong = () => { dung = true; closeModal('ptCL'); }; const ov = modal('ptCL', '🔁 Chấm lại từ ảnh đã lưu', '<div id="ptCLb"><p>⏳ Đang chuẩn bị…</p></div>', '<button class="btn ghost" id="ptCLx">Huỷ</button><button class="btn main" id="ptCLy" hidden></button>'); $('#ptCLx').onclick = dong; const x0 = ov.querySelector('.x'); if (x0) x0.onclick = dong;
+  const dong = () => { dung = true; closeModal('ptCL'); }; const ov = modal('ptCL', '🔁 Chấm lại từ ảnh đã lưu', '<div id="ptCLb"><p>⏳ Đang chuẩn bị…</p></div>', '<button class="btn ghost" id="ptCLx">Huỷ</button>'); $('#ptCLx').onclick = dong; const x0 = ov.querySelector('.x'); if (x0) x0.onclick = dong;
   for (const [i, x] of L.entries()) { if (dung || !$('#ptCLb')) return; $('#ptCLb').innerHTML = `<p>⏳ Đang đọc lại phiếu <b>${i + 1}/${L.length}</b>…</p><p class="note">Điểm chưa thay đổi gì. Đọc xong sẽ cho xem điểm cũ, điểm mới.</p>`; await new Promise(r => setTimeout(r, 15));
     if (x.sua) { sua++; continue; } let r; try { r = await ptDocLai(x); } catch (_) { r = { loi: 'doc' }; } if (r.loi === 'anh') anh++; else if (r.loi) hong++; else if (r.doi.length) M.set(x.id, r); }
   if (dung || !$('#ptCLb')) return;
   const b2 = JSON.parse(JSON.stringify(b)); b2.bai = b2.bai.map(x => M.has(x.id) ? M.get(x.id).y : x); const A = new Map(chamPhieu(b).map(r => [r.id, r])), B = new Map(chamPhieu(b2).map(r => [r.id, r])), d = r => r.co ? String(r.s10).replace('.', ',') : 'chưa chấm được';
-  const R = [...M.keys()].map(i => [A.get(i), B.get(i), M.get(i).doi]), tang = R.filter(([p, q]) => q.tong > p.tong).length;
+  const R = [...M.keys()].map(i => [A.get(i), B.get(i), M.get(i).doi]);
   const bo = [anh ? `${anh} phiếu không có ảnh trên máy này (phải quét lại)` : '', hong ? `${hong} phiếu ảnh không đọc lại được` : '', sua ? `${sua} phiếu thầy cô đã sửa tay, giữ nguyên` : ''].filter(Boolean);
-  $('#ptCLb').innerHTML = `<p>Đã đọc lại <b>${L.length - anh - hong - sua}/${L.length}</b> phiếu. <b>${R.length}</b> phiếu có thay đổi, trong đó <b>${tang}</b> phiếu tăng điểm.</p>${bo.length ? `<p class="note">${bo.join('<br>')}</p>` : ''}${R.length ? `<div class="adm-wrap" style="max-height:48vh"><table class="adm-table" style="min-width:0;width:100%"><thead><tr><th>Học sinh</th><th>Điểm cũ</th><th>Điểm mới</th></tr></thead><tbody>${R.map(([p, q, D]) => `<tr><td class="l" style="white-space:normal"><b>${esc(q.name || 'Chưa rõ tên')}</b> · SBD ${esc(q.sbd.replace(/_/g, '–'))}<br><small>${D.map(t => esc(`${t[0]}: ${t[1]} → ${t[2]}`)).join('; ')}</small></td><td>${d(p)}</td><td><b class="${q.tong > p.tong ? 'rv-ok' : ''}">${d(q)}</b></td></tr>`).join('')}</tbody></table></div><p class="note">Điểm chỉ thay khi bấm nút bên dưới.</p>` : '<p>Không có phiếu nào cần thay điểm.</p>'}`;
-  if (!R.length) { $('#ptCLx').textContent = 'Đóng'; return; }
-  const n = $('#ptCLy'); n.hidden = false; n.textContent = `✔ Thay điểm ${R.length} phiếu`; n.onclick = () => {
-    n.disabled = true; const c = PT.get(bid), cu = new Map(b.bai.map(x => [x.id, JSON.stringify(x)])); if (!c) return dong(); let lam = 0, boQua = 0; const doi = new Set();
-    c.bai = c.bai.map(x => { if (!M.has(x.id)) return x; if (JSON.stringify(x) !== cu.get(x.id)) { boQua++; return x; } lam++; doi.add(x.id); return M.get(x.id).y; }); PT.put(c);
-    const K = 'PDLA_KHTN6_cardSent', da = store.get(K, []), gui = da.filter(i => doi.has(i.slice(1))).length; if (gui) store.set(K, da.filter(i => !doi.has(i.slice(1)))); /* cho phép gửi lại sau khi xoá điểm cũ */
-    $('#ptCLb').innerHTML = `<p>✔ Đã thay điểm <b>${lam}</b> phiếu.${boQua ? ` ${boQua} phiếu vừa được sửa ở nơi khác nên giữ nguyên.` : ''}</p>${gui ? `<p class="rv-no">⚠️ <b>${gui}</b> phiếu trong số này đã gửi vào mục 📊 Kết quả từ trước. Điểm ở mục đó vẫn là điểm cũ: hãy xoá điểm cũ của các em này trong 📊 Kết quả, rồi bấm lại "💾 Lưu vào 📊 Kết quả".</p>` : ''}<p class="note">File Excel, PDF đã xuất trước đây cần xuất lại.</p>`;
-    n.hidden = true; $('#ptCLx').textContent = 'Đóng'; const h = document.createElement('button'); h.className = 'btn'; h.textContent = '↩ Lấy lại điểm cũ'; $('#ptCLx').before(h);
-    h.onclick = () => { const e = PT.get(bid); e.bai = e.bai.map(x => doi.has(x.id) && cu.has(x.id) ? JSON.parse(cu.get(x.id)) : x); PT.put(e); toast('✔ Đã lấy lại điểm cũ'); dong(); xong && xong(); }; xong && xong(); };
+  /* QUYẾT ĐỊNH TỪNG EM: bấm vào tên → xem ảnh bài → lấy điểm mới hoặc giữ điểm cũ. Không có nút thay cả loạt */
+  const QD = new Map(), GUI = new Set(), cu = new Map(b.bai.map(x => [x.id, JSON.stringify(x)])), KS = 'PDLA_KHTN6_cardSent'; $('#ptCLx').textContent = 'Đóng';
+  const ve = () => { const o = $('#ptCLb'); if (!o) return; const con = R.filter(([p]) => !QD.has(p.id)).length;
+    o.innerHTML = `<p>Đã đọc lại <b>${L.length - anh - hong - sua}/${L.length}</b> phiếu. <b>${R.length}</b> phiếu đọc khác lần trước${R.length ? `, còn <b>${con}</b> phiếu chưa quyết định` : ', không có điểm nào cần xem lại'}.</p>${bo.length ? `<p class="note">${bo.join('<br>')}</p>` : ''}${R.length ? `<p><b>Bấm vào tên học sinh để xem ảnh bài</b>, rồi chọn điểm mới hoặc giữ điểm cũ. Chưa chọn thì điểm giữ nguyên.</p><div class="pt-the">${R.map(([p, q, D], i) => `<div class="pt-t"><button class="btn" data-cl="${i}" style="width:100%;text-align:left;white-space:normal">👁 <b>${esc(q.name || 'Chưa rõ tên')}</b> · SBD ${esc(q.sbd.replace(/_/g, '–'))}</button><div>Điểm cũ <b>${d(p)}</b> · điểm mới <b class="${q.tong > p.tong ? 'rv-ok' : q.tong < p.tong ? 'rv-no' : ''}">${d(q)}</b> · ${{ moi: '<b class="rv-ok">✔ đã lấy điểm mới</b>', cu: '<b>✔ giữ điểm cũ</b>' }[QD.get(p.id)] || 'chưa quyết định'}<br><small>${D.map(t => esc(`${t[0]}: ${t[1]} → ${t[2]}`)).join('; ')}</small></div></div>`).join('')}</div>` : ''}${GUI.size ? `<p class="rv-no">⚠️ <b>${GUI.size}</b> em đã gửi điểm vào mục 📊 Kết quả từ trước. Điểm ở mục đó vẫn là điểm cũ: hãy xoá điểm cũ của các em này trong 📊 Kết quả, rồi bấm lại "💾 Lưu vào 📊 Kết quả".</p>` : ''}${[...QD.values()].includes('moi') ? '<p class="note">File Excel, PDF đã xuất trước đây cần xuất lại.</p>' : ''}`;
+    $$('[data-cl]', o).forEach(n => n.onclick = () => mo(+n.dataset.cl)); };
+  const chon = (i, v) => { const id = R[i][0].id, c = PT.get(bid), x = c && c.bai.find(z => z.id === id), truoc = QD.get(id); if (!x) return toast('Phiếu này không còn trong bài');
+    if (v !== truoc && (v === 'moi' || truoc === 'moi')) { if (JSON.stringify(Object.assign({}, x, { u: 0 })) !== JSON.stringify(Object.assign(JSON.parse(truoc === 'moi' ? JSON.stringify(M.get(id).y) : cu.get(id)), { u: 0 }))) return toast('Phiếu này vừa được sửa ở nơi khác nên giữ nguyên');
+      c.bai = c.bai.map(z => z.id === id ? JSON.parse(v === 'moi' ? JSON.stringify(M.get(id).y) : cu.get(id)) : z); PT.put(c);
+      const da = store.get(KS, []); if (v === 'moi' && da.includes('F' + id)) { store.set(KS, da.filter(z => z !== 'F' + id)); GUI.add(id); } else if (v === 'cu' && GUI.delete(id)) store.set(KS, da.concat('F' + id)); xong && xong(); }
+    QD.set(id, v); closeModal('ptCX'); ve(); toast(v === 'moi' ? '✔ Đã lấy điểm mới' : '✔ Giữ điểm cũ'); const s = R.findIndex(([p], j) => j > i && !QD.has(p.id)); if (s >= 0) setTimeout(() => $('#ptCLb') && mo(s), 60); };
+  const mo = async i => { const [p, q, D] = R[i], x = M.get(p.id).y, x1 = JSON.parse(cu.get(p.id)), Kd = b.de[q.de] || (Object.keys(b.de).length === 1 ? Object.values(b.de)[0] : null), cau = new Map(); D.forEach(t => { const k = t[3][0] + '|' + (t[3][1] == null ? '' : t[3][1]); if (!cau.has(k)) cau.set(k, []); cau.get(k).push(t[3]); });
+    const tl = (z, k, c) => { const v = k === 'S' ? z.sbd : k === 'D' ? z.de : z[k][c] || ''; return v === '*' ? 'tô 2 ô' : v.replace(/\*/g, '(2 ô)').replace(/_/g, '–') || 'trống'; }, da = (k, c) => !Kd || k === 'S' || k === 'D' ? '' : `đáp án <b>${esc(Kd[k][c] == null ? 'không có trong đề' : Kd[k][c].replace(/\|/g, ' hoặc '))}</b>`, ten = (k, c) => k === 'S' ? 'Số báo danh' : k === 'D' ? 'Mã đề' : `Câu ${k}.${c + 1}`;
+    modal('ptCX', `👁 ${esc(q.name || 'SBD ' + q.sbd)} (${i + 1}/${R.length})`, `<p>Điểm cũ <b>${d(p)}</b> · điểm mới <b>${d(q)}</b>. So chỗ học sinh tô trong ảnh với hai cách đọc dưới đây.</p>${[...cau.keys()].map(k => { const [a, c0] = k.split('|'), c = c0 === '' ? null : +c0; return `<div class="pt-t"><b>${ten(a, c)}</b><br>Lần trước đọc: <b>${esc(tl(x1, a, c))}</b> · lần này đọc: <b>${esc(tl(x, a, c))}</b>${da(a, c) ? ' · ' + da(a, c) : ''}<canvas data-ct="${k}" style="display:block;max-width:100%;margin-top:6px;border:1px solid #ccc;border-radius:8px"></canvas></div>`; }).join('')}<p class="note">Vòng cam: ô máy vừa đọc thêm lần này.</p><h3>Cả bài</h3><div id="ptCXa"><p class="note">⏳ Đang mở ảnh…</p></div>`,
+      `<button class="btn" id="ptCXc">Giữ điểm cũ ${d(p)}</button><button class="btn main" id="ptCXm">Lấy điểm mới ${d(q)}</button>`); $('#ptCXc').onclick = () => chon(i, 'cu'); $('#ptCXm').onclick = () => chon(i, 'moi');
+    const bl = await PT.anhLay(p.id); if (!bl || !$('#ptCXa')) return; const im = await ptAnh(bl), k = im.width / 2438;
+    $$('#ptCX [data-ct]').forEach(cv => { const [a, c0] = cv.dataset.ct.split('|'), G = PHIEU.NG[x.loai || 8].filter(n => n.k === a && (c0 === '' || n.c === +c0)), P = G.flatMap(n => n.o), X = P.map(o => o[1]), Y = P.map(o => o[2]), x0 = Math.min(...X) - 85, x2 = Math.max(...X) + 45, y0 = Math.min(...Y) - (a === 'III' ? 125 : a === 'S' || a === 'D' ? 110 : a === 'II' ? 100 : 40), y2 = Math.max(...Y) + 40, z = Math.min(3, 900 / ((x2 - x0) * k)); cv.width = (x2 - x0) * k * z; cv.height = (y2 - y0) * k * z; const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, x0 * k, y0 * k, (x2 - x0) * k, (y2 - y0) * k, 0, 0, cv.width, cv.height); g.strokeStyle = '#ff8f00'; g.lineWidth = 3 * k * z;
+      cau.get(cv.dataset.ct).forEach(([, , ci]) => { const n = G.find(m => m.i === ci), v = a === 'S' ? x.sbd[ci] : a === 'D' ? x.de[ci] : a === 'I' ? x.I[+c0] : x[a][+c0][ci], o = n && n.o.find(m => m[0] === v); if (o) { g.beginPath(); g.arc((o[1] - x0) * k * z, (o[2] - y0) * k * z, 21 * k * z, 0, 7); g.stroke(); } }); });
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); im.close && im.close(); c.style.width = '100%'; const o = $('#ptCXa'); if (o) { o.innerHTML = ''; o.appendChild(c); } };
+  ve();
 }
 function ptBang(b, box) {
   const R = chamPhieu(b), nang = R.filter(r => r.nang.length), nhe = R.filter(r => !r.nang.length && r.nhe.length), hs = R.filter(r => r.co), tb = hs.length ? hs.reduce((a, r) => a + r.s10, 0) / hs.length : 0;
@@ -901,7 +915,7 @@ function ptThem(bid, k, src, anh) {
   k = ptDoiChieu(k, ...(anh || [src, k.F])); /* ô tô mờ: đối chiếu chữ số viết ở trên */
   /* quét lại đúng tờ cũ nhưng lần trước (hoặc lần này) có chỗ bị lóa: không ô nào mâu thuẫn, chỉ khác ở chỗ trống → bổ sung vào phiếu cũ, không báo trùng */
   const cung = b.bai.find(x => ptCungTo(x, k)); if (cung) { if (!cung.sua) { const day = (a, c) => [...a].map((v, i) => v === '_' ? c[i] || v : v).join(''); cung.de = day(cung.de, k.de); cung.I = cung.I.map((v, i) => v || k.I[i]); cung.II = cung.II.map((v, i) => day(v, k.II[i])); cung.III = cung.III.map((v, i) => k.III[i].length > v.length ? k.III[i] : v); cung.mo = [...new Set([...(cung.mo || []), ...k.mo])]; cung.nhat = [...new Set([...(cung.nhat || []), ...(k.nhat || [])])]; cung.viet = [...(cung.viet || []), ...(k.viet || [])]; { const T = new Map([...(cung.tay || []), ...(k.tay || [])].map(t => [t[0], t])); cung.tay = [...T.values()]; } cung.loa = (cung.loa || []).filter(t => k.loa.includes(t)); PT.put(b); } bu(cung.id); return { moi: false, phieu: cung }; }
-  const p = { id: b.id + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), sbd: k.sbd, de: k.de, loai: k.loai, I: k.I, II: k.II, III: k.III, mo: k.mo, nhat: k.nhat || [], viet: k.viet || [], lech: k.lech || [], loa: k.loa, tay: k.tay, hai: k.hai || [], gach: k.gach || [], goc: v, t: new Date().toISOString() };
+  const p = { id: b.id + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), sbd: k.sbd, de: k.de, loai: k.loai, I: k.I, II: k.II, III: k.III, mo: k.mo, nhat: k.nhat || [], bo3: k.bo3 || [], viet: k.viet || [], lech: k.lech || [], loa: k.loa, tay: k.tay, hai: k.hai || [], gach: k.gach || [], goc: v, t: new Date().toISOString() };
   b.bai.push(p); PT.put(b); luu(p.id); return { moi: true, phieu: p };
 }
 const PT_LOI = { xa: 'chưa thấy phiếu', goc: 'chưa thấy đủ các ô vuông đen ở 4 góc', toi: 'ảnh quá tối hoặc quá mờ' };
