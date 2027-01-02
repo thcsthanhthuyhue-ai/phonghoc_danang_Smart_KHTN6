@@ -40,7 +40,7 @@ const MDT = {
   moQuanLy(list, luu, tenTruong = '') {
     const lops = [...new Set(list.map(r => r.lop).filter(Boolean))];
     const coMa = lops.filter(l => list.some(r => r.lop === l && r.mh));
-    modal('mdtBox', '🔑 Mã làm bài theo lớp – chống thi hộ', `<p>Chọn lớp → bấm <b>Tạo mã</b>: <b>mỗi lớp một mã</b> 6 kí tự. Thông báo mã cho cả lớp ngay trước giờ kiểm tra. <b>Phần mềm chỉ lưu dạng mã hoá</b>, vì vậy hãy <b>tải Excel hoặc in phiếu ngay</b> sau khi tạo (đóng cửa sổ là không xem lại được mã; khi cần thì tạo mã mới).</p>
+    modal('mdtBox', '🔑 Mã làm bài theo lớp – chống làm bài hộ', `<p>Chọn lớp → bấm <b>Tạo mã</b>: <b>mỗi lớp một mã</b> 6 kí tự. Thông báo mã cho cả lớp ngay trước giờ kiểm tra. <b>Phần mềm chỉ lưu dạng mã hoá</b>, vì vậy hãy <b>tải Excel hoặc in phiếu ngay</b> sau khi tạo (đóng cửa sổ là không xem lại được mã; khi cần thì tạo mã mới).</p>
       <p class="note">Đã có mã: <b>${coMa.length}</b>/${lops.length} lớp${coMa.length ? ' (' + coMa.map(esc).join(', ') + ')' : ''}. Ở lớp có mã, em nào nhập đúng mã thì bài <b>Kiểm tra</b> được tính điểm; không có mã vẫn làm được nhưng là <b>bài tự do, không tính điểm</b>. Luyện tập không cần mã.</p>
       <div class="lopbox" id="mdtL">${lopChecklist(list)}</div><p class="note" id="mdtN"></p>
       <div class="row"><button class="btn main" id="mdtTao">🔑 Tạo mã cho các lớp đã chọn</button><button class="btn ghost" id="mdtXoa">🗑 Xoá mã của các lớp đã chọn</button></div>
